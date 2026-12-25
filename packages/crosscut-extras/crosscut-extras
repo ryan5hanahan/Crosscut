@@ -50,7 +50,7 @@ load_recipe() {
 		REPO_ID REPO_NAME REPO_BASEURL REPO_PACKAGE GPG_KEY_URL GPG_FINGERPRINT \
 		TORRENT MAGNET PIPX_PACKAGE FLATPAK_REF FLATPAK_REMOTE FLATPAK_REMOTE_URL \
 		STRIP_COMPONENTS BIN_NAME RAW_MODE MINISIGN_PUBKEY ARCHIVE_PASSWORD \
-		INSTALL_SCRIPT INSTALLED_BIN MSF_COMMIT RUBY_VERSION
+		INSTALL_SCRIPT INSTALLED_BIN MSF_COMMIT RUBY_VERSION JAR_WRAPPER
 	# shellcheck disable=SC1090  # recipe path is composed from our own dir
 	. "$path"
 	if [ -n "${ALIAS:-}" ]; then
@@ -98,7 +98,7 @@ installed_p() {
 		archive|torrent)
 			# With BIN_NAME the artifact is one file (possibly in a shared dir like
 			# /usr/local/bin), so check for that file; otherwise a non-empty INSTALL_DIR.
-			if [ -n "${BIN_NAME:-}" ]; then [ -e "$INSTALL_DIR/$BIN_NAME" ]
+			if [ -n "${BIN_NAME:-}" ]; then [ -e "$INSTALL_DIR/$BIN_NAME" ] || [ -x "/usr/local/bin/$BIN_NAME" ]
 			else [ -d "$INSTALL_DIR" ] && [ -n "$(ls -A "$INSTALL_DIR" 2>/dev/null)" ]; fi ;;
 		script)          [ -n "${INSTALLED_BIN:-}" ] && [ -x "$INSTALLED_BIN" ] ;;
 		pipx)            command -v pipx >/dev/null 2>&1 && pipx list 2>/dev/null | grep -q "package ${PIPX_PACKAGE:-$id} " ;;
@@ -280,6 +280,25 @@ install_archive() {
 			;;
 		*) die "unknown ARCHIVE_FORMAT: $ARCHIVE_FORMAT" ;;
 	esac
+
+	# CLI tool shipped as a tarball/zip/7z containing a single binary: expose it on
+	# PATH by symlinking the extracted BIN_NAME into /usr/local/bin (the `raw` method
+	# already places BIN_NAME directly, so skip it there).
+	if [ -n "${BIN_NAME:-}" ] && [ "${ARCHIVE_FORMAT:-tarball}" != "raw" ]; then
+		bsrc=$(find "$INSTALL_DIR" -type f -name "$BIN_NAME" 2>/dev/null | head -1)
+		[ -n "$bsrc" ] && { as_root chmod +x "$bsrc"; as_root ln -sf "$bsrc" "/usr/local/bin/$BIN_NAME"; } \
+			|| warn "$NAME: BIN_NAME=$BIN_NAME not found under $INSTALL_DIR; not linked to PATH"
+	fi
+
+	# JAR_WRAPPER: for a bare .jar tool (e.g. apktool), create a /usr/local/bin
+	# launcher that runs `java -jar <the installed jar>`. Needs a JRE on the image.
+	if [ -n "${JAR_WRAPPER:-}" ]; then
+		jar=$(find "$INSTALL_DIR" -type f -name '*.jar' 2>/dev/null | head -1)
+		if [ -n "$jar" ]; then
+			printf '#!/bin/sh\nexec java -jar "%s" "$@"\n' "$jar" | as_root tee "/usr/local/bin/$JAR_WRAPPER" >/dev/null
+			as_root chmod 0755 "/usr/local/bin/$JAR_WRAPPER"
+		else warn "$NAME: JAR_WRAPPER set but no .jar found under $INSTALL_DIR"; fi
+	fi
 
 	if [ -n "${DESKTOP_EXEC:-}" ]; then
 		write_desktop "$id"
@@ -476,6 +495,7 @@ cmd_remove() {
 			echo "Removing $INSTALL_DIR and launcher (root required) ..."
 			as_root rm -rf "$INSTALL_DIR"
 			as_root rm -f "$DESKTOP_DIR/$id.desktop"
+			[ -n "${BIN_NAME:-}" ] && as_root rm -f "/usr/local/bin/$BIN_NAME"
 			[ -n "${PRO_KEY_DEST:-}" ] && as_root rm -f "$PRO_KEY_DEST"
 			;;
 		pipx)

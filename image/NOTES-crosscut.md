@@ -37,8 +37,10 @@ appliance on the proven T0.3 kiwi flow, then we boot-test it under qemu/HVF.
      dock (panel-2), right after the normal terminal.
   9. base-image packages beyond the Fedora tool set: `7zip` (lets the
      `crosscut-extras` fetcher unpack `.7z` payloads, e.g. Merlin's AV-locked
-     server archive) and `wireguard-tools` (NetworkManager has native WireGuard
-     support; complements the openvpn/openconnect clients already present).
+     server archive), `wireguard-tools` (NetworkManager has native WireGuard
+     support; complements the openvpn/openconnect clients already present), and
+     `java-latest-openjdk-headless` (a JRE for the Android static-analysis Extras
+     jadx/apktool/dex2jar, which are Java tools).
   8. the `crosscut-welcome` autostart entry
      (`/etc/xdg/autostart/crosscut-welcome.desktop`), so the one-time first-run
      welcome panel shows on first login (self-disables via the per-user flag

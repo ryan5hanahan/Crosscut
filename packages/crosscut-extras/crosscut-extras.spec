@@ -14,7 +14,7 @@
 Name:           crosscut-extras
 # Derived from RELEASEVER; bump Release as the monotonic revision (SPEC §5).
 Version:        45
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        Consent-based fetcher for licence-blocked security tools
 
 License:        MIT
@@ -91,6 +91,11 @@ install -D -m 0755 %{SOURCE5} %{buildroot}%{_datadir}/crosscut/extras-scripts/in
 %{_datadir}/crosscut/extras-scripts/install-metasploit.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-7
+- Bug-bounty recon & Android toolkit (on-demand extras): gau, waybackurls,
+  gospider, dalfox, gowitness, feroxbuster, subjack, trufflehog, gitleaks, vulnx,
+  jadx, apktool, dex2jar, frida, objection, semgrep, apkleaks, arjun. Fetcher:
+  tarball binary -> /usr/local/bin symlink, JAR_WRAPPER for bare jars (apktool).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-6
 - Metasploit now arch-aware: Rapid7 repo on x86_64, native source build on aarch64
   (no ARM64 package upstream). Add METHOD=script + install-metasploit.sh

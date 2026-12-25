@@ -353,7 +353,10 @@ closed**:
   (per-arch), abort on mismatch; install (root) only after. `ARCHIVE_FORMAT=7z`
   handles `.7z` payloads (7zip is in the base image), with an optional
   `ARCHIVE_PASSWORD` for AV-locked archives (Merlin's server `.7z` ships locked
-  under the public password `merlin`).
+  under the public password `merlin`). A tarball/zip/7z recipe with `BIN_NAME`
+  auto-symlinks the extracted binary onto `/usr/local/bin`, so CLI-tool Extras
+  land on PATH; a bare-`.jar` tool uses `JAR_WRAPPER` to write a `/usr/local/bin`
+  wrapper that runs `java -jar <jar>` (apktool).
 - **repo** → fetch the vendor GPG key, verify a **pinned fingerprint**,
   configure a `gpgcheck=1` dnf repo so dnf fails closed too.
 - **script** → run a crosscut-shipped installer to build from source where
@@ -368,10 +371,30 @@ closed**:
 Root is requested **only for the install step**, never for the download. A
 recipe with unverified URL/checksum carries `TODO_VERIFY=1`: it shows as
 `available*` in the list and **install is refused until pinned**. There is a
-`yad` GUI (`crosscut-extras-gui`) over the same engine. ~39 recipes ship today
+`yad` GUI (`crosscut-extras-gui`) over the same engine. ~59 recipes ship today
 (Burp Suite is the fully-pinned worked example; also Metasploit, Nessus, Maltego,
 Ghidra, IDA Free, VS Code/VSCodium, PowerShell, SecLists, the C2 frameworks
 Sliver / Merlin / Mythic / Empire, note tools, and more).
+
+A recent round adds **bug-bounty recon and Android/APK analysis** CLI tools —
+each pinned + SHA256-verified (or pipx-pinned), installed via Crosscut ▸ Extras,
+landing on PATH (they are terminal tools, with no GUI menu launchers):
+
+- **Recon / web:** gau, waybackurls (x86_64 only — no upstream arm64), gospider,
+  dalfox (XSS), gowitness (web screenshots; needs Chromium), feroxbuster (content
+  discovery), subjack (subdomain takeover).
+- **Secrets:** trufflehog, gitleaks (both scan filesystems/archives, including APKs).
+- **CVE:** vulnx (ProjectDiscovery's renamed cvemap).
+- **Android static:** jadx (+ jadx-gui), apktool, dex2jar (Java tools — need a JRE,
+  now in the base image: `java-latest-openjdk-headless`).
+- **Android dynamic / SAST:** frida, objection, semgrep (pipx).
+- **APK secrets:** apkleaks (pipx; drives jadx). **Param discovery:** arjun (pipx).
+
+These complement the recon suite already in the image (the full ProjectDiscovery
+suite + ffuf, gobuster, amass, eyewitness, hakrawler, katana). LinkFinder and
+SecretFinder were evaluated but **not shipped** — neither is cleanly
+pipx-installable, and katana already covers JS endpoint crawling while
+trufflehog/gitleaks cover secrets.
 
 One of these is **WRAITH-ESP** — a browser-hooking framework / BeEF successor
 (ryan5hanahan's fork of Arcanum-Sec/wraith), pinned to a commit archive + SHA256.
@@ -463,7 +486,7 @@ included.
   across the 900+ tool catalog) and can be switched to manually, but is not the
   default. Under the menu: **Crosscut** (tools by category + Extras, with
   Security Labs duplicated as a submenu and the "Firewall: …", "New Engagement",
-  "Crosscut Welcome" and red Root Terminal entries), the top-level **Security
+  "New Bug-Bounty Program", "Crosscut Welcome" and red Root Terminal entries), the top-level **Security
   Labs** menu, and **Incident Response**.
 - **Dock.** The bottom Xfce dock (panel-2) carries a one-click red **Root
   Terminal** launcher placed right after the normal terminal.
@@ -486,6 +509,12 @@ included.
   plus a `NOTES.md` template; `crosscut-engagement list` and `… path <client>`
   round it out. The "New Engagement" menu entry (under Crosscut) prompts for the
   client name. Override the base dir with `$CROSSCUT_ENGAGEMENTS`.
+- **Bug-bounty programs.** `crosscut-engagement bb <program>` scaffolds a
+  bug-bounty tree `~/bugbounty/<program>/` — `scope/` (in-scope.txt,
+  out-of-scope.txt), `recon/{subdomains,urls,ports,screenshots}`, `nuclei/`,
+  `findings/`, `reports/` (with a `TEMPLATE.md` submission template), `loot/`,
+  and a `SCOPE.md`. The "New Bug-Bounty Program" menu entry (under Crosscut)
+  prompts for the program name. Override the base dir with `$CROSSCUT_BUGBOUNTY`.
 - **Tools.** ~390 are present out of the box (nmap, wireshark, john, hydra,
   aircrack-ng, ettercap, sqlmap, nikto, amass, bettercap, recon-ng, wifite, …).
   Clicking a launcher opens a stay-open terminal presenting the tool.
