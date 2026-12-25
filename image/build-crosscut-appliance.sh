@@ -245,6 +245,40 @@ echo 'exec startxfce4' > /home/crosscut/.xinitrc
 chown crosscut:crosscut /home/crosscut/.bash_profile /home/crosscut/.xinitrc
 chmod 0644 /home/crosscut/.bash_profile /home/crosscut/.xinitrc
 
+# Desktop look: Tela-dark icon theme (vinceliuice/Tela-icon-theme, not in Fedora)
+# installed at compose from a pinned release, + a dark Xfce default (adw-gtk3-dark
+# GTK theme + Tela-dark icons). Icons are cosmetic -> warn, don't fail the build.
+echo "== Crosscut: installing Tela icon theme =="
+TELA_TGZ=$(mktemp)
+if curl -fsSL --proto '=https' -o "$TELA_TGZ" \
+     "https://github.com/vinceliuice/Tela-icon-theme/archive/refs/tags/2026-07-07.tar.gz" \
+   && echo "6b8c28f637067a15551459ab90e6720c5aba1215b777b6f1f506fea188a1ddf9  $TELA_TGZ" | sha256sum -c - >/dev/null 2>&1; then
+  TELA_DIR=$(mktemp -d)
+  tar -xzf "$TELA_TGZ" -C "$TELA_DIR" --strip-components=1
+  ( cd "$TELA_DIR" && ./install.sh -d /usr/share/icons >/dev/null 2>&1 ) || echo "WARNING: Tela install.sh failed"
+  rm -rf "$TELA_DIR"
+else
+  echo "WARNING: Tela download/verify failed; keeping default icons"
+fi
+rm -f "$TELA_TGZ"
+
+# Xfce default appearance: dark GTK theme + Tela-dark icons, shipped in skel so
+# every account (and the crosscut user) gets it.
+XSET_REL=".config/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml"
+for base in /etc/skel /home/crosscut; do
+  mkdir -p "$base/$(dirname "$XSET_REL")"
+  cat > "$base/$XSET_REL" <<'XSET'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="adw-gtk3-dark"/>
+    <property name="IconThemeName" type="string" value="Tela-dark"/>
+  </property>
+</channel>
+XSET
+done
+chown -R crosscut:crosscut /home/crosscut/.config
+
 # Xorg.wrap otherwise refuses startx with "Only console users are allowed to run
 # the X server" + "Couldn't get a file descriptor referring to the console"
 # (the console/VT handoff is off in this VM). Let any local user start X, with

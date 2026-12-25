@@ -299,3 +299,6 @@ zip
 zmap
 zulucrypt
 zulucrypt-console
+ansible
+opentofu
+helm
