@@ -14,7 +14,7 @@
 Name:           crosscut-extras
 # Derived from RELEASEVER; bump Release as the monotonic revision (SPEC §5).
 Version:        45
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        Consent-based fetcher for licence-blocked security tools
 
 License:        MIT
@@ -26,6 +26,8 @@ Source2:        extras.d.tar.gz
 Source3:        crosscut-extras-gui
 Source4:        crosscut-extras-gui.desktop
 Source5:        install-metasploit.sh
+Source6:        install-rubygem.sh
+Source7:        install-cewl.sh
 
 # Fetch + verify toolchain used by the script and nightly check.
 Requires:       curl
@@ -77,6 +79,8 @@ install -p -m 0644 extras.d/*.conf %{buildroot}%{_datadir}/crosscut/extras.d/
 
 # Shipped installers for METHOD=script recipes (e.g. Metasploit source build on aarch64).
 install -D -m 0755 %{SOURCE5} %{buildroot}%{_datadir}/crosscut/extras-scripts/install-metasploit.sh
+install -D -m 0755 %{SOURCE6} %{buildroot}%{_datadir}/crosscut/extras-scripts/install-rubygem.sh
+install -D -m 0755 %{SOURCE7} %{buildroot}%{_datadir}/crosscut/extras-scripts/install-cewl.sh
 
 %files
 %{_bindir}/crosscut-extras
@@ -88,9 +92,14 @@ install -D -m 0755 %{SOURCE5} %{buildroot}%{_datadir}/crosscut/extras-scripts/in
 %dir %{_datadir}/crosscut/extras.d
 %{_datadir}/crosscut/extras.d/*.conf
 %dir %{_datadir}/crosscut/extras-scripts
-%{_datadir}/crosscut/extras-scripts/install-metasploit.sh
+%{_datadir}/crosscut/extras-scripts/*.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-8
+- Tier-2 bug-bounty/pentest extras: wfuzz, capa, scoutsuite, netexec (pipx;
+  netexec via git tag), and wpscan, evil-winrm, cewl (Ruby via METHOD=script +
+  install-rubygem.sh/install-cewl.sh, dnf-installing the ruby toolchain on demand).
+  Fix pipx installed_p to match the derived package name (==version/git specs).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-7
 - Bug-bounty recon & Android toolkit (on-demand extras): gau, waybackurls,
   gospider, dalfox, gowitness, feroxbuster, subjack, trufflehog, gitleaks, vulnx,

@@ -371,7 +371,7 @@ closed**:
 Root is requested **only for the install step**, never for the download. A
 recipe with unverified URL/checksum carries `TODO_VERIFY=1`: it shows as
 `available*` in the list and **install is refused until pinned**. There is a
-`yad` GUI (`crosscut-extras-gui`) over the same engine. ~59 recipes ship today
+`yad` GUI (`crosscut-extras-gui`) over the same engine. ~66 recipes ship today
 (Burp Suite is the fully-pinned worked example; also Metasploit, Nessus, Maltego,
 Ghidra, IDA Free, VS Code/VSCodium, PowerShell, SecLists, the C2 frameworks
 Sliver / Merlin / Mythic / Empire, note tools, and more).
@@ -389,6 +389,24 @@ landing on PATH (they are terminal tools, with no GUI menu launchers):
   now in the base image: `java-latest-openjdk-headless`).
 - **Android dynamic / SAST:** frida, objection, semgrep (pipx).
 - **APK secrets:** apkleaks (pipx; drives jadx). **Param discovery:** arjun (pipx).
+
+A follow-up round adds **web-app and pentest Tier-2** tools (the high-value gaps
+not already baked into the image). Core web flagships — sqlmap, nikto, dirb,
+commix, amass, recon-ng, theharvester, spiderfoot, naabu, responder, bettercap,
+chisel, exploitdb, wifite — are already installed in the base image (`pkg` set),
+so these Extras fill what was missing:
+
+- **Web:** wpscan (WordPress; Ruby gem), wfuzz (fuzzer; pipx).
+- **AD / network:** netexec/nxc (CrackMapExec successor; pipx from the pinned git
+  tag, as upstream ships no PyPI release), evil-winrm (WinRM shell; Ruby gem).
+- **Cloud / malware:** scoutsuite (multi-cloud audit; pipx), capa (capability
+  detection; pipx, PyPI `flare-capa`).
+- **Wordlists:** cewl (site-spidering generator; git tarball + bundle).
+
+The three Ruby tools install via the new `script` method (`install-rubygem.sh` /
+`install-cewl.sh`), which dnf-installs the Ruby toolchain on demand instead of
+baking a compiler into every image. bloodhound, autopsy, plaso and
+bulk-extractor remain deferred (container / heavy forensics — not web-focused).
 
 These complement the recon suite already in the image (the full ProjectDiscovery
 suite + ffuf, gobuster, amass, eyewitness, hakrawler, katana). LinkFinder and

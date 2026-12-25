@@ -50,7 +50,7 @@ load_recipe() {
 		REPO_ID REPO_NAME REPO_BASEURL REPO_PACKAGE GPG_KEY_URL GPG_FINGERPRINT \
 		TORRENT MAGNET PIPX_PACKAGE FLATPAK_REF FLATPAK_REMOTE FLATPAK_REMOTE_URL \
 		STRIP_COMPONENTS BIN_NAME RAW_MODE MINISIGN_PUBKEY ARCHIVE_PASSWORD \
-		INSTALL_SCRIPT INSTALLED_BIN MSF_COMMIT RUBY_VERSION JAR_WRAPPER
+		INSTALL_SCRIPT INSTALLED_BIN MSF_COMMIT RUBY_VERSION JAR_WRAPPER GEM_NAME GEM_VERSION RUBY_DEPS CEWL_URL CEWL_SHA256
 	# shellcheck disable=SC1090  # recipe path is composed from our own dir
 	. "$path"
 	if [ -n "${ALIAS:-}" ]; then
@@ -101,7 +101,9 @@ installed_p() {
 			if [ -n "${BIN_NAME:-}" ]; then [ -e "$INSTALL_DIR/$BIN_NAME" ] || [ -x "/usr/local/bin/$BIN_NAME" ]
 			else [ -d "$INSTALL_DIR" ] && [ -n "$(ls -A "$INSTALL_DIR" 2>/dev/null)" ]; fi ;;
 		script)          [ -n "${INSTALLED_BIN:-}" ] && [ -x "$INSTALLED_BIN" ] ;;
-		pipx)            command -v pipx >/dev/null 2>&1 && pipx list 2>/dev/null | grep -q "package ${PIPX_PACKAGE:-$id} " ;;
+		pipx)            # derive the pipx-list name from PIPX_PACKAGE: strip ==version,
+		                 # @tag and any git+URL path, then match case-insensitively.
+		                 command -v pipx >/dev/null 2>&1 && { p="${PIPX_PACKAGE:-$id}"; p="${p%%==*}"; p="${p%%@*}"; p="${p##*/}"; pipx list 2>/dev/null | grep -qi "package $p "; } ;;
 		flatpak)         command -v flatpak >/dev/null 2>&1 && flatpak info "${FLATPAK_REF:-}" >/dev/null 2>&1 ;;
 		*)               return 1 ;;
 	esac
@@ -480,10 +482,12 @@ cmd_install() {
 install_script() {
 	local s="$SCRIPT_DIR/${INSTALL_SCRIPT:?recipe missing INSTALL_SCRIPT}"
 	[ -f "$s" ] || die "installer not found: $s"
-	echo "Building $NAME from source (root required) — see $s ..."
+	echo "Installing $NAME via $INSTALL_SCRIPT (root required) — see $s ..."
 	as_root env INSTALL_DIR="${INSTALL_DIR:-/opt/$1}" INSTALLED_BIN="${INSTALLED_BIN:-}" \
 		MSF_COMMIT="${MSF_COMMIT:-}" RUBY_VERSION="${RUBY_VERSION:-}" \
-		bash "$s" || die "$NAME: source build failed (nothing usable installed)"
+		GEM_NAME="${GEM_NAME:-}" GEM_VERSION="${GEM_VERSION:-}" RUBY_DEPS="${RUBY_DEPS:-}" \
+		CEWL_URL="${CEWL_URL:-}" CEWL_SHA256="${CEWL_SHA256:-}" \
+		bash "$s" || die "$NAME: install failed (nothing usable installed)"
 }
 
 cmd_remove() {
