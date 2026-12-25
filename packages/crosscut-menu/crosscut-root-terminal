@@ -1,14 +1,27 @@
 #!/bin/bash
 # crosscut-root-terminal — open a terminal with a root LOGIN shell (like Kali's
-# "Root Terminal"). Uses `sudo -i`; the default crosscut user is in wheel, so it
-# prompts once for the password. ponytail: pick the first terminal present.
+# "Root Terminal"), painted with a RED profile so an elevated window is obvious.
+# Uses `sudo -i`; the default crosscut user is in wheel, so it prompts once.
+#
+# ponytail: no per-terminal profile files. Set the window colours with the
+# portable OSC sequences (OSC 11 = background, OSC 10 = foreground) — honoured by
+# every VTE terminal (xfce4-terminal, gnome-terminal), konsole and xterm — then
+# exec the root shell. The colour is a window state, so it persists through
+# `sudo -i` and vanishes when the window closes. Add a lab = add nothing.
+BG='#2d0000'   # dark red
+FG='#ffd6d6'   # light red/white, high contrast on the dark red
+# shellcheck disable=SC1003
+payload='printf "\033]11;'"$BG"'\007\033]10;'"$FG"'\007"; exec sudo -i'
+
 for term in xfce4-terminal gnome-terminal konsole xterm; do
 	command -v "$term" >/dev/null 2>&1 || continue
 	case "$term" in
-		xfce4-terminal) exec "$term" --title="root shell" --command="sudo -i" ;;
-		gnome-terminal) exec "$term" --title="root shell" -- sudo -i ;;
-		konsole)        exec "$term" -p tabtitle="root shell" -e sudo -i ;;
-		xterm)          exec "$term" -T "root shell" -e sudo -i ;;
+		# -x/--execute must be LAST: everything after it is the command argv.
+		xfce4-terminal) exec "$term" --title="root shell ⚠" -x bash -c "$payload" ;;
+		gnome-terminal) exec "$term" --title="root shell ⚠" -- bash -c "$payload" ;;
+		konsole)        exec "$term" -p tabtitle="root shell ⚠" -e bash -c "$payload" ;;
+		# xterm takes real colour flags (no flash); OSC in the payload is harmless.
+		xterm)          exec "$term" -T "root shell ⚠" -bg "$BG" -fg "$FG" -e bash -c "$payload" ;;
 	esac
 done
 echo "crosscut-root-terminal: no terminal emulator found" >&2

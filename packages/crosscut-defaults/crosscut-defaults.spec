@@ -12,7 +12,7 @@
 
 Name:           crosscut-defaults
 Version:        45
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Secure-by-default system configuration for Crosscut
 
 License:        MIT
@@ -110,6 +110,18 @@ cat > %{buildroot}%{_sysconfdir}/NetworkManager/conf.d/00-crosscut-no-connectivi
 [connectivity]
 enabled=false
 NMCC
+#  - MAC randomization [opsec]: a security operator is often ON the client's
+#    network; don't burn the real hardware MAC. Randomize per connection for both
+#    Wi-Fi and Ethernet. Override per-connection in NM if a captive portal or a
+#    DHCP reservation needs the stable address.
+cat > %{buildroot}%{_sysconfdir}/NetworkManager/conf.d/00-crosscut-mac-random.conf <<'NMMAC'
+# crosscut: randomize MAC per connection (opsec on client networks) [S2]
+[connection]
+wifi.cloned-mac-address=random
+ethernet.cloned-mac-address=random
+[device]
+wifi.scan-rand-mac-address=yes
+NMMAC
 #  - Browser telemetry: Chromium + Firefox managed policies disabling metrics.
 install -d %{buildroot}%{_sysconfdir}/chromium/policies/managed
 cat > %{buildroot}%{_sysconfdir}/chromium/policies/managed/crosscut-privacy.json <<'CRPOL'
@@ -191,6 +203,7 @@ fi
 # Telemetry / phone-home off (privacy)
 %dir %{_sysconfdir}/NetworkManager/conf.d
 %config(noreplace) %{_sysconfdir}/NetworkManager/conf.d/00-crosscut-no-connectivity.conf
+%config(noreplace) %{_sysconfdir}/NetworkManager/conf.d/00-crosscut-mac-random.conf
 %dir %{_sysconfdir}/chromium
 %dir %{_sysconfdir}/chromium/policies
 %dir %{_sysconfdir}/chromium/policies/managed
@@ -207,6 +220,10 @@ fi
 %{_datadir}/wordlists/rockyou.txt
 
 %changelog
+* Thu Dec 25 2026 Crosscut <noreply@example.invalid> - 45-2
+- Randomize MAC per connection by default (Wi-Fi + Ethernet) for opsec on
+  client networks; override per-connection in NetworkManager when needed.
+
 * Wed Dec 23 2026 Crosscut <noreply@example.invalid> - 45-1
 - Initial secure-by-default config package: systemd presets [S2], default-deny
   inbound firewalld zone [S3], shell defaults, and capture permissions [S7].

@@ -229,7 +229,6 @@ scap-security-guide
 screen
 scrub
 seahorse
-security-menus
 setools-gui
 sherlock-project
 siege
@@ -302,3 +301,4 @@ zulucrypt-console
 ansible
 opentofu
 helm
+xfce4-whiskermenu-plugin

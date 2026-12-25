@@ -1,0 +1,56 @@
+#!/bin/bash
+# crosscut-fw [status|listen PORT[/proto]|close PORT[/proto]|offense|lockdown]
+#
+# The base image ships a default-DENY inbound firewall (the 'crosscut' firewalld
+# zone, target=DROP) [S3], which also blocks the inbound connections offensive
+# work depends on: reverse-shell / C2 callbacks, payload-delivery servers,
+# Responder/ntlmrelayx, etc. This opens them ON DEMAND, at RUNTIME only, so a
+# reboot (or `crosscut-fw lockdown`) returns to the secure baseline — you are
+# often ON the client's network, so ports should not stay open by default.
+#
+# ponytail: no custom state. firewalld's runtime vs permanent split IS the toggle
+# — add-port (runtime) opens, --reload drops every runtime rule back to the
+# permanent default-DROP. A port = one add-port. Lockdown = one reload.
+set -euo pipefail
+
+ZONE=crosscut
+# Common handler / callback ports opened by `offense`. 1337 = classic, 53 = egress
+# that usually survives client firewalls, 445/80/8080/443 = payload + relay.
+OFFENSE_PORTS="443/tcp 4444/tcp 8080/tcp 80/tcp 53/tcp 53/udp 445/tcp 1337/tcp"
+
+norm(){ case "$1" in */*) printf '%s' "$1";; *) printf '%s/tcp' "$1";; esac; }  # bare port -> tcp
+
+# Keep the window open when launched from a menu entry (Terminal=true).
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+
+[ "${1:-}" = _selftest ] && { [ "$(norm 4444)" = 4444/tcp ] && [ "$(norm 53/udp)" = 53/udp ] && { echo ok; exit 0; }; echo FAIL; exit 1; }
+
+command -v firewall-cmd >/dev/null 2>&1 || { echo "firewalld not installed" >&2; exit 1; }
+trap '_hold' EXIT
+
+# Mutations need root; status is read-only.
+fw(){ if [ "$(id -u)" -eq 0 ]; then firewall-cmd "$@"; else sudo firewall-cmd "$@"; fi; }
+
+case "${1:-status}" in
+  status)
+    echo "default zone : $(firewall-cmd --get-default-zone 2>/dev/null || echo '?')"
+    echo "open inbound : $(firewall-cmd --zone="$ZONE" --list-ports 2>/dev/null || echo '(cannot read)')"
+    echo "(runtime only — reboot or 'crosscut-fw lockdown' reverts to default-DROP)"
+    ;;
+  listen|open)
+    p=$(norm "${2:?usage: crosscut-fw listen <port>[/tcp|/udp]}")
+    fw --zone="$ZONE" --add-port="$p" >/dev/null
+    echo ">> opened $p inbound (runtime). Catch your callback; 'crosscut-fw lockdown' when done." ;;
+  close)
+    p=$(norm "${2:?usage: crosscut-fw close <port>[/tcp|/udp]}")
+    fw --zone="$ZONE" --remove-port="$p" >/dev/null && echo ">> closed $p." ;;
+  offense)
+    for p in $OFFENSE_PORTS; do fw --zone="$ZONE" --add-port="$p" >/dev/null; done
+    echo ">> OFFENSE MODE: opened inbound $OFFENSE_PORTS (runtime)."
+    echo ">> Listeners/handlers on these ports will now receive callbacks."
+    echo ">> Revert: crosscut-fw lockdown   (also reverts on reboot)." ;;
+  lockdown)
+    fw --reload >/dev/null   # drops ALL runtime rules -> permanent default-DROP baseline
+    echo ">> LOCKDOWN: runtime-opened ports closed; back to default-DROP inbound." ;;
+  *) echo "usage: crosscut-fw [status|listen PORT|close PORT|offense|lockdown]" >&2; exit 2 ;;
+esac

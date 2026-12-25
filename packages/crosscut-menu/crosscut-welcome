@@ -1,0 +1,42 @@
+#!/bin/bash
+# crosscut-welcome — one-time welcome panel shown on first login, surfacing the
+# security posture and the few things that aren't obvious (default-DROP firewall +
+# crosscut-fw, the default password, how to install Extras). Re-run any time:
+# `crosscut-welcome --force`.
+#
+# ponytail: a flag file is the whole "shown once" machinery; no state service.
+set -euo pipefail
+
+flag="${XDG_CONFIG_HOME:-$HOME/.config}/crosscut/welcome-shown"
+[ "${1:-}" = --force ] || [ ! -e "$flag" ] || exit 0
+mkdir -p "$(dirname "$flag")"
+
+zone=$(firewall-cmd --get-default-zone 2>/dev/null || echo "?")
+se=$(getenforce 2>/dev/null || echo "?")
+
+msg="<b>Welcome to Crosscut</b> — a secure-by-default security workstation.
+
+<b>Firewall:</b> default-DROP inbound (zone: <tt>$zone</tt>). Outbound works; new
+<b>inbound is blocked</b>, incl. reverse-shell/C2 callbacks and payload servers.
+Open ports on demand for offensive work (reverts on reboot):
+    <tt>crosscut-fw offense</tt>   ·   <tt>crosscut-fw listen &lt;port&gt;</tt>   ·   <tt>crosscut-fw lockdown</tt>
+
+<b>Change the default password</b> (user <tt>crosscut</tt> / <tt>crosscut</tt>): run <tt>passwd</tt>.
+<b>Root console:</b> the red Root Terminal in the dock / Crosscut menu.
+<b>MAC address</b> is randomized per connection (opsec); override per-connection in NetworkManager.
+<b>SELinux:</b> <tt>$se</tt>.
+
+<b>Tools:</b> Applications ▸ Crosscut (by category), Security Labs, Incident Response.
+<b>Optional/licensed tools</b> (Burp, Ghidra, WRAITH-ESP, …): Crosscut ▸ Extras ▸ Install extra tools.
+<b>Engagement workspace:</b> <tt>crosscut-engagement new &lt;client&gt;</tt> → ~/engagements/…
+
+For authorized security testing only."
+
+if command -v yad >/dev/null 2>&1; then
+  yad --info --title="Welcome to Crosscut" --window-icon=crosscut --image=crosscut \
+      --width=640 --borders=14 --text="$msg" --button=OK:0 2>/dev/null || true
+else
+  printf '%s\n' "$msg" | sed 's/<[^>]*>//g'
+fi
+
+: > "$flag" 2>/dev/null || true

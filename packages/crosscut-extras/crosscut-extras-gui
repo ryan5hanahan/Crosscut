@@ -32,6 +32,9 @@ while IFS=$'\t' read -r id state todo method name size vendor summary; do
 	# Human status: installed / available / needs-pin (TODO_VERIFY, not installable).
 	status="$state"
 	[ "$todo" = 1 ] && status="needs-pin"
+	# Bound the Description column: yad's --ellipsize on the expand column is
+	# unreliable, so the longest summary otherwise stretches the window off-screen.
+	[ "${#summary}" -gt 58 ] && summary="${summary:0:57}…"
 	rows+=( FALSE "$name" "$status" "${size:-—}" "${method:-—}" "${summary:-}" "$id" )
 done < <("$CE" list --porcelain)
 
@@ -43,7 +46,10 @@ sel=$(yad --list --checklist --separator=$'\n' --print-column=7 \
 	--text-width=70 \
 	--expand-column=6 --ellipsize=END \
 	--text="<b>Optional / licence-restricted tools &amp; datasets</b>
-Tick what to install, then <b>Install selected</b>. Each item fetches from its vendor <b>on demand with your consent</b>; crosscut never hosts or redistributes it. <i>needs-pin</i> items await a verified source and will refuse to install until pinned." \
+Tick what to install, then <b>Install selected</b>. Each item fetches from
+its vendor <b>on demand with your consent</b>; crosscut never hosts or
+redistributes it. <i>needs-pin</i> items await a verified source and will
+refuse to install until pinned." \
 	--column=":CHK" --column="Tool" --column="Status" --column="Size" \
 	--column="Via" --column="Description" --column="id:HD" \
 	--button="Close:1" --button="Install selected:0" \

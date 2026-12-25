@@ -115,9 +115,15 @@ Import the `.qcow2`/`.raw` into UTM or QEMU (UEFI/edk2 firmware). The appliance
 boots straight to an Xfce desktop — no installer, no greeter password prompt.
 
 - **Default login:** `crosscut` / `crosscut` (member of `wheel`).
-- **Change it immediately.** A desktop notification reminds you on first login;
-  open a terminal and run `passwd`. The default-DROP firewall + disabled sshd
-  mean these credentials are not remotely reachable, but change them anyway.
+- **Change it immediately.** Open a terminal and run `passwd`. The default-DROP
+  firewall + disabled sshd mean these credentials are not remotely reachable, but
+  change them anyway.
+- **First-run welcome.** On first login a one-time `crosscut-welcome` panel (yad)
+  surfaces the security posture: the default-DROP firewall + `crosscut-fw` usage,
+  the reminder to change the default password, MAC randomization, the SELinux
+  state, and how to find tools / install Extras. It self-disables after showing
+  (per-user flag `~/.config/crosscut/welcome-shown`); re-show it with
+  `crosscut-welcome --force` or the "Crosscut Welcome" menu entry.
 
 ---
 
@@ -180,6 +186,19 @@ Masking an absent unit is a harmless dangling symlink.
 Also here: LLMNR/mDNS turned off in `systemd-resolved` (its stub resolver stays
 on loopback `127.0.0.53` only), non-root packet capture (`wireshark` group +
 `cap_net_raw,cap_net_admin` file caps on `dumpcap`), and `umask 027`.
+
+**Opt-in escape hatch for offensive work (`crosscut-fw`).** The default-DROP
+posture also blocks the *inbound* connections offensive work needs — reverse-
+shell / C2 callbacks, payload-delivery servers (`python -m http.server`,
+impacket `smbserver`), Responder/ntlmrelayx. `crosscut-fw` opens ports **at
+runtime only**, so a reboot always returns to the secure default-DROP baseline
+(important because operators are often *on* the client's network):
+`crosscut-fw status`, `crosscut-fw listen <port>[/proto]` (open one port),
+`crosscut-fw offense` (open the common handler ports 443, 4444, 8080, 80, 53,
+445, 1337), `crosscut-fw lockdown` (`firewall-cmd --reload` — drops every
+runtime-opened port, back to default-DROP). Menu entries "Firewall: Offense
+Mode / Lockdown / Status" under Crosscut. The default posture is **unchanged** —
+`crosscut-fw` is purely the opt-in toggle.
 
 ### 2. `selinux=0` is baked into the appliance kernel cmdline
 
@@ -323,27 +342,44 @@ closed**:
 Root is requested **only for the install step**, never for the download. A
 recipe with unverified URL/checksum carries `TODO_VERIFY=1`: it shows as
 `available*` in the list and **install is refused until pinned**. There is a
-`yad` GUI (`crosscut-extras-gui`) over the same engine. ~31 recipes ship today
+`yad` GUI (`crosscut-extras-gui`) over the same engine. ~39 recipes ship today
 (Burp Suite is the fully-pinned worked example; also Metasploit, Nessus, Maltego,
 Ghidra, IDA Free, VS Code/VSCodium, PowerShell, SecLists, note tools, and more).
 
-### 10. Menus: Crosscut + Incident Response, with on-demand labs & IR stacks
+One of these is **WRAITH-ESP** — a browser-hooking framework / BeEF successor
+(ryan5hanahan's fork of Arcanum-Sec/wraith), pinned to a commit archive + SHA256.
+It installs its source to `/opt/wraith-esp`; the **Crosscut ▸ C2 ▸ WRAITH-ESP**
+launcher (`crosscut-wraith`) copies it into `$HOME`, bridges its `docker compose`
+calls to rootless **podman**, and runs its interactive `setup.sh` (container
+build + operator credentials). Apache-2.0; authorized testing only.
 
-**Decision.** `crosscut-menu` generates (from `tools.tsv`, via `gen.sh`) **two
-top-level Xfce menus** — **Crosscut** and **Incident Response**:
+### 10. Menus: Crosscut + Security Labs + Incident Response, with on-demand labs & IR stacks
+
+**Decision.** `crosscut-menu` generates (from `tools.tsv`, via `gen.sh`) **three
+top-level Xfce menus** — **Crosscut**, **Security Labs** and **Incident Response**:
 
 1. **Crosscut** — one submenu per catalog category (16 categories), a launcher
-   per catalogued tool, the "Install extra tools" (Extras) entry, and a
-   **Security Labs** submenu: browser links (Hack The Box, TryHackMe, PortSwigger
-   Academy, pwn.college, OverTheWire, VulnHub) **plus local container labs** —
-   `crosscut-lab` runs single deliberately-vulnerable targets (OWASP Juice Shop,
-   DVWA) as rootless podman containers and opens the browser.
-2. **Incident Response** — `crosscut-stack` stands up multi-container IR/SIEM
+   per catalogued tool, the "Install extra tools" (Extras) entry, the "Firewall:
+   Offense Mode / Lockdown / Status" entries (see decision 1), and the
+   **Security Labs** submenu (duplicated here for convenience).
+2. **Security Labs** — now also its own **top-level** menu (sorts alphabetically
+   among the stock menus, e.g. between Office and System), while staying
+   duplicated as a submenu under Crosscut: browser links (Hack The Box,
+   TryHackMe, PortSwigger Academy, pwn.college, OverTheWire, VulnHub) **plus
+   local container labs** — `crosscut-lab` runs single deliberately-vulnerable
+   targets (OWASP Juice Shop, DVWA) as rootless podman containers and opens the
+   browser.
+3. **Incident Response** — `crosscut-stack` stands up multi-container IR/SIEM
    stacks on demand via rootless `podman-compose`: Timesketch (one-click, with a
    pre-up hook), Wazuh, Elastic (ELK).
 
 **Why.** Labs and IR stacks are heavy (multi-GB images), so **nothing is baked
 into the base image** — they pull on first `up` and tear down with `down`.
+crosscut ships its own menu, so the Fedora Security Lab `security-menus` package
+(which added a redundant stock "Security Lab" top-level menu duplicating
+crosscut's own categories) is excluded — marked `status=skip` in the catalog,
+dropped from `image/crosscut-fedora.list`, and no longer pulled in by the
+`crosscut-tools` metapackage.
 Shipping them as thin launchers over on-demand containers keeps the appliance
 lean while still a one-click away. Every tool launcher carries `TryExec=<cmd>` so
 the desktop only shows a tool as runnable when its binary is actually present —
@@ -370,8 +406,33 @@ included.
 
 ## Using the appliance
 
-- **Menus.** Xfce Applications menu → **Crosscut** (tools by category + Extras +
-  the **Security Labs** submenu) and **Incident Response**.
+- **Menus.** The panel's application menu is the searchable **Whisker menu**
+  (`xfce4-whiskermenu-plugin`) — type to filter the 900+ tool catalog. Under it:
+  **Crosscut** (tools by category + Extras, with Security Labs duplicated as a
+  submenu and the "Firewall: …", "New Engagement", "Crosscut Welcome" and red Root
+  Terminal entries), the top-level **Security Labs** menu, and **Incident
+  Response**.
+- **Dock.** The bottom Xfce dock (panel-2) carries a one-click red **Root
+  Terminal** launcher placed right after the normal terminal.
+- **Root terminal.** The Root Terminal launcher opens a red-tinted window
+  (dark-red `#2d0000` background, `#ffd6d6` foreground, title "root shell ⚠",
+  like Kali's) via portable OSC 10/11 escapes — across xfce4-terminal / gnome-
+  terminal / konsole / xterm — then runs `sudo -i`.
+- **Firewall (offensive work).** The base image is default-DROP inbound, which
+  also blocks reverse-shell / C2 callbacks and payload-delivery servers.
+  `crosscut-fw offense` opens the common handler ports at runtime,
+  `crosscut-fw listen <port>[/proto]` opens one, `crosscut-fw status` lists what
+  is open, `crosscut-fw lockdown` reverts to default-DROP. Runtime-only — a
+  reboot returns to the secure baseline.
+- **MAC randomization (opsec).** NetworkManager randomizes the MAC per
+  connection for both Wi-Fi and Ethernet by default, so being *on* a client's
+  network doesn't burn your real hardware address. Override it per-connection in
+  NetworkManager when a captive portal or DHCP reservation needs the stable MAC.
+- **Engagements.** `crosscut-engagement new <client>` scaffolds
+  `~/engagements/<YYYY-MM-DD>_<client>/{recon,scans,loot,evidence,notes,report}`
+  plus a `NOTES.md` template; `crosscut-engagement list` and `… path <client>`
+  round it out. The "New Engagement" menu entry (under Crosscut) prompts for the
+  client name. Override the base dir with `$CROSSCUT_ENGAGEMENTS`.
 - **Tools.** ~390 are present out of the box (nmap, wireshark, john, hydra,
   aircrack-ng, ettercap, sqlmap, nikto, amass, bettercap, recon-ng, wifite, …).
   Clicking a launcher opens a stay-open terminal presenting the tool.

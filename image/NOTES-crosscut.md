@@ -15,6 +15,27 @@ appliance on the proven T0.3 kiwi flow, then we boot-test it under qemu/HVF.
   4. `systemctl preset-all` in kiwi `config.sh` (writable rootfs at build) — at
      firstboot the rootfs is read-only and preset-all fails, so posture must be
      baked at build time.
+  5. `chmod u+s /usr/bin/newuidmap /usr/bin/newgidmap` in `config.sh`. Fedora
+     ships these with `cap_setuid`/`cap_setgid` as FILE CAPABILITIES
+     (`security.capability` xattrs), but the rootfs is synced via an rsync shim
+     that strips `--xattrs` (the no-SELinux builder kernel can't relabel), so
+     those caps are lost and every rootless container (the Security Labs
+     containers + the IR/SIEM `podman-compose` stacks) fails with
+     `newuidmap: write to uid_map failed: Operation not permitted`. The setuid
+     mode bit survives the xattr-stripping rsync and `newuidmap`/`newgidmap` run
+     safely setuid-root (they still enforce `/etc/subuid`/`/etc/subgid`).
+     `build-liveiso.sh` does the same. Verified `-rwsr-xr-x` in the built image.
+  6. the `xfce4-whiskermenu-plugin` package, so the panel's application menu is
+     the searchable Whisker menu instead of the stock `applicationsmenu` (better
+     for the 900+ tool catalog).
+  7. a crosscut-owned `xfce4-panel.xml` shipped in `/etc/skel` and the `crosscut`
+     user's `~/.config` (same skel mechanism used for xsettings). It sets
+     `plugin-1` to `whiskermenu` and adds a one-click red Root Terminal launcher
+     to the bottom dock (panel-2), right after the normal terminal.
+  8. the `crosscut-welcome` autostart entry
+     (`/etc/xdg/autostart/crosscut-welcome.desktop`), so the one-time first-run
+     welcome panel shows on first login (self-disables via the per-user flag
+     `~/.config/crosscut/welcome-shown`).
 
 ## Boot evidence (observed on serial, 13:51 rebuild, root UUID 0a9c7ee9)
 edk2 BdsDxe UEFI → grub2 → `Linux 7.3.10-300.fc45.aarch64` → systemd
@@ -37,6 +58,11 @@ Full capture: `out/appliance/aarch64-crosscut/boot-serial-{full.log,evidence.txt
   (D-Bus-activated); `resolved` LLMNR/mDNS off via `resolved.conf.d` (stub DNS stays
   on loopback 127.0.0.53, not a network listener).
 - sshd disabled; firewalld default zone = `crosscut` (target DROP).
+- Operator caveat: default-DROP also blocks INBOUND offensive callbacks
+  (reverse shells / C2, payload-delivery servers, Responder/ntlmrelayx). The
+  opt-in `crosscut-fw` command (`status`/`listen`/`offense`/`lockdown`) opens
+  ports at RUNTIME ONLY, so a reboot restores the default-DROP baseline — the
+  persisted posture above is unchanged.
 
 ## Caveats (honest, for production)
 1. **SELinux (enforcing needs a native SELinux builder — confirmed)**: the libkrun

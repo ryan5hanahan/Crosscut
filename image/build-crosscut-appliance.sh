@@ -189,6 +189,17 @@ if ! id crosscut >/dev/null 2>&1; then
   useradd -m -G wheel -c crosscut -s /bin/bash crosscut
   echo 'crosscut:crosscut' | chpasswd
 fi
+
+# Rootless podman: newuidmap/newgidmap need CAP_SETUID/CAP_SETGID to set up the
+# user namespace. Fedora ships these as FILE CAPABILITIES (security.capability
+# xattr), but our image build syncs the rootfs with --xattrs stripped (the
+# no-SELinux builder kernel can't relabel; see the rsync shim below), so those
+# caps are lost and every rootless container (labs + IR/SIEM stacks) dies with
+# "newuidmap: write to uid_map failed: Operation not permitted / should have
+# setuid or have filecaps setuid". The setuid bit is a plain mode bit — it
+# survives the xattr-less rsync — and satisfies both binaries, which are designed
+# to run setuid-root (they still enforce the /etc/sub[ug]id allocations). [F-labs]
+for b in /usr/bin/newuidmap /usr/bin/newgidmap; do [ -e "$b" ] && chmod u+s "$b"; done
 # Place the enhanced zshrc (zsh owns /etc/skel/.zshrc, so crosscut-defaults ships
 # it privately; copy it over the stub here, post-transaction — no RPM conflict).
 if [ -f /usr/share/crosscut-defaults/skel.zshrc ]; then
@@ -277,6 +288,118 @@ for base in /etc/skel /home/crosscut; do
 </channel>
 XSET
 done
+
+# Bottom dock (xfce4 panel-2): add a Root Terminal launcher next to the terminal.
+# Ship a full xfce4-panel.xml (same structure as /etc/xdg/.../panel/default.xml)
+# in skel + the crosscut user, so the dock carries a one-click red root console.
+# plugin-19 = launcher -> crosscut-root-terminal.desktop; inserted after the
+# normal-terminal launcher (plugin 13) in panel-2's order.
+PANEL_REL=".config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml"
+for base in /etc/skel /home/crosscut; do
+  mkdir -p "$base/$(dirname "$PANEL_REL")"
+  cat > "$base/$PANEL_REL" <<'PANEL'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="configver" type="int" value="2"/>
+  <property name="panels" type="array">
+    <value type="int" value="1"/>
+    <value type="int" value="2"/>
+    <property name="dark-mode" type="bool" value="true"/>
+    <property name="panel-1" type="empty">
+      <property name="position" type="string" value="p=6;x=0;y=0"/>
+      <property name="length" type="uint" value="100"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="icon-size" type="uint" value="16"/>
+      <property name="size" type="uint" value="26"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="1"/>
+        <value type="int" value="2"/>
+        <value type="int" value="3"/>
+        <value type="int" value="4"/>
+        <value type="int" value="5"/>
+        <value type="int" value="6"/>
+        <value type="int" value="7"/>
+        <value type="int" value="8"/>
+        <value type="int" value="9"/>
+        <value type="int" value="10"/>
+      </property>
+    </property>
+    <property name="panel-2" type="empty">
+      <property name="autohide-behavior" type="uint" value="1"/>
+      <property name="position" type="string" value="p=10;x=0;y=0"/>
+      <property name="length" type="uint" value="1"/>
+      <property name="position-locked" type="bool" value="true"/>
+      <property name="size" type="uint" value="48"/>
+      <property name="plugin-ids" type="array">
+        <value type="int" value="11"/>
+        <value type="int" value="12"/>
+        <value type="int" value="13"/>
+        <value type="int" value="19"/>
+        <value type="int" value="14"/>
+        <value type="int" value="15"/>
+        <value type="int" value="16"/>
+        <value type="int" value="17"/>
+        <value type="int" value="18"/>
+      </property>
+    </property>
+  </property>
+  <property name="plugins" type="empty">
+    <property name="plugin-1" type="string" value="whiskermenu"/>
+    <property name="plugin-2" type="string" value="tasklist">
+      <property name="grouping" type="uint" value="1"/>
+    </property>
+    <property name="plugin-3" type="string" value="separator">
+      <property name="expand" type="bool" value="true"/>
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-4" type="string" value="pager"/>
+    <property name="plugin-5" type="string" value="separator">
+        <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-6" type="string" value="systray">
+        <property name="square-icons" type="bool" value="true"/>
+    </property>
+    <property name="plugin-7" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-8" type="string" value="clock"/>
+    <property name="plugin-9" type="string" value="separator">
+      <property name="style" type="uint" value="0"/>
+    </property>
+    <property name="plugin-10" type="string" value="actions"/>
+    <property name="plugin-11" type="string" value="showdesktop"/>
+    <property name="plugin-12" type="string" value="separator"/>
+    <property name="plugin-13" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-terminal-emulator.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-19" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="crosscut-root-terminal.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-14" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-file-manager.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-15" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-web-browser.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-16" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="xfce4-appfinder.desktop"/>
+      </property>
+    </property>
+    <property name="plugin-17" type="string" value="separator"/>
+    <property name="plugin-18" type="string" value="directorymenu"/>
+  </property>
+</channel>
+PANEL
+done
 chown -R crosscut:crosscut /home/crosscut/.config
 
 # Xorg.wrap otherwise refuses startx with "Only console users are allowed to run
@@ -296,6 +419,17 @@ Exec=sh -c 'notify-send -u critical "crosscut security" "Default login is crossc
 Terminal=false
 X-GNOME-Autostart-enabled=true
 RMND
+
+# One-time welcome / posture panel on first login (crosscut-welcome self-disables
+# via a per-user flag file after it is shown once; re-show from the Crosscut menu).
+cat > /etc/xdg/autostart/crosscut-welcome.desktop <<'WELC'
+[Desktop Entry]
+Type=Application
+Name=Crosscut Welcome
+Exec=sh -c 'sleep 4; crosscut-welcome'
+Terminal=false
+X-GNOME-Autostart-enabled=true
+WELC
 exit 0
 SHIM
   mv "$DESC/config.sh.new" "$DESC/config.sh"

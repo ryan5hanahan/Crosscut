@@ -69,3 +69,4 @@ urlfinder	status=pkg	note=projectdiscovery Go CLI
 vectr	status=skip	note=Java Tomcat purple-team web platform delivered as Docker containers not RPM-packageable
 witnessme	status=pkg	note=byt3bl33d3r Python tool packageable from upstream
 zenmap	status=pkg	note=Python GTK official nmap GUI packageable from upstream
+security-menus	status=skip	note=menu chrome for the Fedora Security Lab (redundant top-level "Security Lab" menu); crosscut ships its own menu via crosscut-menu, so this is excluded

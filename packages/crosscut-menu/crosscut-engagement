@@ -1,0 +1,60 @@
+#!/bin/bash
+# crosscut-engagement — scaffold a per-engagement workspace under ~/engagements.
+#   crosscut-engagement new <client>   create a dated workspace + open it
+#   crosscut-engagement list           list existing engagements
+#   crosscut-engagement path <client>  print the newest matching path (for cd)
+#
+# ponytail: just mkdir -p a conventional tree + a NOTES.md stub. No database, no
+# state; the directory layout IS the structure.
+set -euo pipefail
+
+ROOT="${CROSSCUT_ENGAGEMENTS:-$HOME/engagements}"
+SUBDIRS="recon scans loot evidence notes report"
+
+# Keep the window open when launched from a menu entry (Terminal=true).
+_hold(){ if [ -t 1 ] && [ "${_MENU:-0}" = 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+trap _hold EXIT
+
+slug(){ printf '%s' "$1" | tr '[:upper:] ' '[:lower:]-' | tr -cd 'a-z0-9-_'; }
+
+case "${1:-list}" in
+  new)
+    client="${2:-}"
+    # Launched from the menu with no arg: prompt interactively.
+    if [ -z "$client" ] && [ -t 0 ]; then printf 'Client / engagement name: '; read -r client; fi
+    [ -n "$client" ] || { echo "usage: crosscut-engagement new <client>" >&2; exit 2; }
+    name=$(slug "$client")
+    [ -n "$name" ] || { echo "client name reduces to empty slug" >&2; exit 2; }
+    dir="$ROOT/$(date +%Y-%m-%d)_$name"
+    for s in $SUBDIRS; do mkdir -p "$dir/$s"; done
+    if [ ! -e "$dir/NOTES.md" ]; then
+      cat > "$dir/NOTES.md" <<EOF
+# Engagement: $client
+Started: $(date '+%Y-%m-%d %H:%M %Z')   Host: $(hostname)
+
+## Scope
+
+## Credentials / access
+
+## Timeline
+
+## Findings
+
+## Loot / evidence index
+EOF
+    fi
+    echo ">> workspace ready: $dir"
+    printf '   %s/\n' $SUBDIRS | sed "s#^   #   $dir/#"
+    # Open it if a GUI is around; harmless on a headless shell.
+    command -v xdg-open >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ] && xdg-open "$dir" >/dev/null 2>&1 || true
+    ;;
+  list)
+    [ -d "$ROOT" ] || { echo "no engagements yet. Create one:  crosscut-engagement new <client>"; exit 0; }
+    echo "engagements under $ROOT:"; ls -1 "$ROOT" 2>/dev/null | sed 's/^/  /' || true
+    ;;
+  path)
+    name=$(slug "${2:?usage: crosscut-engagement path <client>}")
+    ls -1d "$ROOT"/*_"$name" 2>/dev/null | sort | tail -1 || { echo "no match for '$2'" >&2; exit 1; }
+    ;;
+  *) echo "usage: crosscut-engagement [new <client>|list|path <client>]" >&2; exit 2 ;;
+esac

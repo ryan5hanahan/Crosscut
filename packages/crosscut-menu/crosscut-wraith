@@ -1,0 +1,46 @@
+#!/bin/bash
+# crosscut-wraith — launch WRAITH-ESP (browser-hook framework / BeEF successor)
+# with ROOTLESS podman. The source is installed on demand via the Extras installer
+# to /opt/wraith-esp (read-only template); this copies it into your home (its
+# setup.sh writes .env + ./data and must write), bridges its `docker compose`
+# calls to podman, and runs its interactive setup.sh (build + start + operator
+# credentials). FOR AUTHORIZED TESTING ONLY.
+#
+# ponytail: no reimplementation of wraith's setup. One docker->podman shim on PATH
+# is the whole bridge; wraith's own setup.sh does the rest.
+set -euo pipefail
+
+SRC=/opt/wraith-esp
+shim=""
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+cleanup(){ _rc=$?; [ -n "$shim" ] && rm -rf "$shim" 2>/dev/null; [ "$_rc" -ne 0 ] && printf "\n>> crosscut-wraith failed (exit %s) — see above.\n" "$_rc"; _hold; }
+trap cleanup EXIT
+# Rootless podman needs a runtime dir; a getty+startx session may not export it.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+[ -d "$XDG_RUNTIME_DIR" ] || { mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null && chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null; } || true
+
+if [ ! -e "$SRC/setup.sh" ]; then
+	echo ">> WRAITH-ESP is not installed yet."
+	echo ">> Install it first:  Crosscut > Extras > Install extra tools   (tick WRAITH-ESP)"
+	echo ">>               or:  crosscut-extras install wraith-esp"
+	exit 1
+fi
+command -v podman >/dev/null 2>&1          || { echo "podman not installed" >&2; exit 1; }
+command -v podman-compose >/dev/null 2>&1  || { echo "podman-compose not installed" >&2; exit 1; }
+
+# Writable working copy (setup.sh writes .env + data/ here; persists across runs).
+work="${XDG_DATA_HOME:-$HOME/.local/share}/crosscut/wraith-esp"
+if [ ! -e "$work/setup.sh" ]; then mkdir -p "$work"; cp -r "$SRC/." "$work/"; fi
+
+# Bridge: wraith's setup.sh calls `docker compose`; map docker -> podman (podman
+# routes `compose` to podman-compose). Throwaway shim dir, front of PATH.
+shim="$(mktemp -d)"
+printf '#!/bin/sh\nexec podman "$@"\n' > "$shim/docker"
+chmod +x "$shim/docker"
+export PATH="$shim:$PATH"
+
+cd "$work"
+echo ">> WRAITH-ESP — AUTHORIZED TESTING ONLY. Running its setup (first run builds the container)…"
+echo ">> Operator console will be at http://127.0.0.1:3000/operator/ once it starts."
+echo
+./setup.sh

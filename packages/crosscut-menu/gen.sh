@@ -205,6 +205,80 @@ Categories=X-crosscut-system;
 Keywords=root;shell;sudo;terminal;admin;privileged;
 EOF
 
+# --- Firewall control: open inbound on demand to catch reverse shells / host -----
+# payloads, then lock back down. The base image is default-DROP inbound [S3], which
+# otherwise blocks callbacks. These run in a terminal (crosscut-fw holds the window
+# + prompts for sudo). ponytail: emit one .desktop per verb in a small loop.
+emit_fw() {  # <verb> <Name> <Comment> <icon> <keywords>
+	cat > "$root/applications/crosscut-fw-$1.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=$2
+GenericName=Firewall control
+Comment=$3
+TryExec=crosscut-fw
+Exec=crosscut-fw $1
+Icon=$4
+Terminal=true
+Categories=X-crosscut-system;
+Keywords=$5
+EOF
+}
+emit_fw offense  "Firewall: Offense Mode" "Open common handler ports (443,4444,8080,…) to catch reverse shells — runtime only" security-low        "firewall;offense;reverse;shell;handler;c2;listener;callback;"
+emit_fw lockdown "Firewall: Lockdown"     "Close all runtime-opened ports; return to default-DROP inbound"                     security-high       "firewall;lockdown;close;drop;secure;"
+emit_fw status   "Firewall: Status"       "Show the default zone and any runtime-opened inbound ports"                         network-firewall    "firewall;status;ports;zone;"
+
+# --- WRAITH-ESP: browser-hook framework (BeEF successor), launched via rootless --
+# podman. Installed on demand via Extras to /opt/wraith-esp; crosscut-wraith builds
+# + runs it. X-crosscut-c2 places it in the C2 menu. TryExec gates on the launcher.
+cat > "$root/applications/crosscut-wraith.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=WRAITH-ESP (browser hook)
+GenericName=Browser-hooking framework
+Comment=BeEF-successor browser hook / operator console (install via Extras first) — authorized testing only
+TryExec=crosscut-wraith
+Exec=crosscut-wraith
+Icon=network-transmit-receive
+Terminal=true
+Categories=X-crosscut-c2;
+Keywords=wraith;beef;browser;hook;xss;c2;exploit;operator;
+EOF
+
+# --- Engagement workspace scaffolder (crosscut-engagement) --------------------
+cat > "$root/applications/crosscut-engagement.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=New Engagement
+GenericName=Engagement workspace
+Comment=Create a dated ~/engagements/<client> workspace (recon/scans/loot/evidence/notes/report)
+TryExec=crosscut-engagement
+Exec=env _MENU=1 crosscut-engagement new
+Icon=folder-new
+Terminal=true
+Categories=X-crosscut-system;
+Keywords=engagement;workspace;client;project;notes;loot;report;
+EOF
+
+# --- First-run welcome / posture panel (re-show on demand) --------------------
+cat > "$root/applications/crosscut-welcome.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Crosscut Welcome
+GenericName=Posture & getting started
+Comment=Show the Crosscut welcome / security-posture panel again
+TryExec=crosscut-welcome
+Exec=crosscut-welcome --force
+Icon=crosscut
+Terminal=false
+Categories=X-crosscut-system;
+Keywords=welcome;help;posture;firewall;getting;started;
+EOF
+
 # --- One .desktop per catalogued tool, generated from tools.tsv --------------
 # Columns (1-indexed): 1 id 2 tool 3 summary 6 category 9 status 10 rpm
 #                     12 tier 14 offline 15 privileges
@@ -277,16 +351,29 @@ menu="$root/xdg/menus/applications-merged/crosscut.menu"
 	printf '      <Directory>crosscut-extras.directory</Directory>\n'
 	printf '      <Include><Filename>crosscut-extras-install.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-root-terminal.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-fw-offense.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-fw-lockdown.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-fw-status.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-engagement.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-welcome.desktop</Filename></Include>\n'
 	printf '      <Include><Category>X-crosscut-extras</Category></Include>\n'
 	printf '    </Menu>\n'
-	# Security Labs: a submenu UNDER Crosscut (links + local labs live inside the
-	# Crosscut menu, not as a separate top-level menu).
+	# Security Labs: ALSO duplicated as a submenu under Crosscut (an app entry may
+	# belong to several menus), so the labs/links stay reachable inside Crosscut.
 	printf '    <Menu>\n'
 	printf '      <Name>crosscut-labs</Name>\n'
 	printf '      <Directory>crosscut-labs.directory</Directory>\n'
 	printf '      <Include><Category>X-crosscut-labs</Category></Include>\n'
 	printf '    </Menu>\n'
 	echo '  </Menu>'
+	# Security Labs as a TOP-LEVEL menu (sorts alphabetically, e.g. between Office
+	# and System). Same directory + category as the Crosscut submenu above, so the
+	# same labs/links appear in both places.
+	printf '  <Menu>\n'
+	printf '    <Name>crosscut-labs</Name>\n'
+	printf '    <Directory>crosscut-labs.directory</Directory>\n'
+	printf '    <Include><Category>X-crosscut-labs</Category></Include>\n'
+	printf '  </Menu>\n'
 	# Incident Response remains a top-level menu.
 	printf '  <Menu>\n'
 	printf '    <Name>crosscut-ir</Name>\n'

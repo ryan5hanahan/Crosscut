@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        1%{?dist}
+Release:        5%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -16,6 +16,10 @@ Source3:        crosscut-lab
 Source4:        crosscut-stack
 Source5:        stacks.tar.gz
 Source6:        crosscut-root-terminal
+Source7:        crosscut-fw
+Source8:        crosscut-wraith
+Source9:        crosscut-engagement
+Source10:       crosscut-welcome
 
 # The one "Install extra tools" entry drives crosscut-extras (default image,
 # separate package). Soft dep: the menu is useful without it, the entry just
@@ -66,6 +70,10 @@ install -D -m 0755 %{SOURCE3} %{buildroot}%{_bindir}/crosscut-lab
 # the shipped stack templates (compose.yaml + stack.meta per stack).
 install -D -m 0755 %{SOURCE4} %{buildroot}%{_bindir}/crosscut-stack
 install -D -m 0755 %{SOURCE6} %{buildroot}%{_bindir}/crosscut-root-terminal
+install -D -m 0755 %{SOURCE7} %{buildroot}%{_bindir}/crosscut-fw
+install -D -m 0755 %{SOURCE8} %{buildroot}%{_bindir}/crosscut-wraith
+install -D -m 0755 %{SOURCE9} %{buildroot}%{_bindir}/crosscut-engagement
+install -D -m 0755 %{SOURCE10} %{buildroot}%{_bindir}/crosscut-welcome
 install -d %{buildroot}%{_datadir}/crosscut/stacks
 tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 
@@ -77,6 +85,10 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_bindir}/crosscut-lab
 %{_bindir}/crosscut-stack
 %{_bindir}/crosscut-root-terminal
+%{_bindir}/crosscut-fw
+%{_bindir}/crosscut-wraith
+%{_bindir}/crosscut-engagement
+%{_bindir}/crosscut-welcome
 %dir %{_datadir}/crosscut
 %{_datadir}/crosscut/stacks
 %dir %{_sysconfdir}/xdg/menus/applications-merged
@@ -85,5 +97,22 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-5
+- Add crosscut-engagement (dated ~/engagements workspace scaffolder) and
+  crosscut-welcome (first-run posture panel), with Crosscut menu entries.
+
+* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-4
+- Add crosscut-wraith launcher + a C2 menu entry for WRAITH-ESP (browser-hook
+  framework / BeEF successor), installed on demand via Extras and run rootless.
+
+* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
+- Add crosscut-fw: on-demand firewall toggle (listen/offense/lockdown/status)
+  so operators can catch reverse shells / host payloads past the default-DROP
+  inbound zone at runtime, reverting on reboot. Menu entries under Crosscut.
+
+* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
+- Security Labs promoted to a top-level menu (also kept nested under Crosscut)
+- Root Terminal now opens a red-profile window (OSC 10/11) like Kali's
+
 * Wed Dec 23 2026 crosscut <noreply@crosscut.invalid> - 45-1
 - Initial menu, launchers and offline catalog generated from tools.tsv [F8, F26]

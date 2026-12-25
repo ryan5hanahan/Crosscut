@@ -21,7 +21,7 @@ CATEGORIES="recon vuln web passwords wireless exploit sniff-spoof post-exploit f
 # RELEASEVER from the pinned target; release_rev is the recorded monotonic
 # revision — bump on inventory/profile changes, not on rebuilds (SPEC §5).
 RELEASEVER=$(. "$ENVFILE"; printf '%s' "$RELEASEVER")
-RELEASE_REV=1
+RELEASE_REV=2
 
 # Fail (nonzero) if any eligible provider has an empty rpm — never drop silently.
 bad=$(awk -F'\t' 'NR>1 && ($9=="fedora"||$9=="pkg"||$9=="equiv") && $10=="" {print $1}' "$TSV")

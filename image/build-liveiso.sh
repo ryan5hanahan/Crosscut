@@ -183,6 +183,13 @@ fi
 # tools read it). Cosmetic for the live ISO (boots from the kiwi iso template).
 ln -sf ../usr/lib/os-release /etc/system-release
 
+# Rootless podman: newuidmap/newgidmap ship as file capabilities (xattr), but the
+# rsync shim below strips --xattrs (no-SELinux builder), so caps are lost and
+# rootless labs/stacks fail with "newuidmap ... Operation not permitted". The
+# setuid bit is a mode bit (survives the xattr-less rsync) and satisfies both
+# binaries, which run safely setuid-root (they enforce /etc/sub[ug]id). [F-labs]
+for b in /usr/bin/newuidmap /usr/bin/newgidmap; do [ -e "$b" ] && chmod u+s "$b"; done
+
 # crosscut-check: one-shot printing identity + posture evidence to the console.
 cat > /usr/local/bin/crosscut-check <<"CHK"
 #!/bin/bash
