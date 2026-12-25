@@ -1,4 +1,6 @@
 Name:           hashid
+# Epoch 1: out-version fedora-obsolete-packages (Obsoletes hashid < ...); keeps it across dnf update
+Epoch:          1
 Version:        3.1.4
 Release:        1%{?dist}
 Summary:        Identify the different types of hashes used to encrypt data

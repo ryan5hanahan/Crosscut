@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -112,6 +112,9 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-10
+- wazuh stack: fully-qualify images to docker.io/wazuh/* so podman does not
+  prompt for a registry (and does not pick a wrong one).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-9
 - crosscut-engagement: add `bb <program>` bug-bounty workspace (scope/recon/
   findings/reports + report template) and a "New Bug-Bounty Program" menu entry.

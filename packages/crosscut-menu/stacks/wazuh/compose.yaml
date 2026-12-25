@@ -44,7 +44,7 @@
 
 services:
   wazuh-certs-generator:
-    image: wazuh/wazuh-certs-generator:0.0.5
+    image: docker.io/wazuh/wazuh-certs-generator:0.0.5
     hostname: wazuh-certs-generator
     restart: "no"
     # Run the official generator, then make the cert dir traversable (the tool
@@ -59,7 +59,7 @@ services:
       - wazuh_certs:/certificates
 
   wazuh.indexer:
-    image: wazuh/wazuh-indexer:4.14.12
+    image: docker.io/wazuh/wazuh-indexer:4.14.12
     hostname: wazuh.indexer
     restart: always
     depends_on:
@@ -86,7 +86,7 @@ services:
       - wazuh_certs:/usr/share/wazuh-indexer/config/certs
 
   wazuh.manager:
-    image: wazuh/wazuh-manager:4.14.12
+    image: docker.io/wazuh/wazuh-manager:4.14.12
     hostname: wazuh.manager
     restart: always
     depends_on:
@@ -129,7 +129,7 @@ services:
       - wazuh_certs:/etc/ssl/wazuh
 
   wazuh.dashboard:
-    image: wazuh/wazuh-dashboard:4.14.12
+    image: docker.io/wazuh/wazuh-dashboard:4.14.12
     hostname: wazuh.dashboard
     restart: always
     depends_on:
