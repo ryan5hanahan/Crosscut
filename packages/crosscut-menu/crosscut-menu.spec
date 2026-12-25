@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -112,6 +112,9 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-9
+- crosscut-engagement: add `bb <program>` bug-bounty workspace (scope/recon/
+  findings/reports + report template) and a "New Bug-Bounty Program" menu entry.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-8
 - Launchers now auto-manage the firewall: add `crosscut-fw with <ports> -- CMD`
   (opens ports, runs the tool, reverts on exit). merlin/empire/metasploit wrap

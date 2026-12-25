@@ -1,15 +1,18 @@
 #!/bin/bash
 # crosscut-engagement — scaffold a per-engagement workspace under ~/engagements.
 #   crosscut-engagement new <client>   create a dated workspace + open it
-#   crosscut-engagement list           list existing engagements
+#   crosscut-engagement bb <program>   bug-bounty workspace under ~/bugbounty
+#   crosscut-engagement list           list existing engagements (and programs)
 #   crosscut-engagement path <client>  print the newest matching path (for cd)
 #
-# ponytail: just mkdir -p a conventional tree + a NOTES.md stub. No database, no
-# state; the directory layout IS the structure.
+# ponytail: just mkdir -p a conventional tree + templates. No database, no state;
+# the directory layout IS the structure.
 set -euo pipefail
 
 ROOT="${CROSSCUT_ENGAGEMENTS:-$HOME/engagements}"
 SUBDIRS="recon scans loot evidence notes report"
+BB_ROOT="${CROSSCUT_BUGBOUNTY:-$HOME/bugbounty}"
+BB_SUBDIRS="scope recon/subdomains recon/urls recon/ports recon/screenshots nuclei findings reports loot"
 
 # Keep the window open when launched from a menu entry (Terminal=true).
 _hold(){ if [ -t 1 ] && [ "${_MENU:-0}" = 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
@@ -48,13 +51,67 @@ EOF
     # Open it if a GUI is around; harmless on a headless shell.
     command -v xdg-open >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ] && xdg-open "$dir" >/dev/null 2>&1 || true
     ;;
+  bb)
+    prog="${2:-}"
+    if [ -z "$prog" ] && [ -t 0 ]; then printf 'Bug-bounty program name: '; read -r prog; fi
+    [ -n "$prog" ] || { echo "usage: crosscut-engagement bb <program>" >&2; exit 2; }
+    name=$(slug "$prog")
+    [ -n "$name" ] || { echo "program name reduces to empty slug" >&2; exit 2; }
+    dir="$BB_ROOT/$name"
+    for s in $BB_SUBDIRS; do mkdir -p "$dir/$s"; done
+    # Scope files the recon tools read from (edit these first).
+    [ -e "$dir/scope/in-scope.txt" ]  || printf '# one root domain / target per line (e.g. example.com, *.example.com)\n' > "$dir/scope/in-scope.txt"
+    [ -e "$dir/scope/out-of-scope.txt" ] || printf '# explicitly excluded hosts/paths — check before testing\n' > "$dir/scope/out-of-scope.txt"
+    if [ ! -e "$dir/SCOPE.md" ]; then
+      cat > "$dir/SCOPE.md" <<EOF
+# $prog — program notes
+Platform:            (HackerOne / Bugcrowd / Intigriti / self-hosted)
+Program URL:
+Started:             $(date '+%Y-%m-%d')
+Scope policy:        in-scope.txt / out-of-scope.txt (scope/)
+Rate limits / rules:
+Testing restrictions (no DoS, no social eng, etc.):
+OOB / collaborator host (your interactsh):
+EOF
+    fi
+    if [ ! -e "$dir/reports/TEMPLATE.md" ]; then
+      cat > "$dir/reports/TEMPLATE.md" <<'EOF'
+# <Title — concise, impactful>
+
+**Program:** <program>   **Severity (CVSS):** <x.x / rating>   **Asset:** <host/endpoint>
+
+## Summary
+<one-paragraph what + impact>
+
+## Steps to Reproduce
+1.
+2.
+3.
+
+## Proof of Concept
+<request/response, screenshots, payload — redact your creds>
+
+## Impact
+<what an attacker gains; business impact>
+
+## Remediation
+<concrete fix>
+
+## References
+EOF
+    fi
+    echo ">> bug-bounty workspace ready: $dir"
+    echo "   edit scope/in-scope.txt then feed it to recon (subfinder/httpx/nuclei → recon/, nuclei/)"
+    command -v xdg-open >/dev/null 2>&1 && [ -n "${DISPLAY:-}" ] && xdg-open "$dir" >/dev/null 2>&1 || true
+    ;;
   list)
-    [ -d "$ROOT" ] || { echo "no engagements yet. Create one:  crosscut-engagement new <client>"; exit 0; }
-    echo "engagements under $ROOT:"; ls -1 "$ROOT" 2>/dev/null | sed 's/^/  /' || true
+    [ -d "$ROOT" ] && { echo "engagements under $ROOT:"; ls -1 "$ROOT" 2>/dev/null | sed 's/^/  /'; }
+    [ -d "$BB_ROOT" ] && { echo "bug-bounty programs under $BB_ROOT:"; ls -1 "$BB_ROOT" 2>/dev/null | sed 's/^/  /'; }
+    [ -d "$ROOT" ] || [ -d "$BB_ROOT" ] || echo "nothing yet. Create: crosscut-engagement new <client>  |  crosscut-engagement bb <program>"
     ;;
   path)
     name=$(slug "${2:?usage: crosscut-engagement path <client>}")
     ls -1d "$ROOT"/*_"$name" 2>/dev/null | sort | tail -1 || { echo "no match for '$2'" >&2; exit 1; }
     ;;
-  *) echo "usage: crosscut-engagement [new <client>|list|path <client>]" >&2; exit 2 ;;
+  *) echo "usage: crosscut-engagement [new <client>|bb <program>|list|path <client>]" >&2; exit 2 ;;
 esac

@@ -334,6 +334,20 @@ Terminal=true
 Categories=X-crosscut-system;
 Keywords=engagement;workspace;client;project;notes;loot;report;
 EOF
+cat > "$root/applications/crosscut-engagement-bb.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=New Bug-Bounty Program
+GenericName=Bug-bounty workspace
+Comment=Create a ~/bugbounty/<program> workspace (scope/recon/findings/reports + report template)
+TryExec=crosscut-engagement
+Exec=env _MENU=1 crosscut-engagement bb
+Icon=folder-new
+Terminal=true
+Categories=X-crosscut-system;
+Keywords=bugbounty;bug;bounty;program;scope;recon;hackerone;bugcrowd;
+EOF
 
 # --- First-run welcome / posture panel (re-show on demand) --------------------
 cat > "$root/applications/crosscut-welcome.desktop" <<EOF
@@ -431,6 +445,7 @@ menu="$root/xdg/menus/applications-merged/crosscut.menu"
 	printf '      <Include><Filename>crosscut-fw-lockdown.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-fw-status.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-engagement.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-engagement-bb.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-welcome.desktop</Filename></Include>\n'
 	printf '      <Include><Category>X-crosscut-extras</Category></Include>\n'
 	printf '    </Menu>\n'
