@@ -193,7 +193,7 @@ Recipes live in `/usr/share/crosscut/extras.d/<tool>.conf` — plain `KEY=value`
 | Method | How | Verification | Updates |
 |---|---|---|---|
 | `repo` | Install the vendor's own dnf repo file and `dnf install` the package | Vendor GPG key shipped in our RPM, fingerprint pinned in the recipe; `gpgcheck=1` | Through normal `dnf upgrade` |
-| `archive` | Download a pinned versioned URL over HTTPS, install under `/opt/<tool>` with a `.desktop` launcher. `ARCHIVE_FORMAT=7z` unpacks `.7z` (p7zip in the base image), with an optional `ARCHIVE_PASSWORD` for AV-locked archives | Pinned SHA256 in the recipe | New recipe version in a `crosscut-extras` update; user re-runs `install` |
+| `archive` | Download a pinned versioned URL over HTTPS, install under `/opt/<tool>` with a `.desktop` launcher. `ARCHIVE_FORMAT=7z` unpacks `.7z` (7zip in the base image), with an optional `ARCHIVE_PASSWORD` for AV-locked archives | Pinned SHA256 in the recipe | New recipe version in a `crosscut-extras` update; user re-runs `install` |
 | `script` | Run a crosscut-shipped installer to build from source where upstream ships no artifact for the arch | The installer pins its own sources (commit/version) | New installer in a `crosscut-extras` update |
 
 Behaviour:

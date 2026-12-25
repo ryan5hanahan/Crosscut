@@ -351,7 +351,7 @@ closed**:
 
 - **archive** → download as the invoking user, verify a **pinned SHA256**
   (per-arch), abort on mismatch; install (root) only after. `ARCHIVE_FORMAT=7z`
-  handles `.7z` payloads (p7zip is in the base image), with an optional
+  handles `.7z` payloads (7zip is in the base image), with an optional
   `ARCHIVE_PASSWORD` for AV-locked archives (Merlin's server `.7z` ships locked
   under the public password `merlin`).
 - **repo** → fetch the vendor GPG key, verify a **pinned fingerprint**,

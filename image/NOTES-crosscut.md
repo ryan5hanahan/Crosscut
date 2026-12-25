@@ -35,7 +35,7 @@ appliance on the proven T0.3 kiwi flow, then we boot-test it under qemu/HVF.
      `plugin-1` to the classic `applicationsmenu` (reverted from `whiskermenu`,
      see item 6) and adds a one-click red Root Terminal launcher to the bottom
      dock (panel-2), right after the normal terminal.
-  9. base-image packages beyond the Fedora tool set: `p7zip` (lets the
+  9. base-image packages beyond the Fedora tool set: `7zip` (lets the
      `crosscut-extras` fetcher unpack `.7z` payloads, e.g. Merlin's AV-locked
      server archive) and `wireguard-tools` (NetworkManager has native WireGuard
      support; complements the openvpn/openconnect clients already present).

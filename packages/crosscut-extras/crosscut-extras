@@ -262,7 +262,7 @@ install_archive() {
 			as_root unzip -o -q "$file" -d "$INSTALL_DIR" ;;
 		7z)
 			sevenz=$(command -v 7z || command -v 7za || true)
-			[ -n "$sevenz" ] || die "7z (p7zip) not available"
+			[ -n "$sevenz" ] || die "7z (7zip) not available"
 			# ARCHIVE_PASSWORD: some vendors ship a password-locked .7z purely to stop
 			# AV from scanning the binary at rest (e.g. Merlin's "merlin"); not a secret.
 			as_root "$sevenz" x -y ${ARCHIVE_PASSWORD:+-p"$ARCHIVE_PASSWORD"} -o"$INSTALL_DIR" "$file" >/dev/null || die "7z extraction failed" ;;
