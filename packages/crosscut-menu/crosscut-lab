@@ -7,6 +7,14 @@
 # ponytail: a case table of labs, not a framework. Add a lab = add one row.
 set -euo pipefail
 
+# Launched from a menu entry (Terminal=true): keep the window open on ANY exit so
+# the image pull, errors, and the URL/creds are visible instead of flashing closed.
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+trap '_rc=$?; [ "$_rc" -ne 0 ] && printf "\n>> crosscut-lab failed (exit %s) — see above.\n" "$_rc"; _hold' EXIT
+# Rootless podman needs a runtime dir; a getty+startx session may not export it.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+[ -d "$XDG_RUNTIME_DIR" ] || { mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null && chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null; } || true
+
 lab=${1:?usage: crosscut-lab <juice-shop|dvwa> [stop|status]}
 action=${2:-start}
 cname="crosscut-lab-$lab"

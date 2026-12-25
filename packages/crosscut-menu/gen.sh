@@ -189,6 +189,22 @@ Categories=X-crosscut-extras;
 Keywords=extras;licence;license;fetch;burp;install;
 EOF
 
+# --- Root Terminal: a root login shell, like Kali's Root Terminal -------------
+cat > "$root/applications/crosscut-root-terminal.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Root Terminal
+GenericName=Root shell
+Comment=Open a terminal with a root login shell (sudo -i)
+TryExec=crosscut-root-terminal
+Exec=crosscut-root-terminal
+Icon=utilities-terminal
+Terminal=false
+Categories=X-crosscut-system;
+Keywords=root;shell;sudo;terminal;admin;privileged;
+EOF
+
 # --- One .desktop per catalogued tool, generated from tools.tsv --------------
 # Columns (1-indexed): 1 id 2 tool 3 summary 6 category 9 status 10 rpm
 #                     12 tier 14 offline 15 privileges
@@ -260,6 +276,7 @@ menu="$root/xdg/menus/applications-merged/crosscut.menu"
 	printf '      <Name>crosscut-extras</Name>\n'
 	printf '      <Directory>crosscut-extras.directory</Directory>\n'
 	printf '      <Include><Filename>crosscut-extras-install.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-root-terminal.desktop</Filename></Include>\n'
 	printf '      <Include><Category>X-crosscut-extras</Category></Include>\n'
 	printf '    </Menu>\n'
 	# Security Labs: a submenu UNDER Crosscut (links + local labs live inside the

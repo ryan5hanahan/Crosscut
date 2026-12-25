@@ -1,0 +1,15 @@
+#!/bin/bash
+# crosscut-root-terminal — open a terminal with a root LOGIN shell (like Kali's
+# "Root Terminal"). Uses `sudo -i`; the default crosscut user is in wheel, so it
+# prompts once for the password. ponytail: pick the first terminal present.
+for term in xfce4-terminal gnome-terminal konsole xterm; do
+	command -v "$term" >/dev/null 2>&1 || continue
+	case "$term" in
+		xfce4-terminal) exec "$term" --title="root shell" --command="sudo -i" ;;
+		gnome-terminal) exec "$term" --title="root shell" -- sudo -i ;;
+		konsole)        exec "$term" -p tabtitle="root shell" -e sudo -i ;;
+		xterm)          exec "$term" -T "root shell" -e sudo -i ;;
+	esac
+done
+echo "crosscut-root-terminal: no terminal emulator found" >&2
+exit 1

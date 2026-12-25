@@ -15,6 +15,7 @@ Source2:        crosscut-launch
 Source3:        crosscut-lab
 Source4:        crosscut-stack
 Source5:        stacks.tar.gz
+Source6:        crosscut-root-terminal
 
 # The one "Install extra tools" entry drives crosscut-extras (default image,
 # separate package). Soft dep: the menu is useful without it, the entry just
@@ -64,6 +65,7 @@ install -D -m 0755 %{SOURCE3} %{buildroot}%{_bindir}/crosscut-lab
 # crosscut-stack: rootless podman-compose launcher for the IR/SIEM stacks, plus
 # the shipped stack templates (compose.yaml + stack.meta per stack).
 install -D -m 0755 %{SOURCE4} %{buildroot}%{_bindir}/crosscut-stack
+install -D -m 0755 %{SOURCE6} %{buildroot}%{_bindir}/crosscut-root-terminal
 install -d %{buildroot}%{_datadir}/crosscut/stacks
 tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 
@@ -74,6 +76,7 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_bindir}/crosscut-launch
 %{_bindir}/crosscut-lab
 %{_bindir}/crosscut-stack
+%{_bindir}/crosscut-root-terminal
 %dir %{_datadir}/crosscut
 %{_datadir}/crosscut/stacks
 %dir %{_sysconfdir}/xdg/menus/applications-merged

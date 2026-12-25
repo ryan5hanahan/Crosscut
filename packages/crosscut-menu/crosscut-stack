@@ -10,6 +10,14 @@
 # ponytail: a directory convention, not a registry. Add a stack = add a dir.
 set -euo pipefail
 
+# Keep the window open on ANY exit (menu launches it with Terminal=true) so pulls,
+# errors, and the URL/creds are visible instead of flashing closed.
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+trap '_rc=$?; [ "$_rc" -ne 0 ] && printf "\n>> crosscut-stack failed (exit %s) — see above.\n" "$_rc"; _hold' EXIT
+# Rootless podman needs a runtime dir; a getty+startx session may not export it.
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+[ -d "$XDG_RUNTIME_DIR" ] || { mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null && chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null; } || true
+
 STACKS_DIR=/usr/share/crosscut/stacks
 stack=${1:?usage: crosscut-stack <stack> [up|down|status|logs|open]   (stacks: $(ls "$STACKS_DIR" 2>/dev/null | tr '\n' ' '))}
 action=${2:-up}
