@@ -97,20 +97,20 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-5
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-5
 - Add crosscut-engagement (dated ~/engagements workspace scaffolder) and
   crosscut-welcome (first-run posture panel), with Crosscut menu entries.
 
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-4
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-4
 - Add crosscut-wraith launcher + a C2 menu entry for WRAITH-ESP (browser-hook
   framework / BeEF successor), installed on demand via Extras and run rootless.
 
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
 - Add crosscut-fw: on-demand firewall toggle (listen/offense/lockdown/status)
   so operators can catch reverse shells / host payloads past the default-DROP
   inbound zone at runtime, reverting on reboot. Menu entries under Crosscut.
 
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
 - Security Labs promoted to a top-level menu (also kept nested under Crosscut)
 - Root Terminal now opens a red-profile window (OSC 10/11) like Kali's
 

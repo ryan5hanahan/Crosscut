@@ -302,3 +302,4 @@ ansible
 opentofu
 helm
 xfce4-whiskermenu-plugin
+wireguard-tools

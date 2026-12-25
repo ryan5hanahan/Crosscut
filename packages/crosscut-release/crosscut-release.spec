@@ -1,6 +1,6 @@
 Name:           crosscut-release
 Version:        45
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Distribution image identity for crosscut
 
 # Data-only identity package. Artwork/branding is the trademark-free generic
@@ -24,7 +24,11 @@ Requires:       crosscut-artwork
 # generic-release, crosscut-release is a self-contained identity that REPLACES
 # the stock fedora-release / generic-release stack and owns both os-release
 # files itself. Artwork is the trademark-free generic set [L1, L2].
-Provides:       system-release = %{version}-%{release}
+# dnf derives $releasever from the version on the `system-release` provide, so it
+# MUST be bare (like upstream fedora-release) — `= %{version}-%{release}` makes
+# $releasever expand to e.g. 45-1.fc45, 404-ing every metalink URL (dnf update
+# fails). The releasever itself comes from the parenthesised system-release(45).
+Provides:       system-release
 Provides:       system-release(%{version})
 Provides:       redhat-release = %{version}-%{release}
 Provides:       fedora-release-identity = %{version}-%{release}
@@ -75,5 +79,9 @@ grep -qx 'VERSION_ID=%{version}' %{buildroot}%{_prefix}/lib/os-release
 %{_datadir}/%{name}/theme
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
+- Fix dnf update: provide bare `system-release` (not `= %{version}-%{release}`)
+  so $releasever resolves to 45, not 45-1.fc45 (which 404'd every metalink).
+
 * Wed Dec 23 2026 crosscut <noreply@crosscut.invalid> - 45-1
 - Initial crosscut image identity: os-release (ID=crosscut) + theme hook

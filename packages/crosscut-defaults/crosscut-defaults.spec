@@ -220,10 +220,10 @@ fi
 %{_datadir}/wordlists/rockyou.txt
 
 %changelog
-* Thu Dec 25 2026 Crosscut <noreply@example.invalid> - 45-2
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
 - Randomize MAC per connection by default (Wi-Fi + Ethernet) for opsec on
   client networks; override per-connection in NetworkManager when needed.
 
-* Wed Dec 23 2026 Crosscut <noreply@example.invalid> - 45-1
+* Wed Dec 23 2026 crosscut <noreply@crosscut.invalid> - 45-1
 - Initial secure-by-default config package: systemd presets [S2], default-deny
   inbound firewalld zone [S3], shell defaults, and capture permissions [S7].

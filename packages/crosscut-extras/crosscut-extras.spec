@@ -85,14 +85,14 @@ install -p -m 0644 extras.d/*.conf %{buildroot}%{_datadir}/crosscut/extras.d/
 %{_datadir}/crosscut/extras.d/*.conf
 
 %changelog
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-4
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-4
 - Regenerate extras.d.tar.gz so the WRAITH-ESP recipe is actually packaged.
 
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
 - Add WRAITH-ESP recipe (on-demand C2 browser-hook framework; fork of
   Arcanum-Sec/wraith), pinned to commit cf3d7d3 + SHA256.
 
-* Thu Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
 - crosscut-extras-gui: hard-wrap the header text and truncate long descriptions
   so the window fits the screen (yad --text-width / --ellipsize were ignored).
 
