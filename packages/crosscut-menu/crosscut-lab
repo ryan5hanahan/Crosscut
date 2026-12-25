@@ -33,7 +33,9 @@ esac
 command -v podman >/dev/null 2>&1 || { echo "podman not installed" >&2; exit 1; }
 
 case "$action" in
-  stop)   podman rm -f "$cname" >/dev/null 2>&1 && echo "stopped $lab" || echo "$lab was not running"; exit 0 ;;
+  stop)   podman rm -f "$cname" >/dev/null 2>&1 && echo "stopped $lab" || echo "$lab was not running"
+          crosscut-fw close "$hp" >/dev/null 2>&1 || true   # revert the firewall opening
+          exit 0 ;;
   status) podman ps -a --filter "name=$cname" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'; exit 0 ;;
   start)  : ;;
   *) echo "unknown action: '$action' (start|stop|status)" >&2; exit 2 ;;
@@ -52,5 +54,8 @@ for _ in $(seq 1 90); do
   printf '.'; sleep 1
 done
 
+# Open the lab's port so it's reachable from other hosts too (local/loopback access
+# already works). Reverted by `crosscut-lab $lab stop`.
+crosscut-fw listen "$hp" >/dev/null 2>&1 || true
 if command -v xdg-open >/dev/null 2>&1; then xdg-open "$url" >/dev/null 2>&1 || true; else echo ">> Open $url"; fi
-echo ">> Running detached. Stop with:  crosscut-lab $lab stop"
+echo ">> Running detached (port $hp open). Stop (and close the port) with:  crosscut-lab $lab stop"

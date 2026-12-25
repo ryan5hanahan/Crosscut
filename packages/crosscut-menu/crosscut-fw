@@ -52,5 +52,26 @@ case "${1:-status}" in
   lockdown)
     fw --reload >/dev/null   # drops ALL runtime rules -> permanent default-DROP baseline
     echo ">> LOCKDOWN: runtime-opened ports closed; back to default-DROP inbound." ;;
-  *) echo "usage: crosscut-fw [status|listen PORT|close PORT|offense|lockdown]" >&2; exit 2 ;;
+  with)
+    # crosscut-fw with <ports|offense> -- <command...>
+    # Open the ports, run the command, and close EXACTLY those ports when it exits
+    # (normal exit, Ctrl-C, or kill). Used by launchers (msf, merlin, empire, …) to
+    # auto-open callback ports for the tool's lifetime and revert on exit. Only the
+    # ports this call opened are closed, so parallel sessions don't clobber each other.
+    shift
+    spec=${1:?usage: crosscut-fw with <ports|offense> -- <command...>}; shift
+    [ "${1:-}" = -- ] && shift
+    [ $# -ge 1 ] || { echo "usage: crosscut-fw with <ports|offense> -- <command...>" >&2; exit 2; }
+    case "$spec" in
+      offense) plist="$OFFENSE_PORTS" ;;
+      *) plist=""; for p in $(printf '%s' "$spec" | tr ',' ' '); do plist="$plist $(norm "$p")"; done ;;
+    esac
+    opened=""
+    for p in $plist; do fw --zone="$ZONE" --add-port="$p" >/dev/null 2>&1 && opened="$opened $p"; done
+    [ -n "$opened" ] && echo ">> crosscut-fw: opened$opened (auto-close on exit)"
+    # Replace the _hold EXIT trap with one that reverts exactly what we opened, then holds.
+    trap 'for p in '"$opened"'; do fw --zone="'"$ZONE"'" --remove-port="$p" >/dev/null 2>&1; done; [ -n "'"$opened"'" ] && echo ">> crosscut-fw: closed session ports (reverted)."; _hold' EXIT INT TERM
+    set +e; "$@"; rc=$?; set -e
+    exit "$rc" ;;
+  *) echo "usage: crosscut-fw [status|listen PORT|close PORT|offense|lockdown|with <ports|offense> -- CMD]" >&2; exit 2 ;;
 esac

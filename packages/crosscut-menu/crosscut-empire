@@ -1,0 +1,43 @@
+#!/bin/bash
+# crosscut-empire — run PowerShell Empire (+ the Starkiller web UI it serves) via
+# ROOTLESS podman, from the official image pinned by DIGEST. AUTHORIZED TESTING
+# ONLY. First run pulls the image (~GB). Empire has no release binary and its
+# source archive omits the Starkiller submodule, so the image is the clean pin.
+#
+#   crosscut-empire          start (interactive) — then run:  ./ps-empire server
+#   crosscut-empire stop     stop + remove the container
+#
+# Inside the container start the server with `./ps-empire server`; the Starkiller
+# web UI is then at http://localhost:1337 (default creds empireadmin/password123 —
+# CHANGE THEM). Listener/agent callbacks are inbound: open ports with crosscut-fw.
+#
+# ponytail: no compose, no recipe — one pinned `podman run`. The named container
+# persists across start/stop; `crosscut-empire stop` removes it.
+set -euo pipefail
+
+# Empire v7.1.0 multi-arch image index (podman selects amd64/arm64), pinned by digest.
+IMG="docker.io/bcsecurity/empire@sha256:5a4e33a1c79eaaf0e82f46d4b37c018eed2968a48a065f555a6290567df4b7d5"
+cname=crosscut-empire
+
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+trap '_rc=$?; [ "$_rc" -ne 0 ] && printf "\n>> crosscut-empire failed (exit %s) — see above.\n" "$_rc"; _hold' EXIT
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+[ -d "$XDG_RUNTIME_DIR" ] || { mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null && chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null; } || true
+command -v podman >/dev/null 2>&1 || { echo "podman not installed" >&2; exit 1; }
+
+if [ "${1:-start}" = stop ]; then
+	podman rm -f "$cname" >/dev/null 2>&1 && echo "Empire stopped." || echo "Empire was not running."
+	exit 0
+fi
+
+echo ">> PowerShell Empire (+ Starkiller) — AUTHORIZED TESTING ONLY. First run pulls the image."
+echo ">> Start the server inside the container:   ./ps-empire server"
+echo ">> Then open Starkiller:  http://localhost:1337   (default empireadmin/password123 — CHANGE IT)."
+echo ">> Agent callbacks are inbound: open ports with  crosscut-fw offense  /  crosscut-fw listen <port>."
+echo
+# crosscut-fw opens the offense ports for the session and reverts on exit.
+if podman container exists "$cname" 2>/dev/null; then
+	exec crosscut-fw with offense -- podman start -ai "$cname"
+else
+	exec crosscut-fw with offense -- podman run -it --name "$cname" -p 1337:1337 -p 5000:5000 "$IMG"
+fi

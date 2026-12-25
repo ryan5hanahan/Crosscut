@@ -25,13 +25,20 @@ appliance on the proven T0.3 kiwi flow, then we boot-test it under qemu/HVF.
      mode bit survives the xattr-stripping rsync and `newuidmap`/`newgidmap` run
      safely setuid-root (they still enforce `/etc/subuid`/`/etc/subgid`).
      `build-liveiso.sh` does the same. Verified `-rwsr-xr-x` in the built image.
-  6. the `xfce4-whiskermenu-plugin` package, so the panel's application menu is
-     the searchable Whisker menu instead of the stock `applicationsmenu` (better
-     for the 900+ tool catalog).
+  6. the `xfce4-whiskermenu-plugin` package — installed and available to switch
+     to manually, but NOT the default. Whisker was tried as the default panel
+     menu and reverted: it flattened the Crosscut category and hid the nested
+     sub-categories (Recon/Vuln/Web/C2/…). The panel keeps the stock
+     `applicationsmenu`, which preserves those nested Crosscut sub-categories.
   7. a crosscut-owned `xfce4-panel.xml` shipped in `/etc/skel` and the `crosscut`
      user's `~/.config` (same skel mechanism used for xsettings). It sets
-     `plugin-1` to `whiskermenu` and adds a one-click red Root Terminal launcher
-     to the bottom dock (panel-2), right after the normal terminal.
+     `plugin-1` to the classic `applicationsmenu` (reverted from `whiskermenu`,
+     see item 6) and adds a one-click red Root Terminal launcher to the bottom
+     dock (panel-2), right after the normal terminal.
+  9. base-image packages beyond the Fedora tool set: `p7zip` (lets the
+     `crosscut-extras` fetcher unpack `.7z` payloads, e.g. Merlin's AV-locked
+     server archive) and `wireguard-tools` (NetworkManager has native WireGuard
+     support; complements the openvpn/openconnect clients already present).
   8. the `crosscut-welcome` autostart entry
      (`/etc/xdg/autostart/crosscut-welcome.desktop`), so the one-time first-run
      welcome panel shows on first login (self-disables via the per-user flag

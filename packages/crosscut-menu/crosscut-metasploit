@@ -1,0 +1,18 @@
+#!/bin/bash
+# crosscut-metasploit — launch msfconsole with automatic firewall management:
+# crosscut-fw opens the common handler/callback ports for the session and reverts
+# them when msfconsole exits. Install Metasploit first via Extras (Rapid7 repo on
+# x86_64; native source build on aarch64). FOR AUTHORIZED TESTING ONLY.
+set -euo pipefail
+
+if ! command -v msfconsole >/dev/null 2>&1; then
+	echo ">> Metasploit is not installed yet. Install it first:"
+	echo ">>   Crosscut > Extras > Install extra tools   (tick Metasploit)   or:  crosscut-extras install metasploit"
+	echo ">>   (aarch64: first install builds from source, ~15-20 min)"
+	[ -t 1 ] && { printf '\n>> Press Enter to close this window.'; read -r _ || true; }
+	exit 1
+fi
+
+echo ">> Metasploit — AUTHORIZED TESTING ONLY. Opening handler ports for this session (auto-close on exit)."
+# crosscut-fw opens the offense ports, runs msfconsole, and reverts on exit.
+exec crosscut-fw with offense -- msfconsole "$@"

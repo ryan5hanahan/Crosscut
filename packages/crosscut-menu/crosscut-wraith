@@ -42,5 +42,9 @@ export PATH="$shim:$PATH"
 cd "$work"
 echo ">> WRAITH-ESP — AUTHORIZED TESTING ONLY. Running its setup (first run builds the container)…"
 echo ">> Operator console will be at http://127.0.0.1:3000/operator/ once it starts."
+# Hooked browsers connect inbound; open handler ports (detached, so revert on
+# reboot or `crosscut-fw lockdown` after `docker compose down`).
+echo ">> Opening common hook/callback ports (crosscut-fw offense; revert on reboot / lockdown)…"
+crosscut-fw offense >/dev/null 2>&1 || echo "   (couldn't adjust firewall — open ports manually with crosscut-fw)"
 echo
 ./setup.sh

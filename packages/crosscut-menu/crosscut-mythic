@@ -1,0 +1,42 @@
+#!/bin/bash
+# crosscut-mythic — build + run Mythic with ROOTLESS podman (install via Extras
+# first). Copies /opt/mythic into your home, bridges Mythic's `docker`/`docker
+# compose` calls to podman, builds mythic-cli in a container (Mythic's
+# `make linux_docker`, so no host Go), then `./mythic-cli start`.
+# FOR AUTHORIZED TESTING ONLY. First run pulls multi-GB images.
+#
+# ponytail: Mythic's own mythic-cli does all the orchestration; the docker->podman
+# shim is the whole bridge. Mythic officially targets Docker-as-root, so treat
+# rootless podman as best-effort — verify on first run.
+set -euo pipefail
+SRC=/opt/mythic
+shim=""
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+cleanup(){ _rc=$?; [ -n "$shim" ] && rm -rf "$shim" 2>/dev/null; [ "$_rc" -ne 0 ] && printf "\n>> crosscut-mythic failed (exit %s) — see above.\n" "$_rc"; _hold; }
+trap cleanup EXIT
+export XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+[ -d "$XDG_RUNTIME_DIR" ] || { mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null && chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null; } || true
+
+if [ ! -e "$SRC/Makefile" ]; then
+	echo ">> Mythic is not installed. Install it first:"
+	echo ">>   Crosscut > Extras > Install extra tools   (tick Mythic)   or:  crosscut-extras install mythic"
+	exit 1
+fi
+command -v podman >/dev/null 2>&1 || { echo "podman not installed" >&2; exit 1; }
+
+work="${XDG_DATA_HOME:-$HOME/.local/share}/crosscut/mythic"
+if [ ! -e "$work/Makefile" ]; then mkdir -p "$work"; cp -r "$SRC/." "$work/"; fi
+# Bridge: Mythic calls `docker` / `docker compose`; map docker -> podman.
+shim="$(mktemp -d)"; printf '#!/bin/sh\nexec podman "$@"\n' > "$shim/docker"; chmod +x "$shim/docker"; export PATH="$shim:$PATH"
+
+cd "$work"
+echo ">> Mythic — AUTHORIZED TESTING ONLY."
+if [ ! -x ./mythic-cli ]; then echo ">> Building mythic-cli (containerized; first run)…"; make linux_docker; fi
+# Mythic runs detached (containers outlive this launcher), so open the handler
+# ports now; they revert on reboot or `crosscut-fw lockdown` after you stop Mythic.
+echo ">> Opening common handler ports (crosscut-fw offense; revert on reboot / lockdown)…"
+crosscut-fw offense >/dev/null 2>&1 || echo "   (couldn't adjust firewall — open ports manually with crosscut-fw)"
+echo ">> Starting Mythic (first run pulls multi-GB images — be patient)…"
+./mythic-cli start
+echo ">> Mythic running. Admin URL + password:  ./mythic-cli config get | grep -i server   (run in $work)"
+echo ">> Stop + remove with:  cd $work && ./mythic-cli stop   then  crosscut-fw lockdown  to close ports."

@@ -14,7 +14,7 @@
 Name:           crosscut-extras
 # Derived from RELEASEVER; bump Release as the monotonic revision (SPEC §5).
 Version:        45
-Release:        4%{?dist}
+Release:        6%{?dist}
 Summary:        Consent-based fetcher for licence-blocked security tools
 
 License:        MIT
@@ -25,6 +25,7 @@ Source1:        check.sh
 Source2:        extras.d.tar.gz
 Source3:        crosscut-extras-gui
 Source4:        crosscut-extras-gui.desktop
+Source5:        install-metasploit.sh
 
 # Fetch + verify toolchain used by the script and nightly check.
 Requires:       curl
@@ -74,6 +75,9 @@ install -D -m 0644 %{SOURCE4} %{buildroot}%{_datadir}/applications/crosscut-extr
 install -d -m 0755 %{buildroot}%{_datadir}/crosscut/extras.d
 install -p -m 0644 extras.d/*.conf %{buildroot}%{_datadir}/crosscut/extras.d/
 
+# Shipped installers for METHOD=script recipes (e.g. Metasploit source build on aarch64).
+install -D -m 0755 %{SOURCE5} %{buildroot}%{_datadir}/crosscut/extras-scripts/install-metasploit.sh
+
 %files
 %{_bindir}/crosscut-extras
 %{_bindir}/crosscut-extras-gui
@@ -83,8 +87,19 @@ install -p -m 0644 extras.d/*.conf %{buildroot}%{_datadir}/crosscut/extras.d/
 %dir %{_datadir}/crosscut
 %dir %{_datadir}/crosscut/extras.d
 %{_datadir}/crosscut/extras.d/*.conf
+%dir %{_datadir}/crosscut/extras-scripts
+%{_datadir}/crosscut/extras-scripts/install-metasploit.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-6
+- Metasploit now arch-aware: Rapid7 repo on x86_64, native source build on aarch64
+  (no ARM64 package upstream). Add METHOD=script + install-metasploit.sh
+  (ruby-build 3.4.13 + pinned-commit bundle). Verified msfconsole runs on aarch64.
+
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-5
+- Add Merlin and Mythic C2 recipes (on-demand extras). Add .7z archive support
+  (ARCHIVE_FORMAT=7z) with optional ARCHIVE_PASSWORD for Merlin's locked server .7z.
+
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-4
 - Regenerate extras.d.tar.gz so the WRAITH-ESP recipe is actually packaged.
 

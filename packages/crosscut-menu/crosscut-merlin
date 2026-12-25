@@ -1,0 +1,28 @@
+#!/bin/bash
+# crosscut-merlin — run the Merlin C2 server (install via Extras first). The
+# read-only /opt/merlin template is copied into your home (the server writes
+# data/log, data/agents, x509 certs), then merlinServer runs there.
+# FOR AUTHORIZED TESTING ONLY. Agent callbacks are inbound — open ports with
+# crosscut-fw (the base image is default-DROP).
+set -euo pipefail
+SRC=/opt/merlin
+_hold(){ if [ -t 1 ]; then printf '\n>> Press Enter to close this window.'; read -r _ || true; fi; }
+trap '_rc=$?; [ "$_rc" -ne 0 ] && printf "\n>> crosscut-merlin failed (exit %s) — see above.\n" "$_rc"; _hold' EXIT
+
+if [ ! -e "$SRC" ]; then
+	echo ">> Merlin is not installed. Install it first:"
+	echo ">>   Crosscut > Extras > Install extra tools   (tick Merlin)   or:  crosscut-extras install merlin"
+	exit 1
+fi
+# Writable working copy (merlinServer writes under data/; persists across runs).
+work="${XDG_DATA_HOME:-$HOME/.local/share}/crosscut/merlin"
+if [ ! -e "$work/data" ]; then mkdir -p "$work"; cp -r "$SRC/." "$work/"; fi
+bin=$(find "$work" -maxdepth 1 -name 'merlinServer-*' -type f 2>/dev/null | head -1)
+[ -n "$bin" ] || { echo "merlinServer binary not found under $work" >&2; exit 1; }
+chmod +x "$bin" 2>/dev/null || true
+cd "$work"
+echo ">> Merlin C2 server — AUTHORIZED TESTING ONLY."
+echo ">> Opening common handler ports for this session (auto-close on exit)."
+echo
+# crosscut-fw opens the offense ports, runs merlinServer, and reverts on exit.
+exec crosscut-fw with offense -- "$bin" "$@"

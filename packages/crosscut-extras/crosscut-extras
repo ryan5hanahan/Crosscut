@@ -13,6 +13,7 @@ set -euo pipefail
 
 PROG=crosscut-extras
 RECIPE_DIR=${CROSSCUT_EXTRAS_DIR:-/usr/share/crosscut/extras.d}
+SCRIPT_DIR=${CROSSCUT_EXTRAS_SCRIPTS:-/usr/share/crosscut/extras-scripts}  # shipped installers for METHOD=script
 DESKTOP_DIR=${CROSSCUT_DESKTOP_DIR:-/usr/share/applications}
 REPO_D=${CROSSCUT_YUMREPOS_DIR:-/etc/yum.repos.d}
 RPM_GPG_DIR=${CROSSCUT_RPM_GPG_DIR:-/etc/pki/rpm-gpg}
@@ -48,7 +49,8 @@ load_recipe() {
 		PRO_KEY_DEST PRO_ACTIVATION_NOTE POST_INSTALL_MESSAGE \
 		REPO_ID REPO_NAME REPO_BASEURL REPO_PACKAGE GPG_KEY_URL GPG_FINGERPRINT \
 		TORRENT MAGNET PIPX_PACKAGE FLATPAK_REF FLATPAK_REMOTE FLATPAK_REMOTE_URL \
-		STRIP_COMPONENTS BIN_NAME RAW_MODE MINISIGN_PUBKEY
+		STRIP_COMPONENTS BIN_NAME RAW_MODE MINISIGN_PUBKEY ARCHIVE_PASSWORD \
+		INSTALL_SCRIPT INSTALLED_BIN MSF_COMMIT RUBY_VERSION
 	# shellcheck disable=SC1090  # recipe path is composed from our own dir
 	. "$path"
 	if [ -n "${ALIAS:-}" ]; then
@@ -98,6 +100,7 @@ installed_p() {
 			# /usr/local/bin), so check for that file; otherwise a non-empty INSTALL_DIR.
 			if [ -n "${BIN_NAME:-}" ]; then [ -e "$INSTALL_DIR/$BIN_NAME" ]
 			else [ -d "$INSTALL_DIR" ] && [ -n "$(ls -A "$INSTALL_DIR" 2>/dev/null)" ]; fi ;;
+		script)          [ -n "${INSTALLED_BIN:-}" ] && [ -x "$INSTALLED_BIN" ] ;;
 		pipx)            command -v pipx >/dev/null 2>&1 && pipx list 2>/dev/null | grep -q "package ${PIPX_PACKAGE:-$id} " ;;
 		flatpak)         command -v flatpak >/dev/null 2>&1 && flatpak info "${FLATPAK_REF:-}" >/dev/null 2>&1 ;;
 		*)               return 1 ;;
@@ -257,6 +260,12 @@ install_archive() {
 		zip)
 			command -v unzip >/dev/null 2>&1 || die "unzip not available"
 			as_root unzip -o -q "$file" -d "$INSTALL_DIR" ;;
+		7z)
+			sevenz=$(command -v 7z || command -v 7za || true)
+			[ -n "$sevenz" ] || die "7z (p7zip) not available"
+			# ARCHIVE_PASSWORD: some vendors ship a password-locked .7z purely to stop
+			# AV from scanning the binary at rest (e.g. Merlin's "merlin"); not a secret.
+			as_root "$sevenz" x -y ${ARCHIVE_PASSWORD:+-p"$ARCHIVE_PASSWORD"} -o"$INSTALL_DIR" "$file" >/dev/null || die "7z extraction failed" ;;
 		raw)
 			# Place the downloaded file as-is. BIN_NAME renames it (e.g. a single
 			# binary → a clean command name); RAW_MODE 0755 makes it executable.
@@ -430,6 +439,7 @@ cmd_install() {
 		pipx)    echo "Source:  PyPI via pipx (package ${PIPX_PACKAGE:-$id})" ;;
 		flatpak) echo "Source:  flatpak ${FLATPAK_REF:-?} from ${FLATPAK_REMOTE:-flathub}" ;;
 		repo)    echo "Source:  vendor dnf repo ${REPO_BASEURL:-unknown} (package ${REPO_PACKAGE:-unknown})" ;;
+		script)  echo "Source:  build from source (git ${MSF_COMMIT:+@${MSF_COMMIT}}) via $INSTALL_SCRIPT"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;
 	esac
 	accept_prompt "$accepted"
 
@@ -439,8 +449,22 @@ cmd_install() {
 		pipx)    install_pipx "$id" ;;
 		flatpak) install_flatpak "$id" ;;
 		repo)    install_repo "$id" ;;
+		script)  install_script "$id" ;;
 		*)       die "unknown METHOD: $METHOD" ;;
 	esac
+}
+
+# METHOD=script: run a crosscut-shipped installer (not a download) as root. Used
+# where no pinnable binary/package/container exists for this arch and the tool
+# must be built from source (e.g. Metasploit on aarch64). Reproducibility comes
+# from the installer pinning an upstream commit (git's content hashing covers it).
+install_script() {
+	local s="$SCRIPT_DIR/${INSTALL_SCRIPT:?recipe missing INSTALL_SCRIPT}"
+	[ -f "$s" ] || die "installer not found: $s"
+	echo "Building $NAME from source (root required) — see $s ..."
+	as_root env INSTALL_DIR="${INSTALL_DIR:-/opt/$1}" INSTALLED_BIN="${INSTALLED_BIN:-}" \
+		MSF_COMMIT="${MSF_COMMIT:-}" RUBY_VERSION="${RUBY_VERSION:-}" \
+		bash "$s" || die "$NAME: source build failed (nothing usable installed)"
 }
 
 cmd_remove() {
@@ -467,6 +491,12 @@ cmd_remove() {
 			echo "Removing $REPO_PACKAGE and vendor repo (root required) ..."
 			as_root dnf -y remove "$REPO_PACKAGE" || warn "package was not installed"
 			as_root rm -f "$REPO_D/$id.repo" "$RPM_GPG_DIR/RPM-GPG-KEY-$id"
+			;;
+		script)
+			[ -d "$INSTALL_DIR" ] || { echo "$NAME not installed."; return 0; }
+			echo "Removing $INSTALL_DIR and its /usr/local/bin wrappers (root required) ..."
+			as_root rm -rf "$INSTALL_DIR"
+			for b in msfconsole msfvenom msfdb msfrpc msfrpcd; do as_root rm -f "/usr/local/bin/$b"; done
 			;;
 		*) die "unknown METHOD: $METHOD" ;;
 	esac

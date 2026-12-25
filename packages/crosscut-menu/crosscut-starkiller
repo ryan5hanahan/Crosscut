@@ -1,0 +1,17 @@
+#!/bin/bash
+# crosscut-starkiller — open the Starkiller web UI. Starkiller is PowerShell
+# Empire's GUI (served by Empire on :1337), not a standalone app, so this just
+# points the browser at a running Empire. Start Empire first via
+# Crosscut > C2 > PowerShell Empire, then `./ps-empire server`.
+set -euo pipefail
+URL=http://localhost:1337
+if (exec 3<>/dev/tcp/127.0.0.1/1337) 2>/dev/null; then
+	exec 3>&- 3<&-
+	command -v xdg-open >/dev/null 2>&1 && exec xdg-open "$URL"
+	echo "Open $URL"
+else
+	echo ">> Starkiller is Empire's web UI, and Empire isn't running on :1337 yet."
+	echo ">> Start it:  Crosscut > C2 > PowerShell Empire   then inside:  ./ps-empire server"
+	echo ">> Then open: $URL   (default empireadmin/password123 — change it)"
+	[ -t 1 ] && { printf '\n>> Press Enter to close this window.'; read -r _ || true; }
+fi

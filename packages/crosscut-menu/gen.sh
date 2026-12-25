@@ -247,6 +247,78 @@ Categories=X-crosscut-c2;
 Keywords=wraith;beef;browser;hook;xss;c2;exploit;operator;
 EOF
 
+# --- More C2 frameworks (install on demand via Extras; launched here) ---------
+cat > "$root/applications/crosscut-metasploit.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Metasploit Console
+GenericName=Exploitation framework
+Comment=msfconsole with auto firewall (opens handler ports, reverts on exit) — install via Extras; authorized testing only
+TryExec=crosscut-metasploit
+Exec=crosscut-metasploit
+Icon=network-transmit-receive
+Terminal=true
+Categories=X-crosscut-c2;
+Keywords=metasploit;msf;msfconsole;exploit;c2;handler;payload;
+EOF
+cat > "$root/applications/crosscut-merlin.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Merlin (C2 server)
+GenericName=Post-exploitation C2
+Comment=HTTP/2+HTTP/3+DNS C2 server (install via Extras first) — authorized testing only
+TryExec=crosscut-merlin
+Exec=crosscut-merlin
+Icon=network-transmit-receive
+Terminal=true
+Categories=X-crosscut-c2;
+Keywords=merlin;c2;command;control;post-exploitation;http2;
+EOF
+cat > "$root/applications/crosscut-mythic.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Mythic (C2 framework)
+GenericName=Post-exploitation C2
+Comment=Multi-agent collaborative C2 with web UI (install via Extras first) — authorized testing only
+TryExec=crosscut-mythic
+Exec=crosscut-mythic
+Icon=network-transmit-receive
+Terminal=true
+Categories=X-crosscut-c2;
+Keywords=mythic;c2;command;control;post-exploitation;docker;
+EOF
+cat > "$root/applications/crosscut-empire.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PowerShell Empire
+GenericName=Post-exploitation C2
+Comment=Empire C2 + Starkiller web UI via rootless podman (pulls on first run) — authorized testing only
+TryExec=crosscut-empire
+Exec=crosscut-empire
+Icon=network-transmit-receive
+Terminal=true
+Categories=X-crosscut-c2;
+Keywords=empire;powershell;c2;command;control;post-exploitation;starkiller;
+EOF
+cat > "$root/applications/crosscut-starkiller.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Starkiller
+GenericName=Empire web UI
+Comment=Open the Starkiller web UI (PowerShell Empire's GUI; start Empire first)
+TryExec=crosscut-starkiller
+Exec=crosscut-starkiller
+Icon=network-transmit-receive
+Terminal=true
+Categories=X-crosscut-c2;
+Keywords=starkiller;empire;gui;c2;web;ui;
+EOF
+
 # --- Engagement workspace scaffolder (crosscut-engagement) --------------------
 cat > "$root/applications/crosscut-engagement.desktop" <<EOF
 [Desktop Entry]
@@ -303,6 +375,10 @@ $9 == "skip" { next }
 	comment = summary " — " meta;
 
 	f = dir "/crosscut-" id ".desktop";
+	# Do not clobber a hand-written launcher emitted earlier: the C2 tools
+	# merlin/mythic/metasploit/starkiller have custom crosscut-* launchers with
+	# firewall integration; the generic catalog entry would point at a bare binary.
+	if (system("test -e \"" f "\"") == 0) next;
 	print "[Desktop Entry]"                        > f;
 	print "Type=Application"                        >> f;
 	print "Version=1.0"                             >> f;

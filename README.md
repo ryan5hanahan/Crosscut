@@ -200,6 +200,16 @@ runtime-opened port, back to default-DROP). Menu entries "Firewall: Offense
 Mode / Lockdown / Status" under Crosscut. The default posture is **unchanged** —
 `crosscut-fw` is purely the opt-in toggle.
 
+**Launchers manage the firewall automatically.** The C2/exploitation launchers
+don't make you remember to open ports. `crosscut-fw with <ports|offense> -- <cmd>`
+opens the ports, runs the tool, and **reverts exactly those ports when it exits**
+(normal exit, Ctrl-C or kill) — used by **Metasploit** (`crosscut-metasploit`),
+**Merlin** and **PowerShell Empire**, which auto-open the handler ports and close
+them on exit. The detached ones outlive their launcher, so they open on start and
+revert on their stop action or reboot: the **labs** open their port on start and
+`crosscut-lab <lab> stop` closes it; **Mythic**/**WRAITH-ESP** open on start and
+revert on reboot (or `crosscut-fw lockdown` after you stop them).
+
 ### 2. `selinux=0` is baked into the appliance kernel cmdline
 
 **Decision.** The appliance kernel cmdline carries `selinux=0`, patched into the
@@ -317,6 +327,16 @@ package list resolves cleanly against an F45 base (verified by dnf dry-run), so
 the builders patch `release-version` 44→45 rather than wait for an upstream f45
 branch.
 
+A knock-on consequence: tools with **no upstream aarch64 artifact** are built
+from source on aarch64. Metasploit is the worked case — Rapid7 ships no aarch64
+RPM, container, or binary, so its Extra branches by arch: the GPG-signed Rapid7
+RPM repo on x86_64, versus a native source build on aarch64 (the shipped
+`install-metasploit.sh`, driven by the new `script` method — see decision 9). On
+aarch64 that installer compiles **Ruby 3.4.13** with `ruby-build` into a private
+prefix (Fedora's system Ruby 4.0 can't build MSF's pinned gems), clones MSF at a
+pinned commit, runs `bundle install`, and puts `msfconsole`/`msfvenom`/`msfdb`
+wrappers on PATH — a one-time ~15–20 min, ~2 GB build, verified to run natively.
+
 ### 9. Optional / licensed Extras: consent-based, fail-closed fetcher
 
 **Decision.** Tools whose licences forbid redistribution are **not shipped**;
@@ -330,9 +350,15 @@ recorded scripted consent), then **verifies before executing anything and fails
 closed**:
 
 - **archive** → download as the invoking user, verify a **pinned SHA256**
-  (per-arch), abort on mismatch; install (root) only after.
+  (per-arch), abort on mismatch; install (root) only after. `ARCHIVE_FORMAT=7z`
+  handles `.7z` payloads (p7zip is in the base image), with an optional
+  `ARCHIVE_PASSWORD` for AV-locked archives (Merlin's server `.7z` ships locked
+  under the public password `merlin`).
 - **repo** → fetch the vendor GPG key, verify a **pinned fingerprint**,
   configure a `gpgcheck=1` dnf repo so dnf fails closed too.
+- **script** → run a crosscut-shipped installer to build from source where
+  upstream ships no artifact for the arch (e.g. Metasploit on aarch64 — see
+  decision 8).
 - **torrent** → fetch via `aria2`; the pinned magnet infohash makes BitTorrent
   piece-hashing self-verifying, so no separate SHA256 is needed.
 - **pipx** → install into the user's own venv, **no root**.
@@ -344,7 +370,8 @@ recipe with unverified URL/checksum carries `TODO_VERIFY=1`: it shows as
 `available*` in the list and **install is refused until pinned**. There is a
 `yad` GUI (`crosscut-extras-gui`) over the same engine. ~39 recipes ship today
 (Burp Suite is the fully-pinned worked example; also Metasploit, Nessus, Maltego,
-Ghidra, IDA Free, VS Code/VSCodium, PowerShell, SecLists, note tools, and more).
+Ghidra, IDA Free, VS Code/VSCodium, PowerShell, SecLists, the C2 frameworks
+Sliver / Merlin / Mythic / Empire, note tools, and more).
 
 One of these is **WRAITH-ESP** — a browser-hooking framework / BeEF successor
 (ryan5hanahan's fork of Arcanum-Sec/wraith), pinned to a commit archive + SHA256.
@@ -352,6 +379,28 @@ It installs its source to `/opt/wraith-esp`; the **Crosscut ▸ C2 ▸ WRAITH-ES
 launcher (`crosscut-wraith`) copies it into `$HOME`, bridges its `docker compose`
 calls to rootless **podman**, and runs its interactive `setup.sh` (container
 build + operator credentials). Apache-2.0; authorized testing only.
+
+The catalog's `c2` category tools (sliver, mythic, covenant, empire, merlin, …)
+are marked `status=pkg` but are **not built as RPMs**; C2 capability is delivered
+through Extras + thin launchers under **Crosscut ▸ C2** instead:
+
+- **Sliver** — on-demand Extra (pinned, minisign-verified).
+- **Metasploit** — on-demand Extra, **arch-aware** (decision 8): Rapid7's
+  GPG-signed RPM repo on x86_64; a native source build on aarch64.
+- **WRAITH-ESP** — the browser-hook framework above.
+- **Merlin** — on-demand Extra, pinned v2.2.2 Linux server binaries (fetched via
+  the new `7z`/`ARCHIVE_PASSWORD` path). Launcher `crosscut-merlin` runs
+  `merlinServer` from a copy in `$HOME`.
+- **Mythic** — on-demand Extra, pinned v3.4.0.5 source; launcher
+  `crosscut-mythic` builds `mythic-cli` in a container (no host Go) and runs it
+  via rootless podman.
+- **PowerShell Empire** — the official image pinned by digest
+  (`bcsecurity/empire` v7.1.0) run via rootless podman (`crosscut-empire`, pulls
+  on first run); it serves the Starkiller web UI.
+- **Starkiller** — `crosscut-starkiller` opens Empire's served web UI
+  (`http://localhost:1337`). Starkiller is Empire's GUI, not a standalone app
+  (no release binaries exist).
+- **Havoc** — **deferred** (no GitHub releases; source-build only).
 
 ### 10. Menus: Crosscut + Security Labs + Incident Response, with on-demand labs & IR stacks
 
@@ -406,12 +455,16 @@ included.
 
 ## Using the appliance
 
-- **Menus.** The panel's application menu is the searchable **Whisker menu**
-  (`xfce4-whiskermenu-plugin`) — type to filter the 900+ tool catalog. Under it:
-  **Crosscut** (tools by category + Extras, with Security Labs duplicated as a
-  submenu and the "Firewall: …", "New Engagement", "Crosscut Welcome" and red Root
-  Terminal entries), the top-level **Security Labs** menu, and **Incident
-  Response**.
+- **Menus.** The panel's Applications-menu plugin is the **classic
+  `applicationsmenu`**, because it preserves the nested **Crosscut**
+  sub-categories (Recon / Vuln / Web / C2 / …). Whisker was tried as the default
+  and reverted: it flattened the Crosscut category and hid the nested
+  sub-categories. `xfce4-whiskermenu-plugin` is still installed (type-to-filter
+  across the 900+ tool catalog) and can be switched to manually, but is not the
+  default. Under the menu: **Crosscut** (tools by category + Extras, with
+  Security Labs duplicated as a submenu and the "Firewall: …", "New Engagement",
+  "Crosscut Welcome" and red Root Terminal entries), the top-level **Security
+  Labs** menu, and **Incident Response**.
 - **Dock.** The bottom Xfce dock (panel-2) carries a one-click red **Root
   Terminal** launcher placed right after the normal terminal.
 - **Root terminal.** The Root Terminal launcher opens a red-tinted window
