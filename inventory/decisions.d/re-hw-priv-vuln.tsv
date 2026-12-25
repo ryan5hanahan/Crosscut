@@ -1,0 +1,71 @@
+afl	status=pkg	note=AFLplusplus upstream C buildable; Fedora has only unmaintained american-fuzzy-lop
+androidprojectcreator	status=pkg	note=upstream Python (maxkersten GitHub)
+anomy	status=pkg	note=Anomy mail sanitizer upstream Perl
+anonsurf	status=pkg	note=ParrotSec anonsurf upstream shell
+anonsurf-cli	status=pkg	note=ParrotSec anonsurf upstream shell
+anonsurf-gtk	status=pkg	note=ParrotSec anonsurf upstream shell/GTK
+apktool	status=pkg	note=upstream Java jar (Apache-2.0)
+baksmali	status=pkg	note=smali/baksmali upstream Java (Apache-2.0)
+bed	status=pkg	note=Kali BED upstream Perl
+binwalk3	status=fedora	rpm=binwalk
+bpf-linker	status=pkg	note=aya-rs bpf-linker upstream Rust/cargo
+bytecode-viewer	status=pkg	note=Konloch upstream Java (GPLv3)
+cisco-auditing-tool	status=pkg	note=upstream Perl
+cisco-global-exploiter	status=pkg	note=upstream Perl
+cisco-ocs	status=pkg	note=upstream shell/Perl
+cisco-torch	status=pkg	note=upstream Perl
+copy-router-config	status=pkg	note=upstream Perl
+cutter	status=fedora	rpm=cutter-re
+decompyle	status=pkg	note=pycdc Decompyle++ upstream C++
+defectdojo	status=skip	note=large Django web app container-deployed not an rpm
+dex2jar	status=pkg	note=upstream Java (Apache-2.0)
+dhcpig	status=pkg	note=DHCPig upstream Python/scapy
+doona	status=pkg	note=doona BED-fork upstream Perl
+edb-debugger	status=pkg	note=upstream C++/Qt (GPLv2)
+firmware-mod-kit	status=pkg	note=rampageX upstream C/shell
+fwbuilder	status=pkg	note=Firewall Builder upstream C++/Qt
+ghidra	status=pkg	note=NSA Ghidra upstream Java/Gradle (Apache-2.0)
+ghidrassistmcp	status=pkg	note=Ghidra MCP extension upstream Java
+gscanbus	status=pkg	note=FireWire bus scanner upstream C/GTK
+gvm	status=pkg	note=Greenbone GVM suite upstream C/Python
+ilspy	status=pkg	note=ILSpy upstream .NET/C# (ilspycmd)
+inspectrum	status=pkg	note=inspectrum upstream C++/Qt
+interactsh	status=pkg	note=projectdiscovery upstream Go
+jadx	status=pkg	note=upstream Java/Gradle (Apache-2.0)
+javasnoop	status=pkg	note=upstream Java (aging)
+jd-gui	status=pkg	note=JD-GUI upstream Java (GPLv3)
+malcat-lite	status=fetch	note=proprietary freeware Malcat Lite redistribution restricted fetch binary
+multimon-ng	status=pkg	note=EliasOenal multimon-ng upstream C
+nipper-ng	status=pkg	note=nipper-ng upstream C
+ohrwurm	status=pkg	note=SIP/RTP fuzzer upstream C
+ollydbg	status=fetch	note=closed-source freeware Windows debugger run via Wine fetch binary
+openvas	status=pkg	note=Greenbone openvas-scanner upstream C
+ow-shell	status=fedora	rpm=owfs-shell
+ow-tools	status=fedora	rpm=owfs-mon
+parrot-meta-sdr	status=skip	note=ParrotSec metapackage no upstream tool; SDR tools covered individually
+peass	status=pkg	note=PEASS-ng upstream shell/scripts
+protos-sip	status=fetch	note=PROTOS SIP test-suite jar Oulu license restricts redistribution fetch at build
+r2decomp	status=pkg	note=r2decomp upstream radare2 script (Python)
+r2mcp	status=pkg	note=radare2-mcp upstream C
+r2pipe	status=pkg	note=r2pipe upstream Python (pip)
+recstudio	status=fetch	note=REC Studio closed-source freeware redistribution restricted fetch binary
+rfdump	status=pkg	note=rfdump upstream C (RFID)
+rizin-cutter	status=fedora	rpm=cutter-re
+rz-ghidra	status=pkg	note=rizinorg rz-ghidra upstream C++ rizin plugin
+scantool	status=pkg	note=scantool OBD-II upstream C
+siparmyknife	status=pkg	note=SIP Army Knife upstream Perl
+slowhttptest	status=pkg	note=shekyan slowhttptest upstream C++ (Apache-2.0)
+smali	status=pkg	note=smali upstream Java (Apache-2.0)
+spike	status=pkg	note=SPIKE fuzzer upstream C
+t50	status=pkg	note=t50 upstream C (GPLv2)
+thc-ssl-dos	status=pkg	note=THC upstream C; Fedora has thc-ipv6 only
+tiger	status=pkg	note=GNU Tiger upstream shell; Fedora equiv lynis
+uhd-host	status=fedora	rpm=uhd
+uhd-images	status=fedora	rpm=uhd-firmware
+uncompyle6	status=pkg	note=uncompyle6 upstream Python (pip)
+unix-privesc-check	status=pkg	note=pentestmonkey upstream shell
+upx-ucl	status=fedora	rpm=upx
+vivisect	status=pkg	note=vivisect upstream Python (pip)
+vulnx	status=pkg	note=projectdiscovery vulnx upstream Go
+wxhexeditor	status=pkg	note=wxHexEditor upstream C++/wxWidgets; Fedora equiv qhexedit2
+yersinia	status=pkg	note=yersinia upstream C (GTK/ncurses)

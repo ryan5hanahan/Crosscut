@@ -1,0 +1,398 @@
+0trace	recon	https://www.kali.org/tools/0trace/	Hop enumeration tool that traces routes within an existing TCP connection	kali-tools-information-gathering
+7zip	forensics	https://www.7-zip.org/	7-Zip file archiver with high compression ratio	kali-tools-forensics
+above	sniff-spoof	https://github.com/wearecaster/Above	Invisible network protocol sniffer for pentesting internal networks	kali-tools-sniffing-spoofing
+aesfix	crypto-stego	https://www.kali.org/tools/aesfix/	Recovers AES keys from memory images corrupted by bit errors	kali-tools-crypto-stego
+aeskeyfind	crypto-stego	https://www.kali.org/tools/aeskeyfind/	Locates AES keys in a captured memory image	kali-tools-crypto-stego
+afflib-tools	forensics	https://github.com/sshock/AFFLIBv3	Tools for the Advanced Forensic Format (AFF) disk image library	kali-tools-forensics
+afl++	vuln	https://github.com/AFLplusplus/AFLplusplus	American Fuzzy Lop plus plus coverage-guided fuzzer	kali-tools-vulnerability
+aircrack-ng	wireless	https://www.aircrack-ng.org/	Complete suite to assess WiFi network security (WEP/WPA cracking)	kali-tools-802-11
+airgeddon	wireless	https://github.com/v1s1t0r1sh3r3/airgeddon	Multi-use bash script to audit wireless networks	kali-tools-802-11
+amass	recon	https://github.com/owasp-amass/amass	In-depth attack surface mapping and subdomain enumeration	kali-tools-identify
+apache-users	web	https://www.kali.org/tools/apache-users/	Enumerates usernames on an Apache server with UserDir enabled	kali-tools-web
+apache2	web	https://httpd.apache.org/	Apache HTTP web server, used to host payloads and phishing pages	kali-tools-web
+apktool	reversing	https://apktool.org/	Tool for reverse engineering Android APK files	kali-tools-reverse-engineering
+armitage	exploit	https://github.com/r00t0v3rr1d3/armitage	Graphical cyber attack management GUI for Metasploit	kali-tools-exploitation
+arping	recon	https://www.kali.org/tools/arping/	Sends ARP requests to discover and ping hosts on a LAN	kali-tools-information-gathering
+asleap	wireless	https://github.com/joswr1ght/asleap	Recovers weak LEAP and PPTP passwords	kali-tools-802-11
+assetfinder	recon	https://github.com/tomnomnom/assetfinder	Finds domains and subdomains related to a given domain	kali-tools-identify
+autopsy	forensics	https://www.autopsy.com/	Graphical digital forensics platform and Sleuth Kit front end	kali-tools-forensics
+bed	vuln	https://www.kali.org/tools/bed/	Bruteforce Exploit Detector that fuzzes network daemons for overflows	kali-tools-vulnerability
+beef-xss	web	https://beefproject.com/	Browser Exploitation Framework for client-side attacks	kali-tools-web
+bettercap	sniff-spoof	https://www.bettercap.org/	Swiss-army knife for network attacks and MITM monitoring	kali-tools-sniffing-spoofing
+binwalk	reversing	https://github.com/ReFirmLabs/binwalk	Firmware analysis and extraction tool	kali-tools-hardware
+binwalk3	reversing	https://github.com/ReFirmLabs/binwalk	Rust rewrite of the binwalk firmware analysis tool	kali-tools-hardware
+blue-hydra	wireless	https://github.com/pwnieexpress/blue_hydra	Bluetooth device discovery and tracking service	kali-tools-bluetooth
+bluelog	wireless	https://www.digifail.com/software/bluelog.shtml	Bluetooth site survey and scanning tool	kali-tools-bluetooth
+blueranger	wireless	https://www.kali.org/tools/blueranger/	Locates Bluetooth devices using link quality ranging	kali-tools-bluetooth
+bluesnarfer	wireless	https://www.kali.org/tools/bluesnarfer/	Bluetooth attack tool to extract data from vulnerable devices	kali-tools-bluetooth
+bluez	wireless	http://www.bluez.org/	Official Linux Bluetooth protocol stack and utilities	kali-tools-bluetooth
+braa	recon	https://www.kali.org/tools/braa/	Mass SNMP scanner for querying many hosts quickly	kali-tools-information-gathering
+btscanner	wireless	https://www.kali.org/tools/btscanner/	Extracts information from Bluetooth devices without pairing	kali-tools-bluetooth
+bulk-extractor	forensics	https://github.com/simsong/bulk_extractor	Scans disk images to extract emails, URLs and other artifacts	kali-tools-forensics
+bully	wireless	https://github.com/aanarchyy/bully	WPS brute force attack implementation	kali-tools-802-11
+burpsuite	web	https://portswigger.net/burp	Integrated platform for web application security testing	kali-tools-web
+bytecode-viewer	reversing	https://github.com/Konloch/bytecode-viewer	Java and Android bytecode viewer, decompiler and debugger	kali-tools-reverse-engineering
+cabextract	forensics	https://www.cabextract.org.uk/	Extracts files from Microsoft cabinet (.cab) archives	kali-tools-forensics
+cadaver	web	https://www.kali.org/tools/cadaver/	Command-line WebDAV client for probing DAV-enabled servers	kali-tools-web
+ccrypt	crypto-stego	http://ccrypt.sourceforge.net/	Encrypts and decrypts files using AES	kali-tools-crypto-stego
+cewl	passwords	https://github.com/digininja/CeWL	Custom wordlist generator that spiders a target website	kali-tools-passwords
+chirp	hardware	https://chirpmyradio.com/	Programming tool for amateur radios	kali-tools-sdr
+chkrootkit	malware	https://www.chkrootkit.org/	Locally checks a system for signs of rootkits	kali-tools-forensics
+chntpw	passwords	https://pogostick.net/~pnh/ntpasswd/	Resets or edits Windows SAM passwords and registry offline	kali-tools-passwords
+cisco-auditing-tool	vuln	https://www.kali.org/tools/cisco-auditing-tool/	Scans Cisco routers for common vulnerabilities and weak passwords	kali-tools-vulnerability
+cisco-global-exploiter	vuln	https://www.kali.org/tools/cisco-global-exploiter/	Exploits common Cisco device vulnerabilities	kali-tools-vulnerability
+cisco-ocs	vuln	https://www.kali.org/tools/cisco-ocs/	Mass Cisco device scanner	kali-tools-vulnerability
+cisco-torch	vuln	https://www.kali.org/tools/cisco-torch/	Mass Cisco scanning, fingerprinting and exploitation tool	kali-tools-vulnerability
+clamav	malware	https://www.clamav.net/	Open-source antivirus engine for detecting malware	kali-tools-protect
+clang	reversing	https://clang.llvm.org/	C/C++/Objective-C compiler front end of the LLVM project	kali-tools-reverse-engineering
+cmospwd	passwords	https://www.kali.org/tools/cmospwd/	Decrypts passwords stored in BIOS CMOS	kali-tools-passwords
+commix	web	https://github.com/commixproject/commix	Automated command injection exploitation tool	kali-tools-web
+copy-router-config	vuln	https://www.kali.org/tools/copy-router-config/	Copies configuration files from Cisco devices via SNMP	kali-tools-vulnerability
+cowpatty	wireless	https://github.com/joswr1ght/cowpatty	Offline dictionary attack against WPA-PSK networks	kali-tools-802-11
+crackle	wireless	https://github.com/mikeryan/crackle	Cracks and decrypts Bluetooth Low Energy encryption	kali-tools-bluetooth
+creddump7	passwords	https://github.com/CiscoCXSecurity/creddump7	Extracts credentials from Windows registry hives	kali-tools-passwords
+crunch	passwords	https://github.com/jim3ma/crunch	Wordlist generator producing all combinations and permutations	kali-tools-passwords
+cryptsetup	crypto-stego	https://gitlab.com/cryptsetup/cryptsetup	Manages LUKS and dm-crypt disk encryption	kali-tools-protect
+cryptsetup-initramfs	crypto-stego	https://gitlab.com/cryptsetup/cryptsetup	Initramfs integration for cryptsetup encrypted volumes	kali-tools-protect
+cryptsetup-nuke-password	crypto-stego	https://www.kali.org/docs/usb/nuke-kali-linux/	Sets a nuke password that wipes LUKS keys when entered	kali-tools-protect
+cutecom	hardware	https://gitlab.com/cutecom/cutecom	Graphical serial terminal for talking to hardware	kali-tools-hardware
+cutycapt	web	http://cutycapt.sourceforge.net/	Captures rendered web pages to image files via WebKit	kali-tools-web
+cymothoa	post-exploit	https://www.kali.org/tools/cymothoa/	Injects shellcode into running processes as a stealth backdoor	kali-tools-post-exploitation
+darkstat	sniff-spoof	https://unix4lyfe.org/darkstat/	Network statistics gatherer that captures and reports traffic	kali-tools-sniffing-spoofing
+davtest	web	https://github.com/cldrn/davtest	Tests WebDAV servers by uploading and executing test files	kali-tools-web
+dbd	post-exploit	https://github.com/gitdurandal/dbd	Netcat-clone backdoor with AES encryption	kali-tools-post-exploitation
+dc3dd	forensics	https://sourceforge.net/projects/dc3dd/	Patched dd with hashing and forensic imaging features	kali-tools-forensics
+dcfldd	forensics	http://dcfldd.sourceforge.net/	Enhanced dd with on-the-fly hashing for forensic imaging	kali-tools-forensics
+ddrescue	forensics	https://www.gnu.org/software/ddrescue/	Data recovery tool that copies failing drives	kali-tools-forensics
+default-mysql-server	web	https://mariadb.org/	MySQL/MariaDB database server used to back web tools	kali-tools-web
+defectdojo	vuln	https://github.com/DefectDojo/django-DefectDojo	DevSecOps vulnerability management and orchestration platform	kali-tools-identify
+dex2jar	reversing	https://github.com/pxb1988/dex2jar	Converts Android Dalvik .dex files to Java .jar	kali-tools-reverse-engineering
+dhcpig	vuln	https://github.com/kamorin/DHCPig	DHCP exhaustion attack script	kali-tools-vulnerability
+dirb	web	http://dirb.sourceforge.net/	Web content scanner that brute forces directories and files	kali-tools-web
+dirbuster	web	https://gitlab.com/kalilinux/packages/dirbuster	GUI tool to brute force directories and files on web servers	kali-tools-web
+dmitry	recon	https://www.kali.org/tools/dmitry/	Deepmagic information gathering tool for host enumeration	kali-tools-information-gathering
+dns2tcp	post-exploit	https://github.com/alex-sector/dns2tcp	Tunnels TCP connections over DNS	kali-tools-post-exploitation
+dnschef	sniff-spoof	https://github.com/iphelix/dnschef	DNS proxy for analysis and spoofing responses	kali-tools-sniffing-spoofing
+dnsenum	recon	https://github.com/SparrowOchon/dnsenum2	Enumerates DNS information and brute forces subdomains	kali-tools-information-gathering
+dnsmap	recon	https://github.com/makefu/dnsmap	Brute forces subdomains of a target domain	kali-tools-information-gathering
+dnsrecon	recon	https://github.com/darkoperator/dnsrecon	DNS enumeration and reconnaissance script	kali-tools-information-gathering
+dnstracer	recon	https://www.kali.org/tools/dnstracer/	Traces a chain of DNS servers to the source of a record	kali-tools-information-gathering
+dnswalk	recon	https://www.kali.org/tools/dnswalk/	DNS debugger that checks zone data for consistency	kali-tools-information-gathering
+dotdotpwn	web	https://github.com/wireghoul/dotdotpwn	Directory traversal fuzzer	kali-tools-web
+dradis	reporting	https://dradisframework.com/	Collaboration and reporting framework for security teams	kali-tools-reporting
+driftnet	sniff-spoof	https://github.com/deiv/driftnet	Sniffs and displays images from network traffic	kali-tools-sniffing-spoofing
+dsniff	sniff-spoof	https://www.monkey.org/~dugsong/dsniff/	Suite of tools for network sniffing and password capture	kali-tools-sniffing-spoofing
+dumpzilla	forensics	https://www.dumpzilla.org/	Extracts forensic artifacts from Firefox/Iceweasel profiles	kali-tools-forensics
+eapmd5pass	wireless	https://github.com/joswr1ght/eapmd5pass	Offline dictionary attack against EAP-MD5	kali-tools-802-11
+edb-debugger	reversing	https://github.com/eteran/edb-debugger	Cross-platform GUI debugger for Linux binaries	kali-tools-reverse-engineering
+enum4linux	recon	https://github.com/CiscoCXSecurity/enum4linux	Enumerates information from Windows and Samba systems	kali-tools-information-gathering
+enumiax	recon	https://www.kali.org/tools/enumiax/	Enumerates Asterisk IAX2 protocol usernames	kali-tools-voip
+ettercap-graphical	sniff-spoof	https://www.ettercap-project.org/	Comprehensive suite for man-in-the-middle attacks	kali-tools-sniffing-spoofing
+ewf-tools	forensics	https://github.com/libyal/libewf	Tools for the Expert Witness (EWF/E01) forensic image format	kali-tools-forensics
+exe2hexbat	post-exploit	https://www.kali.org/tools/exe2hexbat/	Converts an executable to a BAT file of hex for restoration	kali-tools-post-exploitation
+exifprobe	forensics	https://www.kali.org/tools/exifprobe/	Reports metadata structure of image and media files	kali-tools-forensics
+exiv2	forensics	https://exiv2.org/	Reads and writes image metadata (EXIF, IPTC, XMP)	kali-tools-forensics
+exploitdb	exploit	https://gitlab.com/exploit-database/exploitdb	Archive of public exploits and the searchsploit tool	kali-tools-exploitation
+ext3grep	forensics	https://code.google.com/archive/p/ext3grep/	Recovers deleted files from ext3 filesystems	kali-tools-forensics
+ext4magic	forensics	https://www.kali.org/tools/ext4magic/	Recovers deleted files from ext3/ext4 filesystems	kali-tools-forensics
+extundelete	forensics	http://extundelete.sourceforge.net/	Recovers deleted files from ext3/ext4 filesystems	kali-tools-forensics
+eyewitness	web	https://github.com/RedSiege/EyeWitness	Takes screenshots of websites and RDP/VNC services	kali-tools-web
+faraday	reporting	https://github.com/infobyte/faraday	Collaborative multiuser penetration test IDE and reporting	kali-tools-reporting
+fcrackzip	passwords	https://github.com/hyc/fcrackzip	Brute force and dictionary cracker for ZIP passwords	kali-tools-passwords
+fern-wifi-cracker	wireless	https://github.com/savio-code/fern-wifi-cracker	GUI tool to audit and crack WEP/WPA/WPS wireless networks	kali-tools-802-11
+ferret-sidejack	web	https://www.kali.org/tools/ferret-sidejack/	Captures session cookies for sidejacking (companion to Hamster)	kali-tools-web
+fierce	recon	https://github.com/mschwager/fierce	DNS reconnaissance tool for locating non-contiguous IP space	kali-tools-information-gathering
+fiked	sniff-spoof	https://www.kali.org/tools/fiked/	Fake IKE daemon to attack IPsec VPN pre-shared keys	kali-tools-sniffing-spoofing
+firewalk	recon	https://www.kali.org/tools/firewalk/	Determines firewall ACL rules via IP TTL expiration	kali-tools-information-gathering
+firmware-mod-kit	reversing	https://github.com/rampageX/firmware-mod-kit	Extracts and rebuilds firmware images	kali-tools-forensics
+flashrom	hardware	https://www.flashrom.org/	Reads, writes and erases flash chips (BIOS/ROM)	kali-tools-hardware
+foremost	forensics	http://foremost.sourceforge.net/	File carving tool to recover files by header/footer	kali-tools-forensics
+forensic-artifacts	forensics	https://github.com/ForensicArtifacts/artifacts	Machine-readable digital forensic artifact definitions	kali-tools-forensics
+forensics-colorize	forensics	https://www.kali.org/tools/forensics-colorize/	Visualizes differences between two forensic images	kali-tools-forensics
+fping	recon	https://fping.org/	Pings many hosts in parallel to find live systems	kali-tools-information-gathering
+fragrouter	recon	https://www.kali.org/tools/fragrouter/	Routes network traffic to evade IDS by fragmenting it	kali-tools-information-gathering
+freeradius-wpe	wireless	https://github.com/brad-anton/freeradius-wpe	FreeRADIUS patched for the WPE wireless credential attack	kali-tools-802-11
+freerdp-x11	passwords	https://www.freerdp.com/	Remote Desktop Protocol client, used for RDP brute forcing	kali-tools-passwords
+ftester	recon	https://www.kali.org/tools/ftester/	Tests firewall filtering and IDS detection capabilities	kali-tools-information-gathering
+fwbuilder	vuln	https://github.com/fwbuilder/fwbuilder	Graphical firewall configuration and management tool	kali-tools-protect
+galleta	forensics	https://www.kali.org/tools/galleta/	Parses Internet Explorer cookie files for forensics	kali-tools-forensics
+gdb	forensics	https://www.gnu.org/software/gdb/	The GNU debugger	kali-tools-forensics
+ghidra	reversing	https://ghidra-sre.org/	NSA software reverse engineering framework and disassembler	kali-tools-respond
+gpart	forensics	https://www.kali.org/tools/gpart/	Guesses and recovers lost disk partition tables	kali-tools-forensics
+gparted	forensics	https://gparted.org/	Graphical partition editor for managing disks	kali-tools-forensics
+gpp-decrypt	passwords	https://www.kali.org/tools/gpp-decrypt/	Decrypts passwords in Group Policy Preferences XML	kali-tools-passwords
+grokevt	forensics	https://code.google.com/archive/p/grokevt/	Reads and parses Windows event log files	kali-tools-forensics
+guymager	forensics	https://guymager.sourceforge.io/	Fast graphical forensic disk imaging tool	kali-tools-forensics
+gvm	vuln	https://www.greenbone.net/	Greenbone/OpenVAS vulnerability scanner and manager	kali-tools-vulnerability
+hackrf	hardware	https://github.com/greatscottgadgets/hackrf	Host tools for the HackRF software defined radio	kali-tools-sdr
+hakrawler	web	https://github.com/hakluke/hakrawler	Fast web crawler for discovering endpoints and assets	kali-tools-web
+hamster-sidejack	web	https://www.kali.org/tools/hamster-sidejack/	Session sidejacking tool that proxies captured cookies	kali-tools-web
+hash-identifier	passwords	https://www.kali.org/tools/hash-identifier/	Identifies the type of a given hash	kali-tools-passwords
+hashcat	passwords	https://hashcat.net/hashcat/	Advanced GPU-accelerated password recovery tool	kali-tools-passwords
+hashcat-utils	passwords	https://github.com/hashcat/hashcat-utils	Standalone utilities that complement hashcat	kali-tools-passwords
+hashdeep	forensics	https://github.com/jessek/hashdeep	Computes and audits multiple hashes recursively	kali-tools-forensics
+hashid	passwords	https://github.com/psypanda/hashID	Identifies hash types including hashcat/john modes	kali-tools-passwords
+hashrat	forensics	https://github.com/ColumPaget/Hashrat	Hashing utility supporting many algorithms	kali-tools-respond
+hb-honeypot	sniff-spoof	https://www.kali.org/tools/hb-honeypot/	Honeypot component of the Kali Purple defensive toolset	kali-tools-identify
+heartleech	web	https://github.com/robertdavidgraham/heartleech	Exploits the OpenSSL Heartbleed vulnerability to dump memory	kali-tools-web
+hexinject	sniff-spoof	http://hexinject.sourceforge.net/	Hexadecimal and raw network packet injector and sniffer	kali-tools-sniffing-spoofing
+hostapd-wpe	wireless	https://github.com/OpenSecurityResearch/hostapd-wpe	Hostapd patched for rogue AP and EAP credential attacks	kali-tools-802-11
+hping3	recon	https://github.com/antirez/hping	Command-line TCP/IP packet assembler and analyzer	kali-tools-information-gathering
+httprint	web	https://www.kali.org/tools/httprint/	Web server fingerprinting tool	kali-tools-web
+httrack	web	https://www.httrack.com/	Offline browser that mirrors websites locally	kali-tools-web
+hydra	passwords	https://github.com/vanhauser-thc/thc-hydra	Fast parallelized network login brute forcer	kali-tools-passwords
+hydra-gtk	web	https://github.com/vanhauser-thc/thc-hydra	Graphical front end for the THC-Hydra brute forcer	kali-tools-web
+hyperion	post-exploit	https://nullsecurity.net/tools/binary.html	PE crypter that encrypts Windows executables to evade AV	kali-tools-windows-resources
+iaxflood	exploit	https://www.kali.org/tools/iaxflood/	Floods the Asterisk IAX2 protocol to cause denial of service	kali-tools-voip
+ike-scan	recon	https://github.com/royhills/ike-scan	Discovers and fingerprints IKE/IPsec VPN hosts	kali-tools-information-gathering
+impacket-scripts	post-exploit	https://github.com/fortra/impacket	Wrapper launchers for the Impacket network protocol scripts	kali-tools-respond
+inspectrum	hardware	https://github.com/miek/inspectrum	Tool for analyzing captured radio signals	kali-tools-sdr
+intrace	recon	https://www.kali.org/tools/intrace/	Enumerates network hops inside an existing TCP connection	kali-tools-information-gathering
+inviteflood	exploit	https://www.kali.org/tools/inviteflood/	Floods SIP proxies with INVITE requests for denial of service	kali-tools-voip
+iodine	post-exploit	https://github.com/yarrick/iodine	Tunnels IPv4 data through a DNS server	kali-tools-post-exploitation
+irpas	recon	https://www.kali.org/tools/irpas/	Internetwork Routing Protocol Attack Suite	kali-tools-information-gathering
+isr-evilgrade	sniff-spoof	https://github.com/infobyte/evilgrade	Exploits weak software update mechanisms to inject payloads	kali-tools-sniffing-spoofing
+iw	wireless	https://wireless.wiki.kernel.org/en/users/documentation/iw	Command-line WiFi configuration utility for nl80211 devices	kali-tools-802-11
+jadx	reversing	https://github.com/skylot/jadx	Decompiles Android DEX and APK to readable Java source	kali-tools-reverse-engineering
+javasnoop	reversing	https://www.kali.org/tools/javasnoop/	Intercepts and tampers with methods of running Java apps	kali-tools-reverse-engineering
+jboss-autopwn	web	https://www.kali.org/tools/jboss-autopwn/	Deploys a payload to exploit exposed JBoss servers	kali-tools-web
+jd-gui	reversing	https://github.com/java-decompiler/jd-gui	Standalone graphical Java decompiler	kali-tools-reverse-engineering
+john	passwords	https://www.openwall.com/john/	John the Ripper password hash cracker	kali-tools-passwords
+johnny	passwords	https://github.com/openwall/johnny	Graphical front end for John the Ripper	kali-tools-passwords
+joomscan	web	https://github.com/OWASP/joomscan	Joomla CMS vulnerability scanner	kali-tools-web
+jsql-injection	web	https://github.com/ron190/jsql-injection	Automatic SQL injection exploitation tool with GUI	kali-tools-web
+kali-autopilot	exploit	https://www.kali.org/tools/kali-autopilot/	Automated attack API and orchestration for Kali Purple	kali-tools-identify
+kalibrate-rtl	hardware	https://github.com/steve-m/kalibrate-rtl	Finds GSM base stations and calibrates RTL-SDR frequency offset	kali-tools-sdr
+kismet	wireless	https://www.kismetwireless.net/	Wireless network and device detector, sniffer and IDS	kali-tools-802-11
+laudanum	web	https://www.kali.org/tools/laudanum/	Collection of injectable web shell files in many languages	kali-tools-web
+lbd	recon	https://www.kali.org/tools/lbd/	Detects whether a target uses DNS or HTTP load balancing	kali-tools-information-gathering
+legion	recon	https://github.com/Govanify/legion	Graphical semi-automated network reconnaissance framework	kali-tools-information-gathering
+libfindrtp	sniff-spoof	https://www.kali.org/tools/libfindrtp/	Library to locate RTP streams in VoIP sessions	kali-tools-voip
+libhivex-bin	forensics	https://github.com/libguestfs/hivex	Tools to read and write Windows registry hive files	kali-tools-forensics
+libsmali-java	forensics	https://github.com/JesusFreke/smali	Library for the smali/baksmali Dalvik assembler	kali-tools-forensics
+lvm2	forensics	https://sourceware.org/lvm2/	Logical Volume Manager tools used in disk forensics	kali-tools-forensics
+lynis	vuln	https://cisofy.com/lynis/	Security auditing and hardening tool for Unix systems	kali-tools-vulnerability
+mac-robber	forensics	https://www.sleuthkit.org/mac-robber/	Collects file metadata (MAC times) to build a timeline	kali-tools-forensics
+macchanger	sniff-spoof	https://github.com/alobbs/macchanger	Views and changes network interface MAC addresses	kali-tools-sniffing-spoofing
+magicrescue	forensics	https://www.kali.org/tools/magicrescue/	Recovers files by scanning a block device for magic bytes	kali-tools-forensics
+maltego	recon	https://www.maltego.com/	Interactive link analysis and OSINT data mining tool	kali-tools-information-gathering
+maryam	recon	https://github.com/saeeddhqan/Maryam	Modular OSINT framework for open-source reconnaissance	kali-tools-identify
+maskprocessor	passwords	https://github.com/hashcat/maskprocessor	High-performance word generator from a defined mask	kali-tools-passwords
+masscan	recon	https://github.com/robertdavidgraham/masscan	Internet-scale asynchronous TCP port scanner	kali-tools-information-gathering
+md5deep	forensics	https://github.com/jessek/hashdeep	Recursively computes and compares MD5 and other hashes	kali-tools-forensics
+mdbtools	web	https://github.com/mdbtools/mdbtools	Reads and exports data from Microsoft Access databases	kali-tools-database
+mdk3	wireless	https://www.kali.org/tools/mdk3/	Wireless 802.11 stress testing and exploitation tool	kali-tools-802-11
+mdk4	wireless	https://github.com/aircrack-ng/mdk4	Wireless 802.11 attack and denial-of-service tool	kali-tools-802-11
+medusa	web	https://github.com/jmk-foofus/medusa	Fast, parallel, modular network login brute forcer	kali-tools-web
+memdump	forensics	https://www.kali.org/tools/memdump/	Dumps system memory to standard output for analysis	kali-tools-forensics
+metacam	forensics	https://www.kali.org/tools/metacam/	Extracts EXIF metadata from digital camera images	kali-tools-forensics
+metagoofil	recon	https://github.com/opsdisk/metagoofil	Extracts metadata from public documents of a target	kali-tools-information-gathering
+metasploit-framework	exploit	https://www.metasploit.com/	Framework for developing and executing exploit code	kali-tools-exploitation
+mimikatz	post-exploit	https://github.com/gentilkiwi/mimikatz	Extracts Windows plaintext passwords, hashes and tickets	kali-tools-post-exploitation
+minicom	hardware	https://salsa.debian.org/minicom-team/minicom	Serial communication terminal program	kali-tools-hardware
+miredo	post-exploit	https://www.remlab.net/miredo/	Teredo IPv6 tunneling client and server	kali-tools-post-exploitation
+missidentify	forensics	https://www.kali.org/tools/missidentify/	Finds Windows executables that lack an .exe extension	kali-tools-forensics
+mitmproxy	web	https://mitmproxy.org/	Interactive intercepting HTTP/HTTPS proxy	kali-tools-web
+msfpc	exploit	https://github.com/g0tmi1k/msfpc	MSFvenom Payload Creator wrapper script	kali-tools-exploitation
+multimon-ng	hardware	https://github.com/EliasOenal/multimon-ng	Decodes radio digital transmission modes (POCSAG, etc.)	kali-tools-sdr
+myrescue	forensics	https://www.kali.org/tools/myrescue/	Recovers data from damaged or crashed hard disks	kali-tools-forensics
+nasm	forensics	https://www.nasm.us/	Netwide Assembler for x86 assembly	kali-tools-forensics
+nasty	passwords	https://www.kali.org/tools/nasty/	Recovers the passphrase of a PGP/GPG secret key	kali-tools-forensics
+nbtscan	recon	https://www.kali.org/tools/nbtscan/	Scans networks for NetBIOS name information	kali-tools-information-gathering
+ncat	recon	https://nmap.org/ncat/	Feature-rich netcat reimplementation from the Nmap project	kali-tools-information-gathering
+ncat-w32	post-exploit	https://nmap.org/ncat/	Windows build of the Nmap Ncat networking utility	kali-tools-windows-resources
+ncrack	web	https://nmap.org/ncrack/	High-speed network authentication cracking tool	kali-tools-web
+netdiscover	recon	https://github.com/netdiscover-scanner/netdiscover	Active/passive ARP reconnaissance tool for LANs	kali-tools-information-gathering
+netexec	post-exploit	https://github.com/Pennyw0rth/NetExec	Network service and Active Directory exploitation (nxc)	kali-tools-post-exploitation
+netmask	recon	https://www.kali.org/tools/netmask/	Helps determine and convert network masks and ranges	kali-tools-information-gathering
+netsniff-ng	sniff-spoof	http://netsniff-ng.org/	High-performance Linux networking toolkit and sniffer	kali-tools-sniffing-spoofing
+nikto	vuln	https://github.com/sullo/nikto	Web server scanner for dangerous files and misconfigurations	kali-tools-vulnerability
+nipper-ng	vuln	https://github.com/titanous/nipper-ng	Audits network device configuration files for issues	kali-tools-identify
+nishang	web	https://github.com/samratashok/nishang	Collection of offensive PowerShell scripts	kali-tools-web
+nmap	recon	https://nmap.org/	Network discovery and security auditing port scanner	kali-tools-information-gathering
+oclgausscrack	passwords	https://www.kali.org/tools/oclgausscrack/	GPU-accelerated Gauss malware configuration cracker	kali-tools-gpu
+ohrwurm	vuln	https://mazzoo.de/blog/2006/08/25	RTP fuzzer for testing VoIP implementations	kali-tools-voip
+ollydbg	reversing	http://www.ollydbg.de/	x86 assembly-level Windows debugger (runs under Wine)	kali-tools-reverse-engineering
+onesixtyone	recon	https://github.com/trailofbits/onesixtyone	Fast SNMP community string scanner	kali-tools-information-gathering
+openocd	hardware	https://openocd.org/	On-chip debugger for JTAG/SWD hardware debugging	kali-tools-hardware
+ophcrack	passwords	https://ophcrack.sourceforge.io/	Windows password cracker using rainbow tables (GUI)	kali-tools-passwords
+ophcrack-cli	passwords	https://ophcrack.sourceforge.io/	Command-line rainbow-table Windows password cracker	kali-tools-passwords
+oscanner	web	https://www.kali.org/tools/oscanner/	Oracle database assessment and enumeration framework	kali-tools-web
+osrframework	recon	https://github.com/i3visio/osrframework	Suite of OSINT username, domain and leak lookup tools	kali-tools-identify
+owasp-mantra-ff	web	https://www.kali.org/tools/owasp-mantra-ff/	Security testing browser based on Firefox	kali-tools-web
+p0f	recon	https://lcamtuf.coredump.cx/p0f3/	Passive OS fingerprinting and traffic analysis tool	kali-tools-information-gathering
+pack	passwords	https://github.com/iphelix/pack	Password Analysis and Cracking Kit for mask/rule generation	kali-tools-passwords
+pack2	passwords	https://www.kali.org/tools/pack2/	Password analysis and wordlist statistics toolkit	kali-tools-passwords
+padbuster	web	https://github.com/GDSSecurity/PadBuster	Automated padding oracle attack exploitation tool	kali-tools-web
+paros	web	https://www.kali.org/tools/paros/	Java HTTP/HTTPS intercepting proxy for web assessment	kali-tools-web
+parted	forensics	https://www.gnu.org/software/parted/	GNU partition manipulation program	kali-tools-forensics
+pasco	forensics	https://www.kali.org/tools/pasco/	Parses Internet Explorer index.dat history files	kali-tools-forensics
+passing-the-hash	passwords	https://www.kali.org/tools/passing-the-hash/	Patched tools for pass-the-hash Windows authentication attacks	kali-tools-passwords
+patator	web	https://github.com/lanjelot/patator	Multi-purpose modular brute forcing tool	kali-tools-web
+pdf-parser	forensics	https://blog.didierstevens.com/programs/pdf-tools/	Parses PDF documents to analyze structure and malware	kali-tools-forensics
+pdfcrack	passwords	https://pdfcrack.sourceforge.net/	Recovers passwords and content from encrypted PDFs	kali-tools-passwords
+pdfid	forensics	https://blog.didierstevens.com/programs/pdf-tools/	Triages PDF files by reporting suspicious keywords	kali-tools-forensics
+peass	vuln	https://github.com/peass-ng/PEASS-ng	PEASS-ng privilege escalation awesome scripts (WinPEAS/LinPEAS)	kali-tools-vulnerability
+php	web	https://www.php.net/	PHP scripting language interpreter	kali-tools-web
+php-mysql	web	https://www.php.net/	MySQL database extension for PHP	kali-tools-web
+pipal	passwords	https://github.com/digininja/pipal	Password analysis and statistics reporting tool	kali-tools-passwords
+pixiewps	wireless	https://github.com/wiire-a/pixiewps	Offline WPS pixie-dust brute force attack tool	kali-tools-802-11
+plaso	forensics	https://github.com/log2timeline/plaso	Super timeline forensic engine (log2timeline)	kali-tools-forensics
+polenum	passwords	https://github.com/Wh1t3Fox/polenum	Extracts Windows password policy via SMB	kali-tools-passwords
+powercat	post-exploit	https://github.com/besimorhino/powercat	PowerShell netcat implementation for tunneling and transfer	kali-tools-windows-resources
+powersploit	post-exploit	https://github.com/PowerShellMafia/PowerSploit	PowerShell post-exploitation framework	kali-tools-post-exploitation
+protos-sip	vuln	https://www.kali.org/tools/protos-sip/	SIP protocol robustness and fuzzing test suite	kali-tools-voip
+proxmark3	hardware	https://github.com/RfidResearchGroup/proxmark3	Client and firmware for the Proxmark3 RFID research tool	kali-tools-rfid
+proxychains4	web	https://github.com/rofl0r/proxychains-ng	Forces TCP connections through SOCKS/HTTP proxies	kali-tools-web
+proxytunnel	web	https://github.com/proxytunnel/proxytunnel	Tunnels connections through HTTPS proxies	kali-tools-web
+pst-utils	forensics	https://www.five-ten-sg.com/libpst/	Converts and reads Microsoft Outlook PST files	kali-tools-forensics
+ptunnel	post-exploit	https://www.kali.org/tools/ptunnel/	Tunnels TCP connections over ICMP echo packets	kali-tools-post-exploitation
+pwnat	post-exploit	https://github.com/samyk/pwnat	Punches holes in NAT without port forwarding	kali-tools-post-exploitation
+python3-capstone	forensics	https://www.capstone-engine.org/	Python bindings for the Capstone disassembly framework	kali-tools-forensics
+python3-dfdatetime	forensics	https://github.com/log2timeline/dfdatetime	Digital forensics date and time parsing library	kali-tools-forensics
+python3-dfvfs	forensics	https://github.com/log2timeline/dfvfs	Digital forensics virtual file system library	kali-tools-forensics
+python3-dfwinreg	forensics	https://github.com/log2timeline/dfwinreg	Digital forensics Windows registry parsing library	kali-tools-forensics
+python3-distorm3	forensics	https://github.com/gdabah/distorm	Python bindings for the diStorm x86/x64 disassembler	kali-tools-forensics
+qemu-system-x86	hardware	https://www.qemu.org/	QEMU full system emulator for x86, used to run firmware	kali-tools-hardware
+qemu-user	hardware	https://www.qemu.org/	QEMU user-mode emulation for running foreign binaries	kali-tools-hardware
+qsslcaudit	recon	https://github.com/gremwell/qsslcaudit	Tests SSL/TLS clients for certificate validation flaws	kali-tools-information-gathering
+radare2	reversing	https://www.radare.org/	Reverse engineering framework and command-line toolset	kali-tools-reverse-engineering
+rainbowcrack	passwords	https://project-rainbowcrack.com/	Cracks hashes with time-memory tradeoff rainbow tables	kali-tools-passwords
+rarcrack	passwords	https://www.kali.org/tools/rarcrack/	Brute forces passwords on RAR, ZIP and 7z archives	kali-tools-passwords
+rcracki-mt	passwords	https://sourceforge.net/projects/rcracki/	Cracks hashes using indexed rainbow tables	kali-tools-passwords
+readpe	forensics	https://github.com/mentebinaria/readpe	Command-line tools to analyze PE (Windows) binaries	kali-tools-forensics
+reaver	wireless	https://github.com/t6x/reaver-wps-fork-t6x	Brute forces WPS PINs to recover WPA/WPA2 passphrases	kali-tools-802-11
+rebind	sniff-spoof	https://www.kali.org/tools/rebind/	DNS rebinding attack tool against routers	kali-tools-sniffing-spoofing
+recon-ng	recon	https://github.com/lanmaster53/recon-ng	Full-featured web reconnaissance framework	kali-tools-information-gathering
+recordmydesktop	reporting	https://enselic.github.io/recordmydesktop/	Records the desktop session to a video file	kali-tools-reporting
+recoverdm	forensics	https://www.kali.org/tools/recoverdm/	Recovers data from damaged media with bad sectors	kali-tools-forensics
+recoverjpeg	forensics	https://github.com/samueltardieu/recoverjpeg	Recovers JPEG images from damaged or formatted media	kali-tools-forensics
+recstudio	reversing	https://www.backerstreet.com/rec/rec.htm	Cross-platform interactive decompiler	kali-tools-reverse-engineering
+redfang	wireless	https://www.kali.org/tools/redfang/	Finds hidden (non-discoverable) Bluetooth devices	kali-tools-bluetooth
+redsocks	web	https://github.com/darkk/redsocks	Redirects any TCP connection through a SOCKS/HTTP proxy	kali-tools-web
+reglookup	forensics	https://github.com/Toakan/Reglookup	Reads and queries Windows NT registry files	kali-tools-forensics
+regripper	forensics	https://github.com/keydet89/RegRipper3.0	Extracts and parses data from Windows registry hives	kali-tools-forensics
+rephrase	passwords	https://www.kali.org/tools/rephrase/	Recovers PGP/GPG passphrases by variation of a guess	kali-tools-forensics
+responder	sniff-spoof	https://github.com/lgandx/Responder	LLMNR, NBT-NS and MDNS poisoner for credential capture	kali-tools-sniffing-spoofing
+rfcat	wireless	https://github.com/atlas0fd00m/rfcat	Firmware and client for sub-GHz RF dongles (RfCat)	kali-tools-wireless
+rfdump	hardware	https://www.kali.org/tools/rfdump/	Reads and writes RFID tag data	kali-tools-rfid
+rfkill	wireless	https://www.kali.org/tools/rfkill/	Enables and disables wireless radio devices	kali-tools-wireless
+rifiuti	forensics	https://www.kali.org/tools/rifiuti/	Analyzes the Windows Recycle Bin INFO2 file	kali-tools-forensics
+rifiuti2	forensics	https://github.com/abelcheung/rifiuti2	Analyzes Windows Recycle Bin $Recycle.Bin artifacts	kali-tools-forensics
+rizin	reversing	https://rizin.re/	Fork of radare2 reverse engineering framework	kali-tools-reverse-engineering
+rizin-cutter	reversing	https://cutter.re/	Qt GUI for the Rizin reverse engineering framework	kali-tools-reverse-engineering
+rkhunter	malware	https://rkhunter.sourceforge.net/	Scans for rootkits, backdoors and local exploits	kali-tools-forensics
+rsakeyfind	forensics	https://www.kali.org/tools/rsakeyfind/	Finds RSA private keys in a memory image	kali-tools-forensics
+rsmangler	passwords	https://github.com/digininja/RSMangler	Mangles a wordlist to generate password variations	kali-tools-passwords
+rtpbreak	sniff-spoof	https://www.kali.org/tools/rtpbreak/	Detects, reconstructs and analyzes RTP/VoIP sessions	kali-tools-voip
+rtpflood	exploit	https://www.kali.org/tools/rtpflood/	Floods a target with RTP packets for denial of service	kali-tools-voip
+rtpinsertsound	sniff-spoof	https://www.kali.org/tools/rtpinsertsound/	Injects audio into an established RTP VoIP conversation	kali-tools-voip
+rtpmixsound	sniff-spoof	https://www.kali.org/tools/rtpmixsound/	Mixes audio into a live RTP VoIP conversation	kali-tools-voip
+rz-ghidra	reversing	https://github.com/rizinorg/rz-ghidra	Ghidra decompiler integration for Rizin	kali-tools-reverse-engineering
+safecopy	forensics	https://www.kali.org/tools/safecopy/	Copies data from damaged media aggressively	kali-tools-forensics
+sakis3g	wireless	https://www.kali.org/tools/sakis3g/	Script to connect 3G/USB modem mobile broadband	kali-tools-wireless
+samdump2	passwords	https://www.kali.org/tools/samdump2/	Dumps Windows password hashes from SAM and SYSTEM files	kali-tools-passwords
+sbd	post-exploit	https://www.kali.org/tools/sbd/	Secure netcat-like backdoor with AES-CBC encryption	kali-tools-post-exploitation
+scalpel	forensics	https://github.com/sleuthkit/scalpel	Fast file carving tool based on headers and footers	kali-tools-forensics
+scrounge-ntfs	forensics	https://www.kali.org/tools/scrounge-ntfs/	Recovers data from corrupted NTFS partitions	kali-tools-forensics
+sctpscan	recon	https://www.kali.org/tools/sctpscan/	Scans networks for SCTP endpoints	kali-tools-voip
+seclists	passwords	https://github.com/danielmiessler/SecLists	Collection of wordlists for security assessments	kali-tools-passwords
+secure-socket-funneling-windows-binaries	post-exploit	https://github.com/securesocketfunneling/ssf	Windows binaries of the SSF network tunneling tool	kali-tools-windows-resources
+sentrypeer	sniff-spoof	https://github.com/SentryPeer/SentryPeer	SIP/VoIP fraud detection honeypot	kali-tools-detect
+set	exploit	https://github.com/trustedsec/social-engineer-toolkit	Social-Engineer Toolkit for human-focused attacks	kali-tools-exploitation
+sfuzz	vuln	https://github.com/orgcandman/sfuzz	Simple network protocol fuzzer	kali-tools-vulnerability
+shellnoob	exploit	https://github.com/reyammer/shellnoob	Helper toolkit for writing and converting shellcode	kali-tools-exploitation
+shellter	post-exploit	https://www.shellterproject.com/	Dynamic shellcode injector for Windows PE files	kali-tools-post-exploitation
+sidguesser	web	https://www.kali.org/tools/sidguesser/	Guesses Oracle database SID values	kali-tools-web
+siege	vuln	https://github.com/JoeDog/siege	HTTP load testing and benchmarking utility	kali-tools-vulnerability
+siparmyknife	vuln	https://www.kali.org/tools/siparmyknife/	Command-line SIP protocol fuzzer	kali-tools-voip
+sipcrack	passwords	https://www.kali.org/tools/sipcrack/	Sniffs and cracks SIP digest authentication	kali-tools-voip
+sipp	vuln	https://github.com/SIPp/sipp	SIP traffic generator and performance test tool	kali-tools-voip
+sipsak	vuln	https://github.com/nils-ohlmeier/sipsak	SIP Swiss army knife for testing SIP servers	kali-tools-vulnerability
+sipvicious	recon	https://github.com/enablesecurity/sipvicious	Suite for auditing and enumerating SIP/VoIP systems	kali-tools-voip
+skipfish	web	https://code.google.com/archive/p/skipfish/	Active web application security reconnaissance scanner	kali-tools-web
+sleuthkit	forensics	https://www.sleuthkit.org/	Command-line digital forensic filesystem analysis tools	kali-tools-forensics
+slowhttptest	vuln	https://github.com/shekyan/slowhttptest	Application-layer slow HTTP denial-of-service tester	kali-tools-vulnerability
+smbmap	recon	https://github.com/ShawnDEvans/smbmap	Enumerates SMB shares and permissions across a network	kali-tools-information-gathering
+smtp-user-enum	recon	https://github.com/pentestmonkey/smtp-user-enum	Enumerates valid users on an SMTP server	kali-tools-information-gathering
+sniffjoke	sniff-spoof	https://www.kali.org/tools/sniffjoke/	Anti-sniffing/anti-IDS traffic manipulation tool	kali-tools-sniffing-spoofing
+snmpcheck	recon	https://www.kali.org/tools/snmpcheck/	Enumerates information from SNMP-enabled devices	kali-tools-information-gathering
+spiderfoot	recon	https://github.com/smicallef/spiderfoot	Automated OSINT collection and attack surface monitoring	kali-tools-identify
+spike	vuln	https://www.kali.org/tools/spike/	Network protocol fuzzer creation toolkit	kali-tools-vulnerability
+spooftooph	wireless	https://github.com/JP-Ellis/spooftooph	Automates spoofing and cloning of Bluetooth devices	kali-tools-bluetooth
+sqldict	web	https://www.kali.org/tools/sqldict/	Dictionary attack tool against Microsoft SQL Server	kali-tools-web
+sqlitebrowser	web	https://sqlitebrowser.org/	GUI to browse and edit SQLite database files	kali-tools-web
+sqlmap	web	https://sqlmap.org/	Automatic SQL injection detection and exploitation tool	kali-tools-web
+sqlninja	web	http://sqlninja.sourceforge.net/	SQL injection exploitation tool for MS SQL Server	kali-tools-web
+sqlsus	web	http://sqlsus.sourceforge.net/	MySQL injection and takeover tool	kali-tools-web
+ssdeep	forensics	https://ssdeep-project.github.io/ssdeep/	Computes fuzzy (context-triggered piecewise) hashes	kali-tools-forensics
+ssldump	recon	https://github.com/adulau/ssldump	SSL/TLS network protocol analyzer	kali-tools-information-gathering
+sslh	recon	https://github.com/yrutschle/sslh	Protocol multiplexer sharing a port between SSL/SSH/others	kali-tools-information-gathering
+sslscan	recon	https://github.com/rbsec/sslscan	Queries SSL/TLS services to enumerate ciphers and config	kali-tools-information-gathering
+sslsniff	web	https://github.com/moxie0/sslsniff	Man-in-the-middle tool for intercepting SSL connections	kali-tools-web
+sslsplit	web	https://github.com/droe/sslsplit	Transparent TLS/SSL man-in-the-middle proxy	kali-tools-web
+sslyze	recon	https://github.com/nabla-c0d3/sslyze	Fast and powerful SSL/TLS configuration analyzer	kali-tools-information-gathering
+statsprocessor	passwords	https://github.com/hashcat/statsprocessor	Word generator based on per-position Markov statistics	kali-tools-passwords
+steghide	crypto-stego	https://steghide.sourceforge.net/	Hides and extracts data in image and audio files	kali-tools-crypto-stego
+stegosuite	crypto-stego	https://dev.man-online.org/man1/stegosuite/	Graphical steganography tool for hiding data in images	kali-tools-crypto-stego
+stegsnow	crypto-stego	https://www.kali.org/tools/stegsnow/	Conceals data in whitespace of text files	kali-tools-crypto-stego
+stunnel4	web	https://www.stunnel.org/	Wraps arbitrary TCP connections in SSL/TLS	kali-tools-web
+sucrack	passwords	https://www.kali.org/tools/sucrack/	Brute forces local user passwords via the su command	kali-tools-passwords
+swaks	recon	https://github.com/jetmore/swaks	Swiss Army Knife for SMTP testing	kali-tools-information-gathering
+t50	vuln	https://gitlab.com/fredericopissarra/t50	Fast multi-protocol network packet injector / stress tester	kali-tools-vulnerability
+tcpdump	forensics	https://www.tcpdump.org/	Command-line network packet capture and analysis	kali-tools-forensics
+tcpflow	sniff-spoof	https://github.com/simsong/tcpflow	Captures and reconstructs TCP connection data streams	kali-tools-sniffing-spoofing
+tcpick	forensics	http://tcpick.sourceforge.net/	Tracks, reassembles and reads TCP streams from the wire	kali-tools-forensics
+tcpreplay	sniff-spoof	https://tcpreplay.appneta.com/	Replays captured network traffic back onto a network	kali-tools-sniffing-spoofing
+termineter	exploit	https://github.com/rsmusllp/termineter	Framework for assessing smart energy meters	kali-tools-exploitation
+tftpd32	post-exploit	https://pjo2.github.io/tftpd64/	Windows TFTP/DHCP/DNS server used to serve payloads	kali-tools-windows-resources
+thc-ipv6	recon	https://github.com/vanhauser-thc/thc-ipv6	Toolkit for attacking the IPv6 and ICMPv6 protocols	kali-tools-information-gathering
+thc-pptp-bruter	passwords	https://github.com/vanhauser-thc/thc-pptp-bruter	Brute force tool against the PPTP VPN protocol	kali-tools-passwords
+thc-ssl-dos	vuln	https://www.kali.org/tools/thc-ssl-dos/	Exhausts a server via SSL renegotiation denial of service	kali-tools-vulnerability
+theharvester	recon	https://github.com/laramies/theHarvester	Gathers emails, subdomains and hosts from public sources	kali-tools-information-gathering
+tiger	vuln	https://www.nongnu.org/tiger/	Unix security audit and host-based intrusion detection tool	kali-tools-identify
+tlssled	recon	https://www.kali.org/tools/tlssled/	Evaluates the security of an SSL/TLS web server	kali-tools-information-gathering
+tnscmd10g	web	http://www.jammed.com/~jwa/hacks/security/tnscmd/	Interacts with the Oracle TNS listener	kali-tools-web
+truecrack	passwords	https://github.com/lvaccaro/truecrack	Brute force password cracker for TrueCrypt volumes	kali-tools-passwords
+twofi	recon	https://github.com/digininja/twofi	Generates a wordlist from a target's Twitter activity	kali-tools-information-gathering
+ubertooth	wireless	https://github.com/greatscottgadgets/ubertooth	Host tools for the Ubertooth Bluetooth sniffing platform	kali-tools-bluetooth
+udptunnel	post-exploit	https://www.kali.org/tools/udptunnel/	Tunnels TCP or UDP traffic over a UDP connection	kali-tools-post-exploitation
+uhd-host	hardware	https://github.com/EttusResearch/uhd	USRP Hardware Driver host utilities for Ettus SDRs	kali-tools-sdr
+uhd-images	hardware	https://github.com/EttusResearch/uhd	FPGA and firmware images for USRP SDR devices	kali-tools-sdr
+undbx	forensics	https://www.kali.org/tools/undbx/	Extracts email messages from Outlook Express DBX files	kali-tools-forensics
+unhide	forensics	http://www.unhide-forensics.info/	Finds hidden processes and ports used by rootkits	kali-tools-forensics
+unicornscan	recon	https://www.kali.org/tools/unicornscan/	Asynchronous distributed network stimulus/scanner	kali-tools-information-gathering
+uniscan	web	https://sourceforge.net/projects/uniscan/	Web vulnerability scanner for RFI, LFI and injection	kali-tools-web
+unix-privesc-check	vuln	https://github.com/pentestmonkey/unix-privesc-check	Checks a Unix system for privilege escalation vectors	kali-tools-vulnerability
+unrar	forensics	https://www.rarlab.com/	Extracts files from RAR archives	kali-tools-forensics
+upx-ucl	reversing	https://upx.github.io/	Ultimate Packer for eXecutables (compresses binaries)	kali-tools-forensics
+urlcrazy	recon	https://github.com/urbanadventurer/urlcrazy	Generates typo/lookalike domains to detect typosquatting	kali-tools-information-gathering
+veil	post-exploit	https://github.com/Veil-Framework/Veil	Generates payloads that bypass common antivirus	kali-tools-post-exploitation
+vinetto	forensics	https://www.kali.org/tools/vinetto/	Extracts thumbnails and metadata from Thumbs.db files	kali-tools-forensics
+voiphopper	sniff-spoof	https://www.kali.org/tools/voiphopper/	Hops VoIP VLANs to access the voice network	kali-tools-voip
+wafw00f	recon	https://github.com/EnableSecurity/wafw00f	Identifies and fingerprints web application firewalls	kali-tools-information-gathering
+wapiti	web	https://github.com/wapiti-scanner/wapiti	Black-box web application vulnerability scanner	kali-tools-web
+watobo	web	https://github.com/siberas/watobo	Interactive web application security auditing toolkit	kali-tools-web
+wce	passwords	https://www.ampliasecurity.com/research/windows-credentials-editor/	Windows Credentials Editor for listing and changing logons	kali-tools-forensics
+webacoo	web	https://github.com/anestisb/WeBaCoo	Generates stealthy obfuscated PHP web backdoors	kali-tools-web
+webscarab	web	https://github.com/OWASP/OWASP-WebScarab	Framework for analyzing HTTP/HTTPS application traffic	kali-tools-web
+webshells	web	https://www.kali.org/tools/webshells/	Collection of web shells in various languages	kali-tools-web
+weevely	web	https://github.com/epinna/weevely3	Stealth PHP web shell for post-exploitation	kali-tools-web
+wfuzz	web	https://github.com/xmendez/wfuzz	Web application fuzzer for brute forcing resources	kali-tools-web
+whatweb	web	https://github.com/urbanadventurer/WhatWeb	Identifies websites, CMSes and technologies	kali-tools-web
+wifi-honey	sniff-spoof	https://www.kali.org/tools/wifi-honey/	Sets up fake access points to capture WiFi handshakes	kali-tools-sniffing-spoofing
+wifite	wireless	https://github.com/derv82/wifite2	Automated wireless auditing and WEP/WPA/WPS attack tool	kali-tools-802-11
+windows-binaries	post-exploit	https://www.kali.org/tools/windows-binaries/	Collection of useful Windows binaries for pentesting	kali-tools-windows-resources
+windows-privesc-check	post-exploit	https://github.com/pentestmonkey/windows-privesc-check	Audits Windows systems for privilege escalation paths	kali-tools-windows-resources
+winregfs	forensics	https://github.com/jbruchon/winregfs	FUSE filesystem that mounts Windows registry hives	kali-tools-forensics
+wireshark	sniff-spoof	https://www.wireshark.org/	Graphical network protocol analyzer and packet sniffer	kali-tools-sniffing-spoofing
+witnessme	recon	https://github.com/byt3bl33d3r/WitnessMe	Takes screenshots and inventories web services	kali-tools-identify
+wordlists	passwords	https://www.kali.org/tools/wordlists/	Collection of password and fuzzing wordlists shipped with Kali	kali-tools-passwords
+wpscan	web	https://github.com/wpscanteam/wpscan	WordPress vulnerability and enumeration scanner	kali-tools-web
+xmount	forensics	https://github.com/alexanderschilling/xmount	Converts and mounts disk images on the fly	kali-tools-forensics
+xplico	forensics	https://www.xplico.org/	Network forensic analysis tool that reconstructs sessions	kali-tools-forensics
+xsser	web	https://github.com/epsylon/xsser	Automated framework to detect and exploit XSS	kali-tools-web
+yara	malware	https://github.com/VirusTotal/yara	Pattern-matching engine for identifying and classifying malware	kali-tools-forensics
+yersinia	vuln	https://github.com/tomac/yersinia	Framework for layer 2 network protocol attacks	kali-tools-vulnerability
+zaproxy	web	https://www.zaproxy.org/	OWASP ZAP web application security scanner and proxy	kali-tools-web
+zenmap	recon	https://nmap.org/zenmap/	Official graphical front end for the Nmap scanner	kali-tools-information-gathering

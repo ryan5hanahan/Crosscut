@@ -1,0 +1,39 @@
+# crosscut local project source -- private, signed update snapshot [F5, F35]
+#
+# This is the ONLY project repository shipped by crosscut-repos. It points at a
+# verified, signed release snapshot attached read-only from mounted media (see
+# SPEC §10.1). It is DISABLED by default and must stay disabled during normal
+# operation so that routine Fedora updates are never blocked when no media is
+# present [F5, F35].
+#
+# To perform a project update, mount the approved snapshot at the documented
+# path below and enable this repo for that one transaction only, e.g.:
+#     dnf --enablerepo=crosscut-local upgrade
+# When the media is absent, an explicitly requested project update MUST fail
+# rather than silently continue (skip_if_unavailable=0); it must never leave a
+# broken repository enabled behind it [F35].
+#
+# BOOTSTRAP TRUST [F16, SPEC §10.3]: before enabling for the first time, verify
+# the public key fingerprint in /etc/pki/rpm-gpg/RPM-GPG-KEY-crosscut against
+# the owner's independently trusted copy or independently published fingerprint
+# information. Do not trust the key file on disk alone.
+#
+# Public testing/stable channels are a separate, deferred decision [F16, SPEC
+# §10.2] and are intentionally NOT defined here.
+
+[crosscut-local]
+name=crosscut local project source (mounted media)
+baseurl=file:///run/media/crosscut/repo/$basearch/
+enabled=0
+# Require both package and repository-metadata signature checks [F16, §10.3].
+gpgcheck=1
+repo_gpgcheck=1
+# NOTE: the release signing key is DEFERRED (T0.7 decision); the file below is a
+# placeholder until the real public key lands at first release (SPEC §10 step 2,
+# WORKPLAN TH.5). gpgcheck stays =1 on purpose: with only the placeholder in
+# place, enabling this repo correctly fails signature verification, which is the
+# intended behaviour before a signed release exists. Do not lower it.
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-crosscut
+# Fail an explicitly requested project update when the snapshot is missing;
+# never silently skip (keeps a missing-media update from passing quietly) [F35].
+skip_if_unavailable=0

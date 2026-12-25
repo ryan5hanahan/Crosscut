@@ -1,0 +1,1 @@
+DEFERRED: mdk4 osdep/channelhopper.c hits gcc-15 -Werror=int-conversion (pthread_t from void*); the osdep sub-Makefile hard-sets CFLAGS and ignores the spec CFLAGS override, so it needs upstream source patching, not a packaging fix.

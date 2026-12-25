@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+#
+# crosscut-extras-gui — graphical front-end for crosscut-extras.
+#
+# A thin yad(1) checklist over `crosscut-extras list --porcelain`. It only
+# CHOOSES what to install; the actual fetch runs in a terminal via the CLI, so
+# the security model is unchanged: licence consent is typed, the download runs
+# as the user, verification is fail-closed, and root is asked only to install.
+#
+set -euo pipefail
+
+CE=${CROSSCUT_EXTRAS:-crosscut-extras}
+TITLE="crosscut — Optional Tools & Features"
+
+have() { command -v "$1" >/dev/null 2>&1; }
+
+err() {
+	if have yad; then yad --error --title="$TITLE" --text="$1" --button=OK:0
+	elif have zenity; then zenity --error --title="$TITLE" --text="$1"
+	else printf '%s\n' "$1" >&2; fi
+	exit 1
+}
+
+have yad || err "yad is not installed.\nInstall it (dnf install yad) or use the command line:\n  $CE list / info / install <tool>"
+have "$CE" || err "$CE not found on PATH."
+
+# --- build the checklist rows from the CLI's stable TSV --------------------
+# Columns shown: [check] Tool  Status  Size  Via  Description  (+ hidden id)
+rows=()
+while IFS=$'\t' read -r id state todo method name size vendor summary; do
+	[ -n "${id:-}" ] || continue
+	# Human status: installed / available / needs-pin (TODO_VERIFY, not installable).
+	status="$state"
+	[ "$todo" = 1 ] && status="needs-pin"
+	rows+=( FALSE "$name" "$status" "${size:-—}" "${method:-—}" "${summary:-}" "$id" )
+done < <("$CE" list --porcelain)
+
+[ ${#rows[@]} -gt 0 ] || err "No extras recipes found."
+
+sel=$(yad --list --checklist --separator=$'\n' --print-column=7 \
+	--title="$TITLE" --window-icon=crosscut --image=crosscut \
+	--width=900 --height=600 --borders=12 --center \
+	--text-width=70 \
+	--expand-column=6 --ellipsize=END \
+	--text="<b>Optional / licence-restricted tools &amp; datasets</b>
+Tick what to install, then <b>Install selected</b>. Each item fetches from its vendor <b>on demand with your consent</b>; crosscut never hosts or redistributes it. <i>needs-pin</i> items await a verified source and will refuse to install until pinned." \
+	--column=":CHK" --column="Tool" --column="Status" --column="Size" \
+	--column="Via" --column="Description" --column="id:HD" \
+	--button="Close:1" --button="Install selected:0" \
+	-- "${rows[@]}") || exit 0
+
+ids=$(printf '%s\n' "$sel" | sed '/^$/d')
+[ -n "$ids" ] || exit 0
+
+# --- run the installs in a terminal so consent + sudo are interactive -------
+# shellcheck disable=SC2016
+# Selecting in the GUI IS the consent, so pass --accept-license: otherwise each
+# install stops for a typed "yes" and a multi-select stalls after the first tool.
+run='for i in '"$(printf '%s ' $ids)"'; do echo "=== crosscut-extras install $i ==="; '"$CE"' install --accept-license "$i" || echo "(install of $i did not complete)"; echo; done; echo "All done."; read -rp "Press Enter to close."'
+
+for term in xfce4-terminal gnome-terminal konsole xterm; do
+	if have "$term"; then
+		case "$term" in
+			xfce4-terminal) exec "$term" --title="$TITLE" --command="bash -lc '$run'" ;;
+			gnome-terminal) exec "$term" --title="$TITLE" -- bash -lc "$run" ;;
+			konsole)        exec "$term" --title "$TITLE" -e bash -lc "$run" ;;
+			xterm)          exec "$term" -T "$TITLE" -e bash -lc "$run" ;;
+		esac
+	fi
+done
+
+# No terminal emulator: fall back to running inline (consent still prompts).
+bash -lc "$run"

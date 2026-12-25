@@ -1,0 +1,50 @@
+# crosscut — build status & reviewer's guide
+
+**crosscut** is a Fedora-45 security-workstation spin (a Kali-equivalent built on Fedora: RPM/dnf/SELinux/systemd). This doc is the entry point for a complete review: what exists, what's verified, how to build/boot it, and the honest limitations.
+
+## TL;DR — verified this far
+- **919-tool catalog** (`tools.tsv`), every tool classified, reproducible from pinned sources.
+- **Package layer**: 7 config RPMs (release/repos/defaults/menu/extras/artwork + selftest) + metapackages + **84 tools built from source**, **dual-arch** → aarch64 and x86_64 repos both at **160 RPMs**.
+- **aarch64 disk appliance** (UTM/QEMU), branded, secure-by-default, **boot-verified** (qemu+edk2):
+  - Boots **unattended** (`selinux=0` baked into the kernel cmdline — see limitation 1); `id=crosscut`, crosscut logo + Crosscut Cascades wallpaper.
+  - **0 non-loopback listeners** confirmed on the booted guest (`ss -tulpnH`): sshd off, firewalld default-DROP zone, and ~45 server-daemon units masked (IKE strongSwan/libreswan, httpd/mariadb/ntpd/snmp/sslh/PCP that the full tool set drags in, plus the telemetry daemons abrt*/packagekit/fwupd/geoclue). Only loopback services (resolved/chrony/cups/tor/redsocks/brltty) listen.
+  - Boots to a working **slick-greeter** login (default user `crosscut`/`crosscut`, wheel; change after login) then Xfce; branded wallpaper + logo.
+  - Carries **~390 tools** (84 built + ~300 Fedora: nmap/wireshark/john/hydra/aircrack-ng/ettercap/…) + openvpn + aria2 + chromium; **3666 packages** total, 28 GB raw.
+- **x86_64 live ISO** (F45) — boots a `crosscut 45` live session with the same posture.
+- **Optional/licensed extras**: `crosscut-extras` consent-based fetcher (SHA256/GPG/torrent-infohash verified, fail-closed) + a `yad` GUI installer; wordlists via `/usr/share/wordlists` + `$WORDLISTS`/`$SECLISTS` (SecLists pinned & installable; rainbow-tables torrent recipe).
+- **QA harness** (`tests/`); G1 install validated in clean Fedora; appliance boot-tested across 3 rounds (evidence in `out/appliance/aarch64-crosscut/boot-serial-*`).
+
+## Layout (see SPEC.md §2 for the full contract)
+| Path | What |
+|---|---|
+| `tools.tsv` | the catalog (16-col schema, `docs/inventory-schema.md`) |
+| `inventory/raw/` + `aliases.tsv` + `providers.tsv` + `decisions.d/` | reproducible inputs; `build/merge-inventory.py` regenerates `tools.tsv` |
+| `build/inventory.py` | `make inventory` validator |
+| `packages/crosscut-{release,repos,defaults,menu,extras,artwork,tools}/` | config + branding + metapackage RPMs (extras = consent fetcher + GUI) |
+| `packages/<tool>/` | gap tools packaged from source (one dir each) |
+| `image/build-crosscut-appliance.sh` | aarch64 disk appliance builder |
+| `image/build-liveiso.sh` | x86_64 live ISO builder |
+| `image/build-crosscut-appliance-selinux.sh` | enforcing variant (needs a native SELinux builder) |
+| `tests/` | QA harness (smoke, checks, boot-test, automation) |
+| `build/td-queue.tsv` | remaining tools to package, prioritized |
+
+## Build (local-first; build tools run in the pinned container)
+- `make help` — targets. `make builder` — the pinned Fedora build container.
+- `make inventory` — validate the catalog + emit manifests/gaps.
+- `make repo` — chain-build all `packages/` into `out/repo/<arch>` (mock + createrepo_c).
+- `make providers` — verify Fedora providers against the pinned F45 target.
+- aarch64 builds on this Mac (podman/libkrun, rootful); **x86_64 builds on the x86_64 build host** (docker/colima). One arch per host; no cross-build.
+- Images: `image/build-crosscut-appliance.sh` (aarch64), `image/build-liveiso.sh` (x86_64). Boot-test under qemu + UEFI; evidence in `out/appliance/*` / `out/liveiso/*`.
+
+## Secure-by-default posture (S1–S3, S7)
+`crosscut-defaults` ships: a default-DROP firewalld zone set as default; systemd presets disabling listening services, applied at image-build via `preset-all`; **masks** (symlink to `/dev/null`, which beats any vendor preset) for the stragglers a preset-disable can't stop — rpcbind/avahi (activation-based) and the IKE daemons strongSwan (charon) + libreswan (pluto, `ipsec.service`), which otherwise bind UDP 500/4500; LLMNR/mDNS off; non-root `dumpcap` capture (wireshark group + file caps); umask 027. **Result verified on the booted appliance: 0 non-loopback listeners** (`ss -tulpnH`), 3 boot-test rounds. SELinux: see limitation 1.
+
+## Known limitations / reconcile items (honest)
+1. **SELinux ships unlabeled → `selinux=0` is baked into the appliance kernel cmdline.** The libkrun build VM has no SELinux, so kiwi's relabel is shimmed off and the rootfs is unlabeled; booting enforcing deadlocks PID1, so `selinux=0` is baked (via `components/boot.xml`) and the image boots cleanly. Enforcing needs a **native SELinux builder** (`build-crosscut-appliance-selinux.sh` on an applehv/bare-metal/Koji builder).
+2. **Tool coverage** — the appliance now installs the full F45-packaged security set (~300 `fedora` tools) + the 84 source-built `pkg` tools = **~390 tools**. The remaining ~450 `pkg` tools (unbuilt) are tracked in `build/td-queue.tsv` (build them faster with `make rpm-parallel PKGS=… JOBS=N`; gcc-15 legacy-C needs `-Wno-error=…`/`-fcommon`/`autoreconf`). Heavy/licensed items (Burp, ZAP, mitmproxy, Metasploit, SecLists, rainbow tables) come via `crosscut-extras` (CLI + yad GUI).
+3. **Live ISO** had non-loopback listeners (live-session services) in an earlier build; it now installs the same `crosscut-defaults` (IKE/rpcbind/avahi masks) — re-verify with a boot dump after the next ISO rebuild.
+4. **Large vendored `Source0` tarballs** (e.g. exploitdb 45 MB) bloat git — candidates for fetch-at-compose.
+5. **`rainbowcrack-tables`** extras recipe is `needs-pin` (no authoritative magnet to pin blindly; leads: freerainbowtables, DEF CON DDV). **SecLists** is pinned/installable but re-pin on version bump (GitHub source archives aren't byte-stable).
+
+## Provenance
+All build/boot claims in `image/NOTES*.md` are quoted from captured qemu serial logs. Nothing is asserted without evidence; deferrals carry a reason + alternative.

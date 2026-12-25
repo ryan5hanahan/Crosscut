@@ -1,0 +1,17 @@
+PLACEHOLDER -- NOT A REAL KEY -- DO NOT TRUST
+
+The crosscut release signing key has not been generated yet. Key generation is
+DEFERRED per the T0.7 decision (local-unsigned / release-signed policy; release
+key deferred). The real ASCII-armored public key replaces this file at first
+release, produced and signed under isolated-signer policy (SPEC §10 step 2,
+WORKPLAN TH.5).
+
+This file exists only to pin a stable, well-known path
+(/etc/pki/rpm-gpg/RPM-GPG-KEY-crosscut) referenced by crosscut-local.repo. It
+is intentionally NOT a valid OpenPGP key: while it is in place, any attempt to
+enable the crosscut-local repo and verify signatures will fail, which is the
+correct behaviour before a signed release exists.
+
+When the real key lands, verify its fingerprint against the owner's
+independently trusted copy or independently published fingerprint information
+before importing it [F16, SPEC §10.3].

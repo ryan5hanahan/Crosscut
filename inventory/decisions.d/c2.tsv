@@ -1,0 +1,14 @@
+# C2 (command-and-control) framework category assignments [crosscut §5 c2].
+# These ship from Slingshot/Parrot grouped as post-exploit; crosscut breaks C2
+# frameworks into their own category + menu section. category= overrides the
+# voted category via the generic decision overlay (merge-inventory.py).
+sliver	category=c2
+mythic	category=c2
+merlin	category=c2
+covenant	category=c2
+powershell-empire	category=c2
+silenttrinity	category=c2
+koadic	category=c2
+faction	category=c2
+starkiller	category=c2
+convoc2	category=c2

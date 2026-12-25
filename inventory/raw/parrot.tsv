@@ -1,0 +1,329 @@
+0trace	recon	https://lcamtuf.coredump.cx	traceroute tool that can run within an existing TCP connection	parrot-tools-infogathering
+2ping	recon	https://www.finnie.org/software/2ping/	Ping utility to determine directional packet loss	parrot-tools-infogathering
+afflib-tools	forensics	https://github.com/sshock/AFFLIBv3	Advanced Forensics Format Library (utilities)	parrot-tools-forensics
+afl	vuln	https://github.com/google/AFL	American Fuzzy Lop instrumentation-guided fuzzer	parrot-tools-vuln
+aircrack-ng	wireless	https://www.aircrack-ng.org/	wireless WEP/WPA cracking utilities	parrot-tools-wireless
+airgeddon	wireless	https://gitlab.com/parrotsec/packages/airgeddon	a multi-use bash script to audit wireless networks	parrot-tools-wireless
+amap	recon	https://www.thc.org	next-generation scanning tool for pentesters	parrot-tools-infogathering
+anonsurf	privacy	https://www.parrotsec.org/	Anonymization toolkit for Parrot Security OS	parrot-meta-privacy
+anonsurf-cli	privacy	https://www.parrotsec.org/	Command-line interface for AnonSurf	parrot-meta-privacy
+anonsurf-gtk	privacy	https://www.parrotsec.org/	Transitional package for the AnonSurf graphical interface	parrot-meta-privacy
+armitage	exploit	https://github.com/r00t0v3rr1d3/armitage	Cyber attack management for Metasploit	parrot-tools-pwn
+arp-scan	recon	https://github.com/royhills/arp-scan	arp scanning and fingerprinting tool	parrot-tools-infogathering
+arping	recon	https://www.habets.pp.se/synscan/programs.php?prog=arping	sends IP and/or ARP pings (to the MAC address)	parrot-tools-infogathering
+asleap	wireless	https://www.willhackforsushi.com/	A tool for exploiting Cisco LEAP networks	parrot-tools-wireless
+autopsy	forensics	https://www.sleuthkit.org/autopsy/	graphical interface to SleuthKit	parrot-tools-forensics
+autorecon	recon	https://github.com/Tib3rius/AutoRecon	Multi-threaded network reconnaissance tool	parrot-tools-infogathering
+awscli	cloud	https://github.com/aws/aws-cli	Unified command line interface to Amazon Web Services	parrot-tools-cloud
+azure-cli	cloud	https://github.com/Azure/azure-cli	Azure Command-Line Interface (CLI)	parrot-tools-cloud
+backdoor-factory	post-exploit	https://github.com/secretsquirrel/the-backdoor-factory	Patch executables with shellcode while preserving function	parrot-tools-maintain
+beef-xss	exploit	https://beefproject.com/	Browser Exploitation Framework (BeEF)	parrot-tools-pwn
+bettercap	sniff-spoof	https://www.bettercap.org	Complete, modular, portable and easily extensible MITM framework	parrot-tools-sniff
+binwalk	forensics	https://github.com/ReFirmLabs/binwalk	tool library for analyzing binary blobs and executable code	parrot-tools-forensics
+bloodhound	exploit	https://github.com/SpecterOps/BloodHound	Six Degrees of Domain Admin, BloodHound CE	parrot-tools-pwn
+bluelog	wireless	https://www.digifail.com/software/bluelog.shtml	Bluetooth site survey and scanning tool	parrot-tools-wireless
+blueranger	wireless	https://www.hackfromacave.com/projects/blueranger.html	Locate Bluetooth devices using link quality	parrot-tools-wireless
+bluesnarfer	wireless	https://gitlab.com/kalilinux/packages/bluesnarfer	Bluetooth phonebook/call-log snarfing tool	parrot-tools-wireless
+bluez-hcidump	wireless	http://www.bluez.org	Analyses Bluetooth HCI packets	parrot-tools-wireless
+bpf-linker	reversing	https://github.com/aya-rs/bpf-linker	simplify building modern BPF programs	parrot-tools-reversing
+braa	recon	http://s-tech.elsat.net.pl/	Mass SNMP scanner	parrot-tools-infogathering
+brutespray	passwords	https://github.com/x90skysn3k/brutespray	Python bruteforce tool	parrot-tools-password
+btscanner	wireless	https://salsa.debian.org/pkg-security-team/btscanner	ncurses-based scanner for Bluetooth devices	parrot-tools-wireless
+bully	wireless	https://github.com/kimocoder/bully	Implementation of the WPS brute force attack, written in C	parrot-tools-wireless
+burpsuite	web	https://portswigger.net	Toolkit for security testing of web applications	parrot-tools-web
+cabextract	forensics	https://www.cabextract.org.uk/	Microsoft Cabinet file unpacker	parrot-tools-forensics
+caido	web	https://caido.io	A lightweight web security auditing toolkit	parrot-tools-web
+can-utils	hardware	https://github.com/linux-can/can-utils	SocketCAN userspace utilities and tools	parrot-tools-automotive
+cewl	passwords	https://github.com/digininja/CeWL	custom word list generator	parrot-tools-password
+changeme	passwords	https://github.com/ztgrace/changeme	Default credential scanner	parrot-tools-password
+chaosreader	sniff-spoof	https://www.brendangregg.com/chaosreader.html	trace network sessions and export it to html format	parrot-tools-sniff
+chisel	post-exploit	https://github.com/jpillora/chisel	fast TCP/UDP tunnel over HTTP (program)	parrot-tools-maintain
+chntpw	passwords	http://pogostick.net/~pnh/ntpasswd/	NT SAM password recovery utility	parrot-tools-password
+cisco-ocs	vuln	http://hacklab.altervista.org/	Mass Cisco scanner	parrot-tools-vuln
+cisco-torch	vuln	https://tracker.debian.org/pkg/cisco-torch	Cisco device scanner	parrot-tools-vuln
+clang	reversing	https://clang.llvm.org/	C, C++ and Objective-C compiler (LLVM based), clang binary	parrot-tools-reversing
+cloud-enum	cloud	https://github.com/initstring/cloud_enum	Multi-cloud open source intelligence tool	parrot-tools-cloud
+cloudbrute	cloud	https://github.com/0xsha/CloudBrute	Enumerate cloud infrastructure across multiple providers	parrot-tools-cloud
+cmospwd	passwords	https://www.cgsecurity.org/wiki/CmosPwd	decrypt BIOS passwords from CMOS	parrot-tools-password
+commix	web	https://commixproject.com	Automated All-in-One OS Command Injection and Exploitation Tool	parrot-tools-web
+convoc2	post-exploit	https://github.com/knight0x07/ConvoC2	Command and Control infrastracture through Microsoft Teams	parrot-tools-maintain
+copy-router-config	vuln	https://www.offsec.com	Copies Cisco configs via SNMP	parrot-tools-vuln
+cowpatty	wireless	https://www.willhackforsushi.com/?page_id=50	Brute-force WPA dictionary attack	parrot-tools-wireless
+crackle	wireless	https://github.com/mikeryan/crackle	Crack and decrypt BLE encryption	parrot-tools-wireless
+crunch	passwords	http://sourceforge.net/projects/crunch-wordlist/	tool for creating wordlist	parrot-tools-password
+cryfs	crypto-stego	https://www.cryfs.org/	encrypt your files and store them in the cloud	parrot-meta-crypto
+darkstat	sniff-spoof	https://unix4lyfe.org/darkstat/	network traffic analyzer	parrot-tools-sniff
+davtest	web	https://github.com/cldrn/davtest	Testing tool for WebDAV servers	parrot-tools-web
+dbd	post-exploit	https://github.com/gitdurandal/dbd	Netcat clone with encryption	parrot-tools-maintain
+dc3dd	forensics	https://sourceforge.net/projects/dc3dd/	patched version of GNU dd with forensic features	parrot-tools-forensics
+dcfldd	forensics	https://github.com/resurrecting-open-source-projects/dcfldd	enhanced version of dd for forensics and security	parrot-tools-forensics
+ddrescue	forensics	http://www.garloff.de/kurt/linux/ddrescue/	data recovery and protection tool	parrot-tools-forensics
+device-pharmer	passwords	https://github.com/DanMcInerney/device_pharmer/	Search Shodan results and test credentials	parrot-tools-password
+dex2jar	reversing	https://github.com/pxb1988/dex2jar/tree/2.x	Tools to work with android .dex and java .class files	parrot-tools-reversing
+dhcpig	vuln	https://github.com/kamorin/DHCPig	DHCP exhaustion script using scapy network library	parrot-tools-vuln
+dirb	web	https://dirb.sourceforge.net/	URL bruteforcing tool	parrot-tools-web
+dirbuster	web	https://www.owasp.org/index.php/Category:OWASP_DirBuster_Project	Web server directory brute-forcer	parrot-tools-web
+dmitry	recon	https://mor-pah.net/software/dmitry-deepmagic-information-gathering-tool/	Deepmagic Information Gathering Tool	parrot-tools-infogathering
+dns2tcp	post-exploit	http://www.hsc.fr/ressources/outils/dns2tcp/	TCP-over-DNS tunnel server and client	parrot-tools-maintain
+dnschef	sniff-spoof	https://github.com/iphelix/dnschef	DNS proxy for penetration testers	parrot-tools-sniff
+dnsenum	recon	https://github.com/SparrowOchon/dnsenum2	tool to enumerate domain DNS information	parrot-tools-infogathering
+dnsmap	recon	https://github.com/resurrecting-open-source-projects/dnsmap	DNS domain name brute forcing tool	parrot-tools-infogathering
+doona	vuln	https://github.com/wireghoul/doona	Network fuzzer forked from bed	parrot-tools-vuln
+driftnet	sniff-spoof	https://github.com/deiv/driftnet	picks out and displays images from network traffic	parrot-tools-sniff
+dsniff	sniff-spoof	https://www.monkey.org/~dugsong/dsniff/	Various tools to sniff network traffic for cleartext insecurities	parrot-tools-sniff
+dumpzilla	forensics	http://www.dumpzilla.org/	Mozilla browser forensic tool	parrot-tools-forensics
+eapmd5pass	wireless	https://www.willhackforsushi.com/?page_id=67	Tool for extracting and cracking EAP-MD5	parrot-tools-wireless
+edb-debugger	reversing	https://github.com/eteran/edb-debugger	cross platform AArch32/x86/x86-64 debugger	parrot-tools-reversing
+emailharvester	recon	https://github.com/maldevel/EmailHarvester	Email addresses harvester	parrot-tools-infogathering
+encryptpad	crypto-stego	https://github.com/evpo/EncryptPad	secure text editor and binary encryptor	parrot-meta-crypto
+enum4linux	recon	https://labs.portcullis.co.uk/application/enum4linux/	Enumerates info from Windows and Samba systems	parrot-tools-infogathering
+enumiax	vuln	https://enumiax.sourceforge.net/	IAX protocol username enumerator	parrot-tools-vuln
+etherape	sniff-spoof	http://etherape.sourceforge.net	graphical network monitor	parrot-tools-sniff
+etherwake	cloud	https://web.archive.org/web/20060411015205/http://www.scyld.com/wakeonlan.html	tool to send magic Wake-on-LAN packets	parrot-tools-cloud
+ettercap-graphical	sniff-spoof	https://ettercap.github.io/ettercap/	Ettercap GUI-enabled executable	parrot-tools-sniff
+evil-winrm	post-exploit	https://github.com/Hackplayers/evil-winrm	ultimate WinRM shell for hacking/pentesting	parrot-tools-maintain
+ewf-tools	forensics	https://github.com/libyal/libewf-legacy	collection of tools for reading and writing EWF files	parrot-tools-forensics
+extundelete	forensics	http://extundelete.sourceforge.net/	utility to recover deleted files from ext3/ext4 partition	parrot-tools-forensics
+eyewitness	reporting	https://www.christophertruncer.com/eyewitness-triage-tool/	Rapid web application triage tool	parrot-tools-reporting
+fcrackzip	passwords	http://oldhome.schmorp.de/marc/fcrackzip.html	password cracker for zip archives	parrot-tools-password
+fern-wifi-cracker	wireless	https://github.com/savio-code/fern-wifi-cracker	Automated Wi-Fi cracker	parrot-tools-wireless
+ffuf	web	https://github.com/ffuf/ffuf	Fast web fuzzer written in Go (program)	parrot-tools-web
+fiked	sniff-spoof	https://www.roe.ch/FakeIKEd	Cisco VPN attack tool	parrot-tools-sniff
+firmware-mod-kit	reversing	https://github.com/rampageX/firmware-mod-kit	Extract and rebuild embedded device firmware images	parrot-tools-reversing
+foremost	forensics	https://sourceforge.net/projects/foremost/	forensic program to recover lost files	parrot-tools-forensics
+forensic-artifacts	forensics	https://github.com/ForensicArtifacts/artifacts	knowledge base of forensic artifacts (data files)	parrot-tools-forensics
+fping	recon	https://www.fping.org/	sends ICMP ECHO_REQUEST packets to network hosts	parrot-tools-infogathering
+galleta	forensics	https://odessa.sourceforge.net/	Internet Explorer cookie forensic analysis tool	parrot-tools-forensics
+gdb	reversing	https://www.gnu.org/s/gdb/	GNU Debugger	parrot-tools-reversing
+ghidra	reversing	https://github.com/NationalSecurityAgency/ghidra	Software Reverse Engineering Framework	parrot-tools-reversing
+gobuster	web	https://github.com/OJ/gobuster	Directory/file & DNS busting tool written in Go	parrot-tools-web
+gocryptfs	crypto-stego	https://github.com/rfjakob/gocryptfs	Encrypted overlay filesystem written in Go	parrot-meta-crypto
+godoh	cloud	https://github.com/sensepost/goDoH	DNS-over-HTTPS Command & Control Proof of Concept	parrot-tools-cloud
+goshs	web	https://github.com/patrickhener/goshs	Simple, yet feature-rich web server	parrot-tools-web
+gpp-decrypt	forensics	http://carnal0wnage.attackresearch.com/2012/10/group-policy-preferences-and-getting.html	Group Policy Preferences decrypter	parrot-tools-forensics
+gscanbus	hardware	https://tracker.debian.org/pkg/gscanbus	IEEE 1394/FireWire bus scanning and testing tool	parrot-tools-automotive
+gtkhash	forensics	https://gtkhash.org	GTK+ utility for computing checksums and more	parrot-tools-forensics
+guymager	forensics	https://guymager.sourceforge.net/	Forensic imaging tool based on Qt	parrot-tools-forensics
+gvm	vuln	https://www.greenbone.net/	remote network security auditor - metapackage and useful scripts	parrot-tools-vuln
+hackrf	wireless	http://greatscottgadgets.com/hackrf/	Software defined radio peripheral - utilities	parrot-tools-wireless
+hamster-sidejack	sniff-spoof	http://www.erratasec.com/research.html	Sidejacking tool	parrot-tools-sniff
+hashcat	passwords	https://hashcat.net/hashcat/	World's fastest and most advanced password recovery utility	parrot-tools-password
+hashdeep	forensics	https://md5deep.sourceforge.net	recursively compute hashsums or piecewise hashings	parrot-tools-forensics
+hashid	passwords	https://psypanda.github.io/hashID/	Identify the different types of hashes used to encrypt data	parrot-tools-password
+hexinject	sniff-spoof	https://hexinject.sourceforge.net/	Versatile packet injector and sniffer	parrot-tools-sniff
+hexstrike-ai	exploit	https://github.com/0x4m4/hexstrike-ai	AI-Powered MCP Cybersecurity Automation Platform	parrot-tools-ai
+hping3	recon	http://www.hping.org/	Active Network Smashing Tool	parrot-tools-infogathering
+hydra	passwords	https://github.com/vanhauser-thc/thc-hydra	very fast network logon cracker	parrot-tools-password
+hyperion	post-exploit	http://www.nullsecurity.net/tools/binary.html	Runtime encrypter for 32-bit portable executables	parrot-tools-maintain
+iaxflood	vuln	http://www.hackingexposedvoip.com/sec_tools.html	VoIP flooder tool	parrot-tools-vuln
+ike-scan	recon	https://github.com/royhills/ike-scan	discover and fingerprint IKE hosts (IPsec VPN Servers)	parrot-tools-infogathering
+inspectrum	wireless	https://github.com/miek/inspectrum	tool for visualising captured radio signals	parrot-tools-wireless
+inspy	recon	https://github.com/gojhonny/InSpy	LinkedIn enumeration tool	parrot-tools-infogathering
+instaloader	recon	https://github.com/instaloader/instaloader	Instagram automatic photo downloader	parrot-tools-infogathering
+intrace	recon	https://github.com/robertswiecki/intrace	Traceroute-like application piggybacking on existing TCP connections	parrot-tools-infogathering
+inviteflood	vuln	http://www.hackingvoip.com/sec_tools.html	SIP/SDP INVITE message flooding over UDP/IP	parrot-tools-vuln
+iodine	post-exploit	https://code.kryo.se/iodine	tool for tunneling IPv4 data through a DNS server	parrot-tools-maintain
+irpas	recon	https://web.archive.org/web/20200208113522fw_/http://phenoelit.org/fr/tools.html	Internetwork Routing Protocol Attack Suite	parrot-tools-infogathering
+ismtp	recon	https://github.com/altjx/ipwn/	SMTP user enumeration and testing tool	parrot-tools-infogathering
+isr-evilgrade	sniff-spoof	https://github.com/infobyte/evilgrade	Evilgrade framework	parrot-tools-sniff
+javasnoop	reversing	https://github.com/ggrandes-clones/javasnoop	Intercept Java applications locally	parrot-tools-reversing
+john	passwords	https://github.com/magnumripper/JohnTheRipper	active password cracking tool	parrot-tools-password
+johnny	passwords	https://openwall.info/wiki/john/johnny	GUI for John the Ripper	parrot-tools-password
+joomscan	web	https://www.owasp.org/index.php/Category:OWASP_Joomla_Vulnerability_Scanner_Project	OWASP Joomla Vulnerability Scanner Project	parrot-tools-web
+jsql-injection	web	https://github.com/ron190/jsql-injection	Java tool for automatic database injection	parrot-tools-web
+kerberoast	exploit	https://github.com/nidem/kerberoast	tools for attacking MS Kerberos implementations	parrot-tools-pwn
+king-phisher	exploit	https://github.com/rsmusllp/king-phisher	Phishing campaign toolkit for social-engineering tests	parrot-tools-wireless
+laudanum	post-exploit	https://sourceforge.net/projects/laudanum/	Collection of injectable web files	parrot-tools-maintain
+lbd	recon	http://ge.mine.nu/code/	Load balancer detector	parrot-tools-infogathering
+libfreefare-bin	wireless	https://code.google.com/p/libfreefare/	MIFARE card manipulations binaries	parrot-tools-wireless
+libnfc-bin	wireless	http://www.nfc-tools.org/	Near Field Communication (NFC) binaries	parrot-tools-wireless
+linux-exploit-suggester	post-exploit	https://github.com/mzet-/linux-exploit-suggester	LES: Linux privilege escalation auditing tool	parrot-tools-postexploit
+logseq	reporting	https://logseq.com	Privacy-first, open-source note taking and knowledge management platform	parrot-tools-reporting
+lynis	post-exploit	https://cisofy.com/lynis/	security auditing tool for Unix based systems	parrot-tools-postexploit
+magicrescue	forensics	https://github.com/jbj/magicrescue	recover files by looking for magic bytes	parrot-tools-forensics
+maltego	recon	https://www.maltego.com/	Open source intelligence and graphical link analysis tool	parrot-tools-infogathering
+maskprocessor	cloud	https://github.com/hashcat/maskprocessor	high-performance word generator with a per-position configurable charset	parrot-tools-cloud
+masscan	recon	https://github.com/robertdavidgraham/masscan	TCP port scanner	parrot-tools-infogathering
+mat2	privacy	https://0xacab.org/jvoisin/mat2	Metadata anonymisation toolkit v2	parrot-meta-privacy
+mdbtools	exploit	https://github.com/mdbtools/mdbtools	JET / MS Access database (MDB) tools	parrot-tools-pwn
+mdk3	wireless	https://github.com/aircrack-ng/mdk3	Wireless attack tool for IEEE 802.11 networks	parrot-tools-wireless
+medusa	passwords	http://foofus.net/?page_id=51	fast, parallel, modular, login brute-forcer for network services	parrot-tools-password
+metasploit-framework	exploit	https://www.metasploit.com/	Framework for exploit development and vulnerability research	parrot-tools-pwn
+mfcuk	wireless	https://github.com/nfc-tools/mfcuk	MiFare Classic Universal toolKit	parrot-tools-wireless
+mfoc	wireless	https://github.com/nfc-tools/mfoc	MIFARE Classic offline cracker	parrot-tools-wireless
+mfterm	wireless	https://github.com/4ZM/mfterm	Terminal for working with Mifare Classic 1-4k Tags	parrot-tools-wireless
+mimikatz	post-exploit	https://blog.gentilkiwi.com/mimikatz	Uses admin rights on Windows to display passwords in plaintext	parrot-tools-postexploit
+missidentify	forensics	http://missidentify.sf.net	find win32 applications	parrot-tools-forensics
+mitmproxy	sniff-spoof	https://mitmproxy.org	SSL-capable man-in-the-middle HTTP proxy	parrot-tools-sniff
+nbtscan	recon	https://github.com/resurrecting-open-source-projects/nbtscan	scan networks searching for NetBIOS information	parrot-tools-infogathering
+ncat-w32	post-exploit	https://nmap.org/ncat/	Netcat for the 21st century	parrot-tools-maintain
+ncrack	cloud	https://nmap.org/ncrack/	High-speed network authentication cracking tool	parrot-tools-cloud
+netcat-openbsd	post-exploit	https://www.openbsd.org/	TCP/IP swiss army knife	parrot-tools-maintain
+netdiscover	recon	https://github.com/netdiscover-scanner/netdiscover	active/passive network address scanner using ARP requests	parrot-tools-infogathering
+netexec	exploit	https://www.netexec.wiki/	Network service exploitation tool	parrot-tools-pwn
+netsniff-ng	sniff-spoof	http://netsniff-ng.org/	Linux network packet sniffer toolkit	parrot-tools-sniff
+nikto	web	https://github.com/sullo/nikto	web server security scanner	parrot-tools-web
+nishang	post-exploit	https://github.com/samratashok/nishang	Collection of PowerShell scripts and payloads	parrot-tools-maintain
+nmap	recon	https://nmap.org/	The Network Mapper	parrot-tools-infogathering
+nmapsi4	recon	https://www.nmapsi4.org	graphical interface to nmap, the network scanner	parrot-tools-infogathering
+node-aws4	cloud	https://github.com/mhart/aws4#readme	Signs and prepares requests using AWS Signature Version 4	parrot-tools-cloud
+nuclei	web	https://github.com/projectdiscovery/nuclei	Fast and customizable vulnerability scanner based on simple YAML based DSL	parrot-tools-web
+nyx	privacy	https://nyx.torproject.org	terminal status monitor for tor	parrot-meta-privacy
+ohrwurm	vuln	http://mazzoo.de/blog/2006/08/25#ohrwurm	RTP fuzzer	parrot-tools-vuln
+onesixtyone	passwords	https://github.com/trailofbits/onesixtyone	fast and simple SNMP scanner	parrot-tools-password
+onionshare	privacy	https://onionshare.org	Share a file over Tor Hidden Services anonymously and securely	parrot-meta-privacy
+ophcrack	passwords	http://ophcrack.sourceforge.net/	Microsoft Windows password cracker using rainbow tables (gui)	parrot-tools-password
+ophcrack-cli	passwords	http://ophcrack.sourceforge.net/	Microsoft Windows password cracker using rainbow tables (cmdline)	parrot-tools-password
+oscanner	exploit	http://www.cqure.net/wp/tools/database/oscanner/	Oracle assessment framework	parrot-tools-pwn
+ow-shell	hardware	http://owfs.org/	shell utilities to talk to an 1-Wire owserver	parrot-tools-automotive
+ow-tools	hardware	http://owfs.org/	tools to monitor or inspect a ow-server link	parrot-tools-automotive
+p0f	recon	https://lcamtuf.coredump.cx/p0f3/	Passive OS fingerprinting tool	parrot-tools-infogathering
+pack	passwords	https://github.com/iphelix/pack	Password Analysis and Cracking Kit (mask/rule generation)	parrot-tools-password
+padbuster	web	https://github.com/GDSSecurity/PadBuster	Script for performing Padding Oracle attacks	parrot-tools-web
+parrot-meta-sdr	hardware	https://www.parrotsec.org/	Parrot software-defined radio (SDR) tool collection	parrot-tools-automotive
+parsero	web	https://github.com/behindthefirewalls/Parsero	Robots.txt audit tool	parrot-tools-web
+pasco	forensics	https://sf.net/projects/odessa	Internet Explorer cache forensic analysis tool	parrot-tools-forensics
+passing-the-hash	post-exploit	http://passing-the-hash.blogspot.fr	Patched tools to use password hashes as authentication input	parrot-tools-postexploit
+patchleaks	recon	https://github.com/hatlesswizard/PatchLeaks	Go from a CVE number to the exact patched code and its vulnerability analysis	parrot-tools-infogathering
+pdf-parser	forensics	https://blog.didierstevens.com/programs/pdf-tools/	Parses PDF files to identify fundamental elements	parrot-tools-forensics
+pdfcrack	passwords	http://pdfcrack.sf.net	PDF files password cracker	parrot-tools-password
+pdfid	forensics	https://blog.didierstevens.com/programs/pdf-tools/	Scans PDF files for certain PDF keywords	parrot-tools-forensics
+peass	post-exploit	https://github.com/carlospolop/PEASS-ng	Privilege Escalation Awesome Scripts SUITE	parrot-tools-postexploit
+pev	forensics	https://github.com/mentebinaria/readpe/wiki	text-based tool to analyze PE files (transitional package)	parrot-tools-forensics
+pipal	passwords	https://www.digininja.org/projects/pipal.php	Statistical analysis on password dumps	parrot-tools-password
+pixiewps	wireless	https://github.com/wiire/pixiewps	Offline WPS bruteforce tool	parrot-tools-wireless
+pompem	exploit	https://github.com/rfunix/Pompem	Exploit and Vulnerability Finder	parrot-tools-pwn
+powercat	post-exploit	https://github.com/besimorhino/powercat	netcat features all in powershell v2	parrot-tools-maintain
+powershell	post-exploit	https://microsoft.com/powershell	PowerShell is an automation and configuration management platform.	parrot-tools-maintain
+powershell-empire	post-exploit	https://github.com/BC-SECURITY/Empire	PowerShell and Python post-exploitation agent	parrot-tools-maintain
+powersploit	post-exploit	https://github.com/PowerShellMafia/PowerSploit	PowerShell Post-Exploitation Framework	parrot-tools-postexploit
+protos-sip	vuln	https://www.ee.oulu.fi/research/ouspg/PROTOS_Test-Suite_c07-sip	SIP test suite	parrot-tools-vuln
+proxychains	post-exploit	http://proxychains.sourceforge.net	proxy chains - redirect connections through proxy servers	parrot-tools-maintain
+proxytunnel	post-exploit	https://proxytunnel.sourceforge.io/	Help SSH and other protocols through HTTP(S) proxies	parrot-tools-maintain
+ptunnel	post-exploit	http://www.mit.edu/afs.new/sipb/user/golem/tmp/ptunnel-0.61.orig/web/	Tunnel TCP connections over ICMP packets	parrot-tools-maintain
+pwnat	post-exploit	http://samy.pl/pwnat/	NAT to NAT client-server communication	parrot-tools-maintain
+python3-shodan	recon	https://github.com/achillean/shodan-python	Official Python library for Shodan (Python 3)	parrot-tools-infogathering
+rainbowcrack	passwords	http://project-rainbowcrack.com/index.htm	Rainbow table password cracker	parrot-tools-password
+rarcrack	passwords	http://rarcrack.sourceforge.net/	Password cracker for rar archives	parrot-tools-password
+rclone	cloud	https://github.com/rclone/rclone	rsync for commercial cloud storage	parrot-tools-cloud
+rcracki-mt	passwords	https://freerainbowtables.com/	Version of rcrack that supports hybrid and indexed tables	parrot-tools-password
+reaver	wireless	https://github.com/t6x/reaver-wps-fork-t6x	brute force attack tool against Wi-Fi Protected Setup PIN number	parrot-tools-wireless
+rebind	sniff-spoof	https://tracker.debian.org/pkg/rebind	DNS rebinding tool	parrot-tools-sniff
+recon-ng	recon	https://github.com/lanmaster53/recon-ng	Web Reconnaissance framework written in Python	parrot-tools-infogathering
+recoverjpeg	forensics	https://www.rfc1149.net/devel/recoverjpeg	recover JFIF (JPEG) pictures and MOV movies	parrot-tools-forensics
+redfang	wireless	https://tracker.debian.org/pkg/redfang	Locates non-discoverable bluetooth devices	parrot-tools-wireless
+reglookup	forensics	https://web.archive.org/web/20240804024044/http://projects.sentinelchicken.org/reglookup/	utility to analysis for Windows NT-based registry	parrot-tools-forensics
+regripper	forensics	https://github.com/keydet89/RegRipper3.0	perform forensic analysis of registry hives	parrot-tools-forensics
+responder	sniff-spoof	https://github.com/lgandx/Responder	LLMNR/NBT-NS/mDNS Poisoner	parrot-tools-sniff
+rfcat	wireless	https://github.com/atlas0fd00m/rfcat	Swiss army knife of sub-GHz radio	parrot-tools-wireless
+rifiuti	forensics	https://sf.net/projects/odessa	MS Windows recycle bin analysis tool	parrot-tools-forensics
+rifiuti2	forensics	https://abelcheung.github.io/rifiuti2	replacement for rifiuti, a MS Windows recycle bin analysis tool	parrot-tools-forensics
+rizin	reversing	https://rizin.re/	A fork of the radare2 reverse engineering framework	parrot-tools-reversing
+rizin-cutter	reversing	https://rizin.re/	GUI for rizin reverse engineering framework	parrot-tools-reversing
+rocket	post-exploit	https://gitlab.com/parrotsec/project/rocket	Launcher for Container-based security tools	parrot-tools-maintain
+rsmangler	passwords	https://digi.ninja/projects/rsmangler.php	Wordlist mangling tool	parrot-tools-password
+rsync	forensics	https://rsync.samba.org/	fast, versatile, remote (and local) file-copying tool	parrot-tools-forensics
+rtlsdr-scanner	wireless	https://github.com/CdeMills/RTLSDR-Scanner	simple spectrum analyser for scanning with a RTL-SDR compatible USB device	parrot-tools-wireless
+rtpbreak	vuln	http://dallachiesa.com/code/rtpbreak/	Detects, reconstructs, and analyzes RTP sessions	parrot-tools-vuln
+rtpflood	vuln	http://www.hackingvoip.com/sec_tools.html	Tool to flood any RTP device	parrot-tools-vuln
+rtpinsertsound	vuln	http://www.hackingvoip.com/sec_tools.html	Inserts audio into a specified stream	parrot-tools-vuln
+rtpmixsound	vuln	http://www.hackingvoip.com/sec_tools.html	Mixes pre-recorded audio in real-time	parrot-tools-vuln
+s3backer	cloud	https://github.com/archiecobbs/s3backer	Amazon AWS S3-backed virtual hard disk device	parrot-tools-cloud
+s3scanner	cloud	https://github.com/sa7mon/s3scanner	tool to find open S3 buckets and dump their contents	parrot-tools-cloud
+safecopy	forensics	http://safecopy.sf.net	data recovery tool for problematic or damaged media	parrot-tools-forensics
+samdump2	passwords	https://ophcrack.sourceforge.net/	Dump Windows 2k/NT/XP password hashes	parrot-tools-password
+sbd	post-exploit	https://mirrors.kernel.org/gentoo/distfiles/sbd-1.37.tar.gz	Secure backdoor for linux and windows	parrot-tools-maintain
+scalpel	forensics	https://github.com/nolaforensix/scalpel-1.60	fast filesystem-independent file recovery	parrot-tools-forensics
+scantool	hardware	https://github.com/kees/scantool	OBD-II vehicle diagnostic scanner	parrot-tools-automotive
+scrounge-ntfs	forensics	http://thewalter.net/stef/software/scrounge/	Data recovery program for NTFS filesystems	parrot-tools-forensics
+sctpscan	vuln	https://github.com/philpraxis/sctpscan	SCTP network scanner for discovery and security	parrot-tools-vuln
+seahorse	crypto-stego	https://wiki.gnome.org/Apps/Seahorse	GNOME front end for GnuPG	parrot-meta-crypto
+set	exploit	https://www.trustedsec.com/downloads/social-engineer-toolkit/	Social-Engineer Toolkit	parrot-tools-pwn
+sfuzz	cloud	http://aconole.brad-x.com/programs/sfuzz.html	Black Box testing utilities	parrot-tools-cloud
+shellnoob	exploit	https://github.com/reyammer/shellnoob	Shellcode writing toolkit	parrot-tools-pwn
+shellter	post-exploit	https://www.shellterproject.com/	Dynamic shellcode injection tool and dynamic PE infector	parrot-tools-maintain
+sherlock	recon	https://github.com/sherlock-project/sherlock	Find usernames across social networks	parrot-tools-infogathering
+sidguesser	exploit	http://www.cqure.net/wp/tools/database/sidguesser/	Guesses sids against an Oracle database	parrot-tools-pwn
+siege	cloud	https://www.joedog.org/JoeDog/Siege	HTTP regression testing and benchmarking utility	parrot-tools-cloud
+siparmyknife	vuln	https://packetstormsecurity.com/files/107301/SIP-Army-Knife-Fuzzer-11232011.html	SIP fuzzing tool	parrot-tools-vuln
+sipcrack	passwords	http://www.remote-exploit.org/codes_sipcrack.html	SIP login dumper/cracker	parrot-tools-password
+sipp	vuln	https://sipp.sourceforge.net/	Traffic generator for the SIP protocol	parrot-tools-vuln
+sipvicious	vuln	https://github.com/EnableSecurity/sipvicious	tools to audit SIP based VoIP systems	parrot-tools-vuln
+sirikali	crypto-stego	https://mhogomchungu.github.io/sirikali	Manage user encrypted volumes	parrot-meta-crypto
+skipfish	web	https://github.com/spinkham/skipfish	fully automated, active web application security reconnaissance tool	parrot-tools-web
+sleuthkit	forensics	http://www.sleuthkit.org/sleuthkit	tools for forensics analysis on volume and filesystem data	parrot-tools-forensics
+sliver	post-exploit	https://github.com/BishopFox/sliver	Open source cross-platform adversary emulation/red team framework	parrot-tools-maintain
+slowhttptest	vuln	https://github.com/shekyan/slowhttptest	application layer Denial of Service attacks simulation tool	parrot-tools-vuln
+smali	reversing	https://github.com/JesusFreke/smali	Assembler/disassembler for Android dalvik bytecode	parrot-tools-reversing
+smartmontools	forensics	https://www.smartmontools.org/	control and monitor storage systems using S.M.A.R.T.	parrot-tools-forensics
+smbclient	recon	https://www.samba.org	command-line SMB/CIFS clients for Unix	parrot-tools-infogathering
+smbmap	recon	https://github.com/ShawnDEvans/smbmap	handy SMB enumeration tool	parrot-tools-infogathering
+smtp-user-enum	recon	http://pentestmonkey.net/tools/user-enumeration/smtp-user-enum	Username guessing tool for the SMTP service	parrot-tools-infogathering
+sniffjoke	sniff-spoof	https://github.com/vecna/sniffjoke	Transparent TCP connection scrambler	parrot-tools-sniff
+snmpcheck	recon	http://www.nothink.org/codes/snmpcheck/index.php	SNMP service enumeration tool	parrot-tools-infogathering
+socat	post-exploit	https://www.dest-unreach.org/socat/	multipurpose relay for bidirectional data transfer	parrot-tools-maintain
+spike	vuln	http://www.immunitysec.com/resources-freesoftware.shtml	Network protocol fuzzer	parrot-tools-vuln
+sqldict	exploit	https://ntsecurity.nu/toolbox/sqldict/	Dictionary attack tool for SQL Server	parrot-tools-pwn
+sqlitebrowser	exploit	https://sqlitebrowser.org/	GUI editor for SQLite databases	parrot-tools-pwn
+sqlmap	exploit	http://sqlmap.org/	automatic SQL injection tool	parrot-tools-pwn
+sqlninja	exploit	https://sqlninja.sourceforge.net/	SQL server injection and takeover tool	parrot-tools-pwn
+sqlsus	exploit	https://sqlsus.sourceforge.net/	MySQL injection tool	parrot-tools-pwn
+ssldump	recon	https://github.com/adulau/ssldump	SSLv3/TLS network protocol analyzer	parrot-tools-infogathering
+sslh	post-exploit	http://www.rutschle.net/tech/sslh/README.html	Applicative protocol multiplexer	parrot-tools-maintain
+sslscan	recon	https://github.com/rbsec/sslscan	Tests SSL/TLS enabled services to discover supported cipher suites	parrot-tools-infogathering
+sslsniff	sniff-spoof	https://github.com/moxie0/sslsniff	SSL/TLS man-in-the-middle attack tool	parrot-tools-sniff
+sslsplit	sniff-spoof	http://www.roe.ch/SSLsplit	transparent and scalable SSL/TLS interception	parrot-tools-sniff
+sslyze	recon	https://github.com/nabla-c0d3/sslyze	Fast SSL/TLS configuration analyzer	parrot-tools-infogathering
+starkiller	post-exploit	https://github.com/BC-SECURITY/Starkiller	Frontend for Powershell Empire	parrot-tools-maintain
+statsprocessor	passwords	https://github.com/hashcat/statsprocessor	word generator based on per-position Markov chains	parrot-tools-password
+stunnel4	post-exploit	https://www.stunnel.org/	Universal SSL tunnel for network daemons	parrot-tools-maintain
+sucrack	passwords	https://labs.portcullis.co.uk/tools/sucrack/	multithreaded su bruteforcer	parrot-tools-password
+swaks	recon	https://www.jetmore.org/john/code/swaks/	SMTP command-line test tool	parrot-tools-infogathering
+syft	cloud	https://github.com/anchore/syft	CLI tool for generating a SBOM from container images and filesystems	parrot-tools-cloud
+t50	cloud	https://gitlab.com/fredericopissarra/t50	Multi-protocol packet injector tool	parrot-tools-cloud
+tcpdump	cloud	https://www.tcpdump.org/	command-line network traffic analyzer	parrot-tools-cloud
+tcpflow	sniff-spoof	https://github.com/simsong/tcpflow	TCP flow recorder	parrot-tools-sniff
+tcpreplay	sniff-spoof	http://tcpreplay.appneta.com/	Tool to replay saved tcpdump files at arbitrary speeds	parrot-tools-sniff
+thc-ipv6	sniff-spoof	http://www.thc.org/thc-ipv6/	The Hacker Choice's IPv6 Attack Toolkit	parrot-tools-sniff
+thc-pptp-bruter	passwords	http://www.thc.org/releases.php	THC PPTP Brute Force	parrot-tools-password
+thc-ssl-dos	vuln	http://www.thc.org/thc-ssl-dos/	Stress tester for the SSL handshake	parrot-tools-vuln
+theharvester	recon	https://github.com/laramies/theHarvester	tool for gathering e-mail accounts and subdomain names from public sources	parrot-tools-infogathering
+tor	privacy	https://www.torproject.org/	anonymizing overlay network for TCP	parrot-meta-privacy
+torbrowser-launcher	privacy	https://github.com/micahflee/torbrowser-launcher	helps download and run the Tor Browser Bundle	parrot-meta-privacy
+traceroute	cloud	https://traceroute.sourceforge.net/	Traces the route taken by packets over an IPv4/IPv6 network	parrot-tools-cloud
+truecrack	passwords	https://github.com/lvaccaro/truecrack	Bruteforce password cracker for TrueCrypt volumes	parrot-tools-password
+trufflehog	cloud	https://github.com/trufflesecurity/truffleHog	Searches through git repositories for secrets	parrot-tools-cloud
+twofi	passwords	https://www.digininja.org/projects/twofi.php	Twitter words of interest	parrot-tools-password
+ubertooth	wireless	https://github.com/greatscottgadgets/ubertooth/	2.4 GHz wireless development platform for Bluetooth experimentation	parrot-tools-wireless
+udptunnel	post-exploit	http://www1.cs.columbia.edu/~lennox/udptunnel/	tunnel UDP packets over a TCP connection	parrot-tools-maintain
+unicorn-magic	exploit	https://github.com/trustedsec/unicorn	Tool for a PowerShell downgrade attack and inject shellcode	parrot-tools-pwn
+unicornscan	recon	http://www.unicornscan.org/	Userland distributed TCP/IP stack	parrot-tools-infogathering
+unix-privesc-check	vuln	http://pentestmonkey.net/tools/audit/unix-privesc-check	Script to check for simple privilege escalation vectors	parrot-tools-vuln
+vinetto	forensics	https://github.com/AtesComp/Vinetto	forensics tool to examine Thumbs.db files	parrot-tools-forensics
+voiphopper	vuln	https://sourceforge.net/projects/voiphopper	Runs a VLAN hop security test	parrot-tools-vuln
+wafw00f	web	https://github.com/EnableSecurity/wafw00f	identify and fingerprint Web Application Firewall products	parrot-tools-web
+wce	post-exploit	http://www.ampliasecurity.com/research.html	Windows Credentials Editor	parrot-tools-postexploit
+webacoo	post-exploit	https://github.com/anestisb/WeBaCoo	Web backdoor cookie script kit	parrot-tools-maintain
+webshells	post-exploit	https://www.kali.org	Collection of webshells	parrot-tools-maintain
+websploit	exploit	https://sourceforge.net/projects/websploit/	Web exploitation framework	parrot-tools-pwn
+weevely	post-exploit	https://github.com/epinna/weevely3/	Stealth tiny web shell	parrot-tools-maintain
+wfuzz	web	http://www.edge-security.com/wfuzz.php	Web application bruteforcer	parrot-tools-web
+whatweb	web	https://www.morningstarsecurity.com/research/whatweb	Next generation web scanner	parrot-tools-web
+whois	cloud	https://github.com/rfc1036/whois	intelligent WHOIS client	parrot-tools-cloud
+wifi-honey	wireless	https://www.digininja.org/projects/wifi_honey.php	Wi-Fi honeypot	parrot-tools-wireless
+wifite	wireless	https://github.com/kimocoder/wifite2	Python script to automate wireless auditing using aircrack-ng tools	parrot-tools-wireless
+wig	web	https://github.com/jekyc/wig	WebApp Information Gatherer	parrot-tools-web
+windows-binaries	post-exploit	https://www.kali.org	Various pentesting Windows binaries	parrot-tools-maintain
+wireshark	sniff-spoof	https://www.wireshark.org/	network traffic analyzer - graphical interface	parrot-tools-sniff
+wordlists	passwords	https://www.kali.org	Contains the rockyou wordlist	parrot-tools-password
+wpscan	web	https://wpscan.com/wordpress-security-scanner	Black box WordPress vulnerability scanner	parrot-tools-web
+xplico	forensics	https://www.xplico.org	Network Forensic Analysis Tool (NFAT)	parrot-tools-forensics
+xspy	post-exploit	https://www.kali.org	X server sniffer	parrot-tools-postexploit
+xsser	web	https://xsser.03c8.net/	XSS testing framework	parrot-tools-web
+yara	forensics	https://virustotal.github.io/yara/	Pattern matching swiss knife for malware researchers	parrot-tools-forensics
+yersinia	sniff-spoof	https://github.com/tomac/yersinia	Layer-2 protocol attack framework (STP, CDP, DHCP, etc.)	parrot-tools-wireless
+zaproxy	web	https://github.com/zaproxy/zaproxy	Testing tool for finding vulnerabilities in web applications	parrot-tools-web
+zulucrypt-cli	crypto-stego	https://mhogomchungu.github.io/zuluCrypt/	tool for encrypting volumes	parrot-meta-crypto
+zulucrypt-gui	crypto-stego	https://mhogomchungu.github.io/zuluCrypt/	graphical front end for zulucrypt-cli	parrot-meta-crypto
+zulumount-gui	crypto-stego	https://mhogomchungu.github.io/zuluCrypt/	graphical front end for zulumount-cli	parrot-meta-crypto
+zulupolkit	crypto-stego	https://mhogomchungu.github.io/zuluCrypt/	tool to execute privileged operations	parrot-meta-crypto

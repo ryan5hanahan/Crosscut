@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Crosscut default firewalld zone [S3].
+  target="DROP": everything inbound is dropped (default-deny inbound), with no
+  services opened. Outbound traffic and established/related return traffic are
+  permitted by firewalld automatically, so normal client use keeps working.
+  crosscut-defaults sets this as the default zone in %post; the resulting
+  default zone MUST be verified at runtime via "firewall-cmd get-default-zone".
+-->
+<zone target="DROP">
+  <short>Crosscut</short>
+  <description>Crosscut default-deny inbound zone. No inbound services are opened; outbound and established/related traffic is permitted. Set as the default zone by crosscut-defaults.</description>
+</zone>

@@ -1,0 +1,19 @@
+# TB.3 decision overlay: id<TAB>col=value...  (blanks keep merge defaults). Applied last, wins over providers.
+burpsuite	status=fetch	note=Licence blocks redistribution; user installs via crosscut-extras [L3,F15]	tier=supported	maintainer=ryan
+nessus	status=fetch	note=Proprietary (Tenable); user fetches via crosscut-extras [L3]	tier=supported	maintainer=ryan
+metasploit	status=fetch	note=Metasploit Pro is non-redistributable; the open framework is id metasploit-framework [L3]	tier=community
+ida-free	status=fetch	note=Freeware with redistribution restrictions; user fetches via crosscut-extras [L3]	tier=supported	maintainer=ryan
+vscodium	status=pkg	rpm=vscodium	note=Telemetry-free open-source VS Code build; packaged from upstream repo	sets=top,default	tier=core	maintainer=ryan
+cutter	sets=top,default	tier=core	maintainer=ryan
+oh-my-pi	status=pkg	rpm=oh-my-pi	note=Terminal AI coding agent (MIT, fork of Pi); packaged from upstream	sets=top,default	tier=core	maintainer=ryan
+olefile	status=fedora	rpm=python3-olefile
+pedump	status=pkg	rpm=pedump	note=Ruby PE dumper (zed-0xff/pedump) gem; not in Fedora
+tcpslice	status=pkg	rpm=tcpslice	note=C, the-tcpdump-group/tcpslice; not in Fedora
+openvpn	status=fedora	rpm=openvpn	sets=top,default	tier=core	maintainer=ryan
+tcpslice	status=fedora	rpm=tcpdump
+seclists	status=fetch	sets=
+aria2	status=fedora	rpm=aria2	sets=top,default	tier=core	maintainer=ryan
+objdump	status=fedora	rpm=binutils
+docker	status=fedora	rpm=podman-docker
+arping	status=fedora	rpm=iputils
+vscodium	status=fetch	rpm=

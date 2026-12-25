@@ -1,0 +1,14 @@
+# Fedora base repository. crosscut-release replaces the fedora-release stack for
+# os-release identity, which also removes fedora-repos/fedora-gpg-keys — so
+# crosscut-repos ships the Fedora repo definitions + GPG key itself, otherwise a
+# running system has no repos and dnf install/upgrade can't work.
+[fedora]
+name=Fedora $releasever - $basearch
+metalink=https://mirrors.fedoraproject.org/metalink?repo=fedora-$releasever&arch=$basearch
+enabled=1
+countme=0
+metadata_expire=7d
+type=rpm
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-fedora-45-primary
+skip_if_unavailable=False

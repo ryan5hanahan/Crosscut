@@ -1,0 +1,62 @@
+above	status=pkg	note=upstream github wearecaster/Above, Python3, pip/pyinstaller buildable
+airgeddon	status=pkg	note=upstream github, single Bash script, trivial package
+asleap	status=pkg	note=upstream github joswr1ght/asleap, C make build
+bettercap	status=pkg	note=upstream github bettercap/bettercap, Go module build
+blue-hydra	status=pkg	note=upstream github pwnieexpress/blue_hydra, Ruby bundler, needs bluez hardware
+bluelog	status=pkg	note=upstream digifail, C make build, needs bluez adapter
+blueranger	status=pkg	note=upstream, single Bash script wrapping l2ping
+bluesnarfer	status=pkg	note=upstream, C make build, needs bluez adapter
+bss	status=pkg	note=upstream github joswr1ght/bss, C make build, bluetooth stack smasher
+btcrack	status=pkg	note=upstream github ifoundthetao/btcrack, C build, bluetooth PIN cracker
+btscanner	status=pkg	note=upstream, C ncurses make build, needs bluez
+bully	status=pkg	note=upstream github aanarchyy/bully, C make build, WPS brute force
+chaosreader	status=pkg	note=upstream brendangregg, single Perl script
+crackle	status=pkg	note=upstream github mikeryan/crackle, C make build, BLE crypto
+dnschef	status=pkg	note=upstream github iphelix/dnschef, Python
+driftnet	status=pkg	note=upstream github deiv/driftnet, C autotools build
+eapmd5pass	status=pkg	note=upstream github joswr1ght/eapmd5pass, C make build
+ettercap-graphical	status=fedora	rpm=ettercap
+evilginx	status=pkg	note=upstream github kgretzky/evilginx2, Go module build
+fern-wifi-cracker	status=pkg	note=upstream github savio-code/fern-wifi-cracker, Python Qt
+fiked	status=pkg	note=upstream, C make build, fake IKE daemon
+flamingo	status=pkg	note=upstream github atredispartners/flamingo, Go module build
+flowgrep	status=pkg	note=upstream github zi0r/flowgrep, Python, needs pynids
+freeradius-wpe	status=pkg	note=upstream WPE patch applied to freeradius source, C build
+gattacker	status=pkg	note=upstream github securing/gattacker, Node.js npm, needs BLE adapter
+hb-honeypot	status=pkg	note=upstream kali hb-honeypot, Python heartbleed honeypot script
+hexinject	status=pkg	note=upstream sourceforge hexinject, C make build
+hostapd-wpe	status=pkg	note=upstream WPE patch applied to hostapd source, C build
+isr-evilgrade	status=pkg	note=upstream github infobyte/evilgrade, Perl
+killerbee	status=pkg	note=upstream github riverloopsec/killerbee, Python, needs Zigbee RZUSBstick hardware
+killerzee	status=pkg	note=upstream github joswr1ght/killerzee, Python, needs Z-Wave RF hardware
+kismapping	status=pkg	note=upstream github inguardians/kismapping, Go and Python, kismet heatmap
+libfindrtp	status=pkg	note=upstream kali libfindrtp, C library make build
+libfreefare-bin	status=pkg	note=upstream nfc-tools libfreefare, C autotools, not in Fedora
+libnfc-bin	status=fedora	rpm=libnfc-examples
+mdk3	status=pkg	note=upstream github aircrack-ng/mdk3, C make build, 802.11 injection
+mdk4	status=pkg	note=upstream github aircrack-ng/mdk4, C make build, 802.11 injection
+mfcuk	status=pkg	note=upstream github nfc-tools/mfcuk, C autotools, needs libnfc reader
+mfoc	status=pkg	note=upstream github nfc-tools/mfoc, C autotools, needs libnfc reader
+mfterm	status=pkg	note=upstream github 4ZM/mfterm, C make build, needs libnfc reader
+monitor-network	status=skip	note=REMnux-specific wrapper shell script, non-portable glue, no standalone value
+network-miner-free-edition	status=fetch	note=proprietary closed-source freeware netresec, EULA restricts redistribution
+netwox	status=pkg	note=upstream laurentconstantin netwox/netwib toolbox, C build
+polarproxy	status=fetch	note=proprietary closed-source freeware netresec, EULA restricts redistribution
+rebind	status=pkg	note=upstream kali rebind, C build, DNS rebinding tool
+redfang	status=pkg	note=upstream kali redfang, C make build, needs bluez
+responder	status=pkg	note=upstream github lgandx/Responder, Python
+rfcat	status=pkg	note=upstream github atlas0fd00m/rfcat, Python, needs YARD/RFCat SDR hardware
+rtpbreak	status=pkg	note=upstream kali rtpbreak, C make build, VoIP RTP analysis
+rtpinsertsound	status=pkg	note=upstream kali rtpinsertsound, C build, VoIP RTP injection
+rtpmixsound	status=pkg	note=upstream kali rtpmixsound, C build, VoIP RTP injection
+sakis3g	status=pkg	note=upstream, single Bash script for 3G connectivity
+sentrypeer	status=pkg	note=upstream github SentryPeer/SentryPeer, C meson/autotools build
+sniffjoke	status=pkg	note=upstream github vecna/sniffjoke, C++ cmake build
+spooftooph	status=pkg	note=upstream github JP-Ellis/spooftooph, C make build, needs bluez
+sslsniff	status=pkg	note=upstream github moxie0/sslsniff, C++ make build against boost/openssl
+tcpstat	status=pkg	note=upstream frenchfries tcpstat, C autotools build
+tcptrace	status=pkg	note=upstream tcptrace.org, C autotools build
+tcpxtract	status=pkg	note=upstream sourceforge tcpxtract, C make build
+voiphopper	status=pkg	note=upstream kali voiphopper, C make build
+wifi-honey	status=pkg	note=upstream kali wifi-honey, Bash script wrapping airbase-ng/hostapd
+wifite	status=pkg	note=upstream github derv82/wifite2, Python

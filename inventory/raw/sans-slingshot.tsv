@@ -1,0 +1,83 @@
+Metasploit Framework	exploit	https://github.com/rapid7/metasploit-framework	Exploitation and post-exploitation framework with Meterpreter C2	c2
+PowerShell Empire	post-exploit	https://github.com/EmpireProject/Empire	Original PowerShell/Python post-exploitation C2 agent	c2
+Empire 3 (BC Security)	post-exploit	https://github.com/BC-SECURITY/Empire	Maintained Python3 fork of Empire C2 framework	c2
+Covenant	post-exploit	https://github.com/cobbr/Covenant	.NET collaborative C2 framework with web UI	c2
+Koadic	post-exploit	https://github.com/offsecginger/koadic	Windows JScript/COM (WSH) post-exploitation C2 rootkit	c2
+SILENTTRINITY	post-exploit	https://github.com/byt3bl33d3r/SILENTTRINITY	.NET/IronPython asynchronous C2 framework	c2
+Sliver	post-exploit	https://github.com/BishopFox/sliver	Cross-platform adversary-emulation and C2 framework	c2
+Merlin	post-exploit	https://github.com/Ne0nd0g/merlin	Cross-platform HTTP/2 command-and-control server/agent	c2
+Mythic	post-exploit	https://github.com/its-a-feature/Mythic	Plug-n-play cross-platform C2 framework (formerly Apfell)	c2
+Faction	post-exploit	https://github.com/FactionC2	Modular C2 framework with REST API and websockets	c2
+Impacket	post-exploit	https://github.com/fortra/impacket	Python classes for Windows/AD network protocol attacks	post-exploit
+mimikittenz	post-exploit	https://github.com/orlyjamie/mimikittenz	Extracts plaintext credentials from process memory	post-exploit
+ncat	post-exploit	https://nmap.org/ncat/	Networking utility for relays, pivots and reverse shells	post-exploit
+chisel	post-exploit	https://github.com/jpillora/chisel	Fast TCP/UDP tunnel transported over HTTP for pivoting	post-exploit
+Veil	exploit	https://github.com/Veil-Framework/Veil	Generates AV-evading Metasploit-compatible payloads	exploit
+Social-Engineer Toolkit	exploit	https://github.com/trustedsec/social-engineer-toolkit	Framework for social-engineering attacks and phishing payloads	exploit
+ExploitDB	exploit	https://gitlab.com/exploit-database/exploitdb	Exploit archive with searchsploit offline search	exploit
+PenTesters Framework (PTF)	exploit	https://github.com/trustedsec/ptf	Modular installer/manager for hundreds of pentest tools	framework
+Nmap	recon	https://nmap.org	Network host discovery and port/service scanner	recon
+Masscan	recon	https://github.com/robertdavidgraham/masscan	Internet-scale asynchronous TCP port scanner	recon
+Unicornscan	recon	https://github.com/dneufeld/unicornscan	Asynchronous stateless network/port scanner	recon
+Recon-ng	recon	https://github.com/lanmaster53/recon-ng	Modular web-based open-source reconnaissance framework	recon
+EyeWitness	recon	https://github.com/RedSiege/EyeWitness	Screenshots websites and captures service/RDP info	recon
+Sherlock	recon	https://github.com/sherlock-project/sherlock	Hunts usernames across social networks	recon
+ProjectDiscovery tools	recon	https://github.com/projectdiscovery	Suite incl. nuclei, subfinder, httpx and naabu	recon
+snmpcheck	recon	http://www.nothink.org/codes/snmpcheck/	Enumerates SNMP devices and extracts system info	recon
+Burp Suite	web	https://portswigger.net/burp	Intercepting proxy and web application security scanner	web
+Zed Attack Proxy	web	https://www.zaproxy.org	OWASP web application security scanner and proxy	web
+Nikto	web	https://github.com/sullo/nikto	Web server misconfiguration and vulnerability scanner	web
+sqlmap	web	https://github.com/sqlmapproject/sqlmap	Automated SQL injection detection and exploitation	web
+WPScan	web	https://github.com/wpscanteam/wpscan	WordPress vulnerability scanner	web
+Wapiti	web	https://github.com/wapiti-scanner/wapiti	Black-box web application vulnerability scanner	web
+BeEF	web	https://github.com/beefproject/beef	Browser Exploitation Framework for client-side attacks	web
+Kiterunner	web	https://github.com/assetnote/kiterunner	API and web content discovery / route brute-forcing	web
+PadBuster	web	https://github.com/AonCyberLabs/PadBuster	Automated padding-oracle attacks against web apps	web
+HTTPie	web	https://github.com/httpie/httpie	Human-friendly CLI HTTP client for API testing	web
+OpenVAS	vuln	https://www.greenbone.net/en/community-edition/	Open-source network vulnerability scanner	vuln
+Nessus	vuln	https://www.tenable.com/products/nessus	Commercial network vulnerability scanner	vuln
+hashcat	passwords	https://github.com/hashcat/hashcat	GPU-accelerated password hash cracker	passwords
+John the Ripper	passwords	https://github.com/openwall/john	Multi-format password hash cracker	passwords
+THC-Hydra	passwords	https://github.com/vanhauser-thc/thc-hydra	Parallel network login brute-forcer	passwords
+Aircrack-ng	wireless	https://github.com/aircrack-ng/aircrack-ng	WiFi WEP/WPA/WPA2 monitoring and cracking suite	wireless
+Asleap	wireless	https://github.com/joswr1ght/asleap	Recovers LEAP/PPTP credentials from captures	wireless
+coWPAtty	wireless	https://github.com/joswr1ght/cowpatty	Offline dictionary attack against WPA-PSK	wireless
+Kismet	wireless	https://github.com/kismetwireless/kismet	Wireless network detector, sniffer and IDS	wireless
+hostapd-wpe	wireless	https://github.com/OpenSecurityResearch/hostapd-wpe	Rogue AP / EAP credential harvesting (WPE patch)	wireless
+KillerBee	wireless	https://github.com/riverloopsec/killerbee	Zigbee/IEEE 802.15.4 assessment framework	wireless
+KillerZee	wireless	https://github.com/joswr1ght/killerzee	Z-Wave RF attack and assessment framework	wireless
+Blue Hydra	wireless	https://github.com/pwnieexpress/blue_hydra	Bluetooth device discovery and tracking	wireless
+BSS	wireless	https://github.com/joswr1ght/bss	Bluetooth Stack Smasher L2CAP fuzzer	wireless
+BTCrack	wireless	https://github.com/ifoundthetao/btcrack	Bluetooth PIN and link-key brute-forcer	wireless
+crackle	wireless	https://github.com/mikeryan/crackle	Cracks BLE (Bluetooth Low Energy) encryption	wireless
+GATTacker	wireless	https://github.com/securing/gattacker	BLE man-in-the-middle and replay attacks	wireless
+RfCat	wireless	https://github.com/atlas0fd00m/rfcat	Sub-GHz RF transceiver control and manipulation	wireless
+Proxmark3	wireless	https://github.com/RfidResearchGroup/proxmark3	RFID/NFC research and attack platform	wireless
+rtl-sdr	wireless	https://github.com/osmocom/rtl-sdr	Software-defined radio tuner driver/tools	wireless
+rtl_433	wireless	https://github.com/merbanan/rtl_433	Decodes ISM-band (433/868/915 MHz) radio devices	wireless
+dump1090	wireless	https://github.com/antirez/dump1090	ADS-B Mode-S aircraft transponder decoder	wireless
+multimon-ng	wireless	https://github.com/EliasOenal/multimon-ng	Decodes digital radio transmission modes	wireless
+kismapping	wireless	https://github.com/inguardians/kismapping	Generates WiFi signal heatmaps from Kismet data	wireless
+Wireshark	sniff-spoof	https://www.wireshark.org	Network protocol analyzer and packet inspector	sniff-spoof
+tcpdump	sniff-spoof	https://www.tcpdump.org	Command-line packet capture utility	sniff-spoof
+Bettercap	sniff-spoof	https://github.com/bettercap/bettercap	MITM, spoofing and network attack framework	sniff-spoof
+Ettercap	sniff-spoof	https://github.com/Ettercap/ettercap	Suite for man-in-the-middle attacks on LANs	sniff-spoof
+Responder	sniff-spoof	https://github.com/lgandx/Responder	LLMNR/NBT-NS/mDNS poisoner and credential capture	sniff-spoof
+mitmproxy	sniff-spoof	https://github.com/mitmproxy/mitmproxy	Interactive intercepting HTTPS proxy	sniff-spoof
+hping3	sniff-spoof	https://github.com/antirez/hping	TCP/IP packet crafting and network probing	sniff-spoof
+Flamingo	sniff-spoof	https://github.com/atredispartners/flamingo	Captures credentials sprayed across the network	sniff-spoof
+evilginx	sniff-spoof	https://github.com/kgretzky/evilginx2	MITM reverse-proxy phishing for credentials and 2FA	sniff-spoof
+CloudMapper	cloud	https://github.com/duo-labs/cloudmapper	Visualizes and audits AWS environments	cloud
+ScoutSuite	cloud	https://github.com/nccgroup/ScoutSuite	Multi-cloud security auditing tool	cloud
+GCPBucketBrute	cloud	https://github.com/RhinoSecurityLabs/GCPBucketBrute	Enumerates Google Cloud Storage buckets	cloud
+WeirdAAL	cloud	https://github.com/carnal0wnage/weirdAAL	AWS attack library for enumeration and exploitation	cloud
+basicblobfinder	cloud	https://github.com/joswr1ght/basicblobfinder	Discovers Azure storage blobs and containers	cloud
+RITA	forensics	https://github.com/activecm/rita	Detects C2 beaconing in network traffic logs	forensics
+Zeek	forensics	https://github.com/zeek/zeek	Network security monitor and traffic analysis	forensics
+Volatility	forensics	https://github.com/volatilityfoundation/volatility3	Memory forensics and incident response framework	forensics
+LogonTracer	forensics	https://github.com/JPCERTCC/LogonTracer	Visualizes Windows event logs to track logon activity	forensics
+binwalk	reversing	https://github.com/ReFirmLabs/binwalk	Firmware/file analysis and extraction tool	reversing
+UPX	reversing	https://github.com/upx/upx	Executable packer and unpacker	reversing
+CyberChef	crypto-stego	https://github.com/gchq/CyberChef	Web app for encoding, encryption and data analysis	crypto-stego
+Hydan	crypto-stego	http://www.crazyboy.com/hydan/	Steganography that hides data inside executables	crypto-stego
+VECTR	reporting	https://github.com/SecurityRiskAdvisors/VECTR	Tracks and reports purple-team attack/detection activity	reporting

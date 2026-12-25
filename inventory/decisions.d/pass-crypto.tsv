@@ -1,0 +1,72 @@
+aeskeyfinder	status=fedora	rpm=aeskeyfind
+base64dump-py	status=pkg	note=upstream python script (didier stevens)
+brutespray	status=pkg	note=upstream go
+brxor-py	status=pkg	note=upstream python script (remnux)
+ccrypt	status=pkg	note=upstream c (sourceforge)
+cewl	status=pkg	note=upstream ruby
+changeme	status=pkg	note=upstream python
+chepy	status=pkg	note=upstream python (pip)
+creddump7	status=pkg	note=upstream python
+crunch	status=pkg	note=upstream c
+cryptsetup-initramfs	status=equiv	rpm=cryptsetup	note=debian initramfs hook; fedora unlocks luks via dracut
+cryptsetup-nuke-password	status=skip	note=kali-specific cryptsetup nuke patch not upstream
+cut-bytes-py	status=pkg	note=upstream python script (didier stevens)
+cyberchef	status=pkg	note=upstream nodejs webapp
+device-pharmer	status=pkg	note=upstream python (legacy)
+encryptpad	status=pkg	note=upstream c++ qt
+ent	status=pkg	note=upstream c (fourmilab)
+ex-pe-xor-py	status=pkg	note=upstream python script
+fcrackzip	status=pkg	note=upstream c
+format-bytes-py	status=pkg	note=upstream python script (didier stevens)
+freerdp-x11	status=fedora	rpm=freerdp
+gpp-decrypt	status=pkg	note=upstream ruby (kali script)
+hash-id	status=pkg	note=upstream python (blackploit hash-identifier)
+hash-identifier	status=pkg	note=upstream python (blackploit; same as hash-id)
+hashcat-utils	status=pkg	note=upstream c
+hashid	status=pkg	note=upstream python (pip)
+hex-to-bin-py	status=pkg	note=upstream python script (didier stevens)
+hydan	status=pkg	note=upstream c (legacy)
+john-the-ripper	status=fedora	rpm=john
+johnny	status=pkg	note=upstream c++ qt gui for john
+maskprocessor	status=pkg	note=upstream c (hashcat)
+msoffcrypto-crack-py	status=pkg	note=upstream python script (didier; uses msoffcrypto-tool)
+nasty	status=pkg	note=upstream c (gpg passphrase cracker)
+nomorexor-py	status=pkg	note=upstream python
+numbers-to-string-py	status=pkg	note=upstream python script (didier stevens)
+oclgausscrack	status=pkg	note=upstream opencl c
+ophcrack-cli	status=fedora	rpm=ophcrack
+outguess	status=pkg	note=upstream c
+pack2	status=pkg	note=upstream python
+passing-the-hash	status=equiv	rpm=python3-impacket	note=kali pth-toolkit superseded by impacket pass-the-hash
+pipal	status=pkg	note=upstream ruby
+polenum	status=pkg	note=upstream python (uses impacket)
+rainbowcrack	status=fetch	note=proprietary freeware no source
+rarcrack	status=pkg	note=upstream c
+rcracki-mt	status=pkg	note=upstream c++
+rephrase	status=pkg	note=upstream source (kali passphrase tool)
+rsakeyfinder	status=fedora	rpm=rsakeyfind
+rsmangler	status=pkg	note=upstream ruby
+seclists	status=pkg	note=upstream wordlist data
+sets-py	status=pkg	note=upstream python script (didier stevens)
+signsrch	status=pkg	note=upstream c (aluigi)
+sipcrack	status=pkg	note=upstream c
+statsprocessor	status=pkg	note=upstream c (hashcat)
+stegosuite	status=pkg	note=upstream java
+stegsnow	status=pkg	note=upstream c
+sucrack	status=pkg	note=upstream c
+thc-hydra	status=fedora	rpm=hydra
+thc-pptp-bruter	status=pkg	note=upstream c
+translate-py	status=pkg	note=upstream python script (didier stevens)
+truecrack	status=pkg	note=upstream cuda c
+unxor	status=pkg	note=upstream python
+wce	status=fetch	note=proprietary windows binary no source
+wordlists	status=skip	note=kali metapackage of wordlist symlinks; use seclists
+xor-kpa-py	status=pkg	note=upstream python script (didier stevens)
+xorbruteforcer-py	status=pkg	note=upstream python script
+xorsearch-py	status=pkg	note=upstream python script (didier stevens)
+xorstrings	status=pkg	note=upstream c (didier stevens)
+xortool	status=pkg	note=upstream python (pip)
+zulucrypt-cli	status=fedora	rpm=zulucrypt-console
+zulucrypt-gui	status=fedora	rpm=zulucrypt
+zulumount-gui	status=fedora	rpm=zulucrypt
+zulupolkit	status=fedora	rpm=zulucrypt

@@ -1,0 +1,77 @@
+apache-users	status=pkg	note=kali-packaged Perl script, packageable from upstream
+apache2	status=fedora	rpm=httpd
+awscli	status=fedora	rpm=awscli2
+basicblobfinder	status=pkg	note=upstream github joswr1ght/basicblobfinder Python
+beef	status=pkg	note=upstream github beefproject/beef Ruby
+beef-xss	status=pkg	note=upstream github beefproject/beef Ruby
+burp-suite	status=fetch	note=proprietary commercial PortSwigger vendor download
+burp-suite-community-edition	status=fetch	note=proprietary freeware PortSwigger vendor download
+caido	status=fetch	note=proprietary closed-source Caido vendor download
+cloud-enum	status=pkg	note=upstream github initstring/cloud_enum Python
+cloudbrute	status=pkg	note=upstream github 0xsha/CloudBrute Go
+cloudlist	status=pkg	note=upstream github projectdiscovery/cloudlist Go
+cloudmapper	status=pkg	note=upstream github duo-labs/cloudmapper Python
+commix	status=pkg	note=upstream github commixproject/commix Python
+cutycapt	status=pkg	note=upstream sourceforge cutycapt C++/Qt
+davtest	status=pkg	note=upstream github cldrn/davtest Perl
+default-mysql-server	status=fedora	rpm=mariadb-server
+dirb	status=pkg	note=upstream sourceforge dirb C
+dirbuster	status=pkg	note=upstream gitlab kalilinux/dirbuster Java
+dotdotpwn	status=pkg	note=upstream github wireghoul/dotdotpwn Perl
+etherwake	status=equiv	rpm=wol	note=Wake-on-LAN magic packet sender equivalent to etherwake
+eyewitness	status=pkg	note=upstream github RedSiege/EyeWitness Python
+ferret-sidejack	status=pkg	note=upstream kali ferret sidejacking C
+gcpbucketbrute	status=pkg	note=upstream github RhinoSecurityLabs/GCPBucketBrute Python
+godoh	status=pkg	note=upstream github sensepost/goDoH Go
+goshs	status=pkg	note=upstream github patrickhener/goshs Go
+hakrawler	status=pkg	note=upstream github hakluke/hakrawler Go
+hamster-sidejack	status=pkg	note=upstream kali hamster sidejacking C
+heartleech	status=pkg	note=upstream github robertdavidgraham/heartleech C
+httprint	status=pkg	note=upstream kali httprint C
+hydra-gtk	status=fedora	rpm=hydra-frontend
+jboss-autopwn	status=pkg	note=upstream kali jboss-autopwn Python
+joomscan	status=pkg	note=upstream github OWASP/joomscan Perl
+jsql-injection	status=pkg	note=upstream github ron190/jsql-injection Java
+katana	status=pkg	note=upstream github projectdiscovery/katana Go
+kiterunner	status=pkg	note=upstream github assetnote/kiterunner Go
+laudanum	status=pkg	note=upstream kali laudanum injectable web files collection
+mitmproxy	status=pkg	note=upstream github mitmproxy/mitmproxy Python
+nikto	status=pkg	note=upstream github sullo/nikto Perl
+nishang	status=pkg	note=upstream github samratashok/nishang PowerShell scripts
+node-aws4	status=pkg	note=upstream npm aws4 JS library
+oscanner	status=pkg	note=upstream kali oscanner Oracle scanner Java
+owasp-mantra-ff	status=skip	note=defunct OWASP Mantra Firefox-based browser repack
+padbuster	status=pkg	note=upstream github GDSSecurity/PadBuster Perl
+paros	status=pkg	note=upstream sourceforge paros Java proxy
+parsero	status=pkg	note=upstream github behindthefirewalls/Parsero Python
+patator	status=pkg	note=upstream github lanjelot/patator Python
+php-mysql	status=equiv	rpm=php-mysqlnd	note=PHP MySQL driver module equivalent to php-mysql
+proxify	status=pkg	note=upstream github projectdiscovery/proxify Go
+s3backer	status=pkg	note=upstream github archiecobbs/s3backer C FUSE
+s3scanner	status=pkg	note=upstream github sa7mon/s3scanner Go
+scoutsuite	status=pkg	note=upstream github nccgroup/ScoutSuite Python
+sidguesser	status=pkg	note=upstream kali sidguesser Oracle SID guesser C
+simplehttpserver	status=pkg	note=upstream github projectdiscovery/simplehttpserver Go
+skipfish	status=pkg	note=upstream github spinkham/skipfish C
+sqldict	status=skip	note=Windows-only MS-SQL dictionary attack binary
+sqlmap	status=pkg	note=upstream github sqlmapproject/sqlmap Python
+sqlninja	status=pkg	note=upstream sourceforge sqlninja Perl
+sqlsus	status=pkg	note=upstream sourceforge sqlsus Perl
+stunnel4	status=fedora	rpm=stunnel
+syft	status=pkg	note=upstream github anchore/syft Go
+tnscmd10g	status=pkg	note=upstream tnscmd10g Perl script
+trufflehog	status=pkg	note=upstream github trufflesecurity/trufflehog Go
+uniscan	status=pkg	note=upstream sourceforge uniscan Perl
+wapiti	status=pkg	note=upstream github wapiti-scanner/wapiti Python
+watobo	status=pkg	note=upstream github siberas/watobo Ruby
+webacoo	status=pkg	note=upstream github anestisb/WeBaCoo Perl
+webscarab	status=pkg	note=upstream github OWASP/OWASP-WebScarab Java
+webshells	status=pkg	note=upstream kali webshells payload collection
+weevely	status=pkg	note=upstream github epinna/weevely3 Python
+weirdaal	status=pkg	note=upstream github carnal0wnage/weirdAAL Python
+wfuzz	status=pkg	note=upstream github xmendez/wfuzz Python
+wig	status=pkg	note=upstream github jekyc/wig Python
+wpscan	status=pkg	note=upstream github wpscanteam/wpscan Ruby
+xsser	status=pkg	note=upstream github epsylon/xsser Python
+zaproxy	status=pkg	note=upstream github zaproxy/zaproxy Java
+zed-attack-proxy	status=pkg	note=upstream github zaproxy/zaproxy Java same as zaproxy

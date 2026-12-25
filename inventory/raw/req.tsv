@@ -1,0 +1,12 @@
+chisel	post-exploit	https://github.com/jpillora/chisel	TCP/UDP tunnel over HTTP (MIT, Go)	F22
+nuclei	vuln	https://github.com/projectdiscovery/nuclei	Template-based vulnerability scanner	F17
+bloodhound	post-exploit	https://github.com/SpecterOps/BloodHound	Active Directory attack-path mapping	F23
+impacket	post-exploit	https://github.com/fortra/impacket	Python SMB/Kerberos/AD protocol classes	F23
+burpsuite	web	https://portswigger.net/burp	Web proxy and app security testing	L3
+nessus	vuln	https://www.tenable.com/products/nessus	Vulnerability scanner (proprietary)	L3
+metasploit	exploit	https://www.metasploit.com	Exploitation framework	L3
+ida-free	reversing	https://hex-rays.com/ida-free	Interactive disassembler (free edition)	L3
+vscodium	reporting	https://vscodium.com	Telemetry-free open-source build of VS Code	F22
+oh-my-pi	reporting	https://github.com/can1357/oh-my-pi	Terminal AI coding agent (MIT, fork of Pi)	F22
+openvpn	post-exploit	https://openvpn.net	Open-source TLS VPN client/server (CTF lab access, tunneling)	F22
+aria2	post-exploit	https://aria2.github.io	Multi-protocol downloader (HTTP/FTP/BitTorrent/magnet/Metalink); fetch backend for large optional datasets	F22

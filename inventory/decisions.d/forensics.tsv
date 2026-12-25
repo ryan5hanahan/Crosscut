@@ -1,0 +1,103 @@
+4n6-scripts	status=pkg	note=python scripts from upstream (digitalsleuth/4n6-scripts)
+afflib-tools	status=fedora	rpm=afftools
+amcache	status=pkg	note=python from upstream williballenthin/python-registry (amcache)
+amcacheparser	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+analyzemft	status=pkg	note=python from upstream (pip analyzeMFT)
+android-sdk-platform-tools	status=equiv	rpm=android-tools	note=adb and fastboot provided by android-tools
+appcompatcacheparser	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+autopsy	status=pkg	note=java from upstream (needs sleuthkit)
+bstrings	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+bulk-extractor	status=pkg	note=C++ from upstream simsong/bulk_extractor
+dexray	status=fetch	note=freeware perl script (hexacorn), no redistribution license; fetch at build
+dissect	status=pkg	note=python from upstream fox-it/dissect
+dump-mft-entry	status=pkg	note=python script from upstream superponible/DFIR
+dumpzilla	status=pkg	note=python from upstream dumpzilla.org
+etl-parser	status=pkg	note=python from upstream airbus-cert/etl-parser
+evtxecmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+ewf-tools	status=fedora	rpm=ewftools
+exifprobe	status=pkg	note=C from upstream
+ext3grep	status=pkg	note=C++ from upstream (Debian-maintained)
+ext4magic	status=pkg	note=C from upstream (Debian-maintained)
+forensic-artifacts	status=pkg	note=python from upstream ForensicArtifacts/artifacts (pip artifacts)
+forensics-colorize	status=pkg	note=scripts from upstream (Debian forensics-colorize)
+galleta	status=pkg	note=C from upstream (odessa/galleta)
+grokevt	status=skip	note=obsolete python2, archived Google Code project
+guymager	status=pkg	note=C++/Qt from upstream guymager.sourceforge.io
+gzrt	status=pkg	note=C from upstream (gzip recovery toolkit)
+hashrat	status=pkg	note=C from upstream ColumPaget/Hashrat
+hindsight	status=pkg	note=python from upstream obsidianforensics/hindsight
+iisgeolocate	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+imagemounter	status=pkg	note=python from upstream ralphje/imagemounter
+indxparse	status=pkg	note=python from upstream williballenthin/INDXParse
+jlecmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+keydet-tools	status=pkg	note=perl/scripts from upstream keydet89/Tools
+lecmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+libbde-tools	status=pkg	note=C from upstream libyal/libbde (not in Fedora)
+libesedb-tools	status=fedora	rpm=libesedb
+libevt-tools	status=pkg	note=C from upstream libyal/libevt (not in Fedora)
+libevtx-tools	status=pkg	note=C from upstream libyal/libevtx (not in Fedora)
+libewf-tools	status=fedora	rpm=ewftools
+libfsapfs-tools	status=pkg	note=C from upstream libyal/libfsapfs (not in Fedora)
+libfvde-tools	status=pkg	note=C from upstream libyal/libfvde (not in Fedora)
+libhivex-bin	status=fedora	rpm=hivex
+libplist-utils	status=fedora	rpm=libplist
+libregf-tools	status=pkg	note=C from upstream libyal/libregf (not in Fedora)
+libsmali-java	status=pkg	note=java from upstream JesusFreke/smali
+libvmdk	status=pkg	note=C from upstream libyal/libvmdk (not in Fedora)
+libvshadow-tools	status=pkg	note=C from upstream libyal/libvshadow (not in Fedora)
+logontracer	status=pkg	note=python from upstream JPCERTCC/LogonTracer (needs neo4j)
+mac-apt	status=pkg	note=python from upstream ydkhatri/mac_apt
+magicrescue	status=pkg	note=C from upstream jbj/magicrescue
+metacam	status=pkg	note=C from upstream (Debian metacam)
+mftecmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+missidentify	status=pkg	note=C from upstream
+mvt	status=pkg	note=python from upstream mvt-project (pip mvt)
+myrescue	status=pkg	note=C from upstream
+nsrllookup	status=pkg	note=C++ from upstream rjhansen/nsrllookup
+page-brute	status=pkg	note=python from upstream digitalsleuth/page-brute
+pasco	status=pkg	note=C from upstream (odessa/pasco)
+pdf-parser	status=pkg	note=python from upstream Didier Stevens pdf-tools
+pdfid	status=pkg	note=python from upstream Didier Stevens pdf-tools
+pev	status=skip	note=duplicate; project renamed to readpe (same upstream)
+pff-tools	status=pkg	note=C from upstream libyal/libpff (not in Fedora)
+plaso	status=pkg	note=python from upstream log2timeline/plaso
+pst-utils	status=fedora	rpm=libpst
+python-evtx	status=pkg	note=python from upstream williballenthin/python-evtx
+python3-dfdatetime	status=pkg	note=python from upstream log2timeline/dfdatetime
+python3-dfvfs	status=pkg	note=python from upstream log2timeline/dfvfs
+python3-dfwinreg	status=pkg	note=python from upstream log2timeline/dfwinreg
+python3-distorm3	status=pkg	note=python/C from upstream gdabah/distorm
+rbcmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+readpe	status=pkg	note=C from upstream mentebinaria/readpe
+recentfilecacheparser	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+recmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+recoverdm	status=pkg	note=C from upstream
+recoverjpeg	status=pkg	note=C from upstream samueltardieu/recoverjpeg
+reglookup	status=pkg	note=C from upstream (reglookup)
+regripper	status=pkg	note=perl from upstream keydet89/RegRipper3.0
+rifiuti	status=skip	note=obsolete Foundstone tool, superseded by rifiuti2
+rifiuti2	status=pkg	note=C from upstream abelcheung/rifiuti2
+rita	status=pkg	note=go from upstream activecm/rita (needs zeek)
+rla	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+safecopy	status=pkg	note=C from upstream
+sandfly-processdecloak	status=pkg	note=C/shell from upstream sandflysecurity/sandfly-processdecloak
+sbecmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+scalpel	status=pkg	note=C from upstream sleuthkit/scalpel
+scrounge-ntfs	status=pkg	note=C from upstream
+sleuth-kit	status=fedora	rpm=sleuthkit
+sqlecmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+sqlite-carver	status=pkg	note=python from upstream digitalsleuth/sqlite-carver
+time-decode	status=pkg	note=python from upstream digitalsleuth/time_decode
+ufade	status=pkg	note=python from upstream prosch88/UFADE
+usbdeviceforensics	status=pkg	note=python from upstream digitalsleuth/usbdeviceforensics
+usnparser	status=pkg	note=python from upstream digitalsleuth/USN-Journal-Parser
+vinetto	status=pkg	note=python from upstream AtesComp/Vinetto
+vmfs-tools	status=pkg	note=C from upstream glandium/vmfs-tools
+volatility	status=skip	note=duplicate of volatility3 (same upstream)
+volatility-framework	status=skip	note=duplicate of volatility3 (same upstream)
+volatility3	status=pkg	note=python from upstream volatilityfoundation/volatility3
+windowsprefetch	status=pkg	note=python from upstream PoorBillionaire/Windows-Prefetch-Parser
+winregfs	status=pkg	note=C from upstream jbruchon/winregfs
+wxtcmd	status=pkg	note=EZTools .NET/C# build from upstream github.com/EricZimmerman
+xplico	status=pkg	note=C from upstream xplico.org
+zeek	status=pkg	note=C++ from upstream zeek/zeek (official zeek RPM repo)

@@ -1,0 +1,76 @@
+#!/bin/bash
+# crosscut-stack <stack> [up|down|status|logs|open] — stand up a multi-container
+# IR/SIEM stack on demand via rootless podman-compose, for onsite work (ingest
+# client logs, build timelines). Nothing is baked into the base image; `up`
+# pulls the images (multi-GB, first run) and `down` tears it all back down.
+#
+# A stack lives in /usr/share/crosscut/stacks/<stack>/ as:
+#   compose.yaml   - the podman-compose file (image tags pinned)
+#   stack.meta     - sourced: PORT, URL_PATH, NEEDS_MAP_COUNT, MIN_RAM_GB, CREDS, BLURB
+# ponytail: a directory convention, not a registry. Add a stack = add a dir.
+set -euo pipefail
+
+STACKS_DIR=/usr/share/crosscut/stacks
+stack=${1:?usage: crosscut-stack <stack> [up|down|status|logs|open]   (stacks: $(ls "$STACKS_DIR" 2>/dev/null | tr '\n' ' '))}
+action=${2:-up}
+dir="$STACKS_DIR/$stack"
+
+[ -d "$dir" ] || { echo "unknown stack: '$stack' (have: $(ls "$STACKS_DIR" 2>/dev/null | tr '\n' ' '))" >&2; exit 2; }
+
+# The shipped copy under /usr/share is a read-only TEMPLATE. Instantiate a
+# writable working copy in the user's home: relative bind-mounts and any config
+# generation need to write, and the operator's per-engagement data lives here and
+# persists across up/down. ponytail: copy-on-first-use, no sync machinery.
+work="${XDG_DATA_HOME:-$HOME/.local/share}/crosscut/stacks/$stack"
+if [ ! -e "$work/compose.yaml" ]; then mkdir -p "$work"; cp -r "$dir/." "$work/"; fi
+
+# meta is vendored by us (trusted), not downloaded.
+PORT=""; URL_PATH=""; SCHEME=http; NEEDS_MAP_COUNT=no; MIN_RAM_GB=2; CREDS=""; BLURB="$stack"
+[ -f "$work/stack.meta" ] && . "$work/stack.meta"
+url="${SCHEME}://localhost:${PORT}/${URL_PATH#/}"
+
+compose() { ( cd "$work" && podman-compose -p "crosscut-$stack" -f "$work/compose.yaml" "$@" ); }
+
+case "$action" in
+  down)   compose down; echo "$stack stopped."; exit 0 ;;
+  status) compose ps; exit 0 ;;
+  logs)   compose logs -f; exit 0 ;;
+  open)   { command -v xdg-open >/dev/null 2>&1 && xdg-open "$url"; } || echo "Open $url"; exit 0 ;;
+  up)     : ;;
+  *) echo "unknown action: '$action' (up|down|status|logs|open)" >&2; exit 2 ;;
+esac
+
+command -v podman-compose >/dev/null 2>&1 || { echo "podman-compose not installed" >&2; exit 1; }
+
+# RAM warning (these stacks are hungry; proceeding anyway, operator's call).
+have_gb=$(awk '/MemTotal/{printf "%d", $2/1024/1024}' /proc/meminfo 2>/dev/null || echo 0)
+[ "$have_gb" -lt "$MIN_RAM_GB" ] && echo ">> WARNING: $BLURB wants ~${MIN_RAM_GB}GB RAM; this host reports ${have_gb}GB. It may OOM."
+
+# Elasticsearch-based stacks need a high mmap count; set it (needs root, one-off).
+if [ "$NEEDS_MAP_COUNT" = yes ]; then
+  cur=$(sysctl -n vm.max_map_count 2>/dev/null || echo 0)
+  if [ "$cur" -lt 262144 ]; then
+    echo ">> $BLURB needs vm.max_map_count>=262144 (currently $cur); raising it (sudo)…"
+    sudo sysctl -w vm.max_map_count=262144 || { echo "could not set vm.max_map_count; $BLURB will likely fail to start" >&2; exit 1; }
+  fi
+fi
+
+# Optional per-stack one-time setup (e.g. config generation). Idempotent; runs
+# from the writable working copy. Ships read-only in the template, copied above.
+if [ -x "$work/pre-up" ]; then
+  echo ">> $BLURB: one-time setup…"
+  ( cd "$work" && ./pre-up ) || { echo "pre-up failed; not starting $BLURB" >&2; exit 1; }
+fi
+
+echo ">> Bringing up $BLURB (first run pulls images — multi-GB, be patient)…"
+compose up -d
+
+printf '>> Waiting for %s on %s ' "$BLURB" "$url"
+for _ in $(seq 1 180); do
+  if [ -n "$PORT" ] && (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then exec 3>&- 3<&-; printf ' ready.\n'; break; fi
+  printf '.'; sleep 2
+done
+
+[ -n "$CREDS" ] && echo ">> Login: $CREDS"
+{ command -v xdg-open >/dev/null 2>&1 && xdg-open "$url" >/dev/null 2>&1; } || echo ">> Open $url"
+echo ">> Running. Stop + remove with:  crosscut-stack $stack down"

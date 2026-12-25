@@ -1,0 +1,246 @@
+TrID	malware	https://mark0.net/soft-trid-e.html	Identifies file types using signatures	static-properties
+Magika	malware	https://google.github.io/magika	Identifies file types using ML signatures	static-properties
+Yara Rules	malware	https://github.com/Yara-Rules/rules	Community YARA ruleset for detecting capabilities and behaviors	static-properties
+Detect-It-Easy	malware	https://github.com/horsicq/Detect-It-Easy	Determines file types and examines file properties	static-properties
+ExifTool	malware	https://exiftool.org/	Reads and edits EXIF and metadata across many file types	static-properties
+DroidLysis	malware	https://github.com/cryptax/droidlysis	Static analysis of Android applications	static-properties
+msitools	malware	https://wiki.gnome.org/msitools	Inspects and extracts Windows Installer (.msi) files	static-properties
+disitool	malware	https://blog.didierstevens.com/programs/disitool/	Manipulates embedded digital signatures in PE files	static-properties
+Name-That-Hash	crypto-stego	https://github.com/HashPals/Name-That-Hash	Identifies hash types	static-properties
+Hash ID	crypto-stego	https://github.com/blackploit/hash-identifier	Identifies hash types	static-properties
+signsrch	crypto-stego	http://aluigi.altervista.org/mytoolz.htm	Finds signatures of common crypto, compression, or encoding algorithms	static-properties
+ssdeep	malware	https://ssdeep-project.github.io/ssdeep/index.html	Computes context-triggered piecewise (fuzzy) hashes	static-properties
+ClamAV	malware	https://www.clamav.net	Scans files for malware signatures	static-properties
+Hachoir	malware	https://github.com/vstinner/hachoir	Views, edits, and carves contents of binary file types	static-properties
+Sleuth Kit	forensics	https://www.sleuthkit.org/sleuthkit	Analyzes disk images and recovers files from them	static-properties
+binwalk	malware	https://github.com/ReFirmLabs/binwalk	Extracts and analyzes firmware images	static-properties
+file	malware	https://github.com/file/file	Identifies file types using magic numbers	static-properties
+bulk_extractor	forensics	https://github.com/simsong/bulk_extractor/	Extracts interesting strings and artifacts from binary data	static-properties
+thefuzz	malware	https://github.com/seatgeek/thefuzz	Fuzzy string matching in Python	static-properties
+strings.py	malware	https://blog.didierstevens.com/2020/12/19/update-strings-py-version-0-0-6/	Extracts ASCII and Unicode strings with sorting and filtering	static-properties
+file-magic.py	malware	https://blog.didierstevens.com/2018/07/11/new-tool-file-magic-py/	Identifies file types via the Python magic module	static-properties
+YARA-Forge Rules	malware	https://yarahq.github.io/	Curated YARA rules for malware family identification	static-properties
+LIEF	malware	https://lief.re	Parses PE, ELF, MachO, DEX, and other executable formats	static-properties
+Malcat Lite	reversing	https://malcat.fr	Hex editor, disassembler, and file dissector	static-properties
+7-Zip	malware	https://www.7-zip.org	Compresses and decompresses files using many algorithms	utilities
+wxHexEditor	reversing	https://sourceforge.net/projects/wxhexeditor/	Hex editor	view-edit
+Manalyze	malware	https://github.com/JusticeRage/Manalyze	Static analysis of suspicious PE files	static-properties
+PEframe	malware	https://github.com/digitalsleuth/peframe	Static analysis of PE and Office files	static-properties
+dllcharacteristics.py	malware	https://github.com/accidentalrebel/dllcharacteristics.py	Reads and sets DLL characteristics of a PE file	static-properties
+pefile	malware	https://github.com/erocarrera/pefile	Python library for analyzing PE file static properties	static-properties
+PE Tree	malware	https://github.com/blackberry/pe_tree	Examines the contents and structure of PE files	static-properties
+pedump	malware	https://github.com/zed-0xff/pedump	Extracts components such as resources from PE files	static-properties
+readpe	malware	https://github.com/mentebinaria/readpe	Analyzes PE files and extracts strings (formerly pev)	static-properties
+PortEx	malware	https://github.com/katjahahn/PortEx	Static analysis of PE files	static-properties
+bearparser	malware	https://github.com/hasherezade/bearparser/wiki	Parses PE file contents	static-properties
+debloat	malware	https://github.com/Squiblydoo/debloat	Removes junk contents from bloated Windows executables	static-properties
+pecheck.py	malware	https://blog.didierstevens.com/2020/03/15/pecheck-py-version-0-7-10/	Analyzes static properties of PE files	static-properties
+pyelftools	malware	https://github.com/eliben/pyelftools	Python library for reading ELF binaries and DWARF data	static-properties
+dnfile	malware	https://github.com/malwarefrank/dnfile	Analyzes static properties of .NET files	static-properties
+dotnetfile	malware	https://github.com/pan-unit42/dotnetfile	Analyzes static properties of .NET files	static-properties
+monodis	reversing	https://www.mono-project.com/docs/tools+libraries/tools/monodis/	Disassembles .NET assemblies and lists manifest resources	static-properties
+GoReSym	malware	https://github.com/mandiant/GoReSym	Extracts metadata and symbols from Go binaries	static-properties
+Redress	malware	https://github.com/goretk/redress	Recovers symbols and structure from stripped Go binaries	static-properties
+CyberChef	crypto-stego	https://github.com/gchq/CyberChef/	Browser app for decoding and analyzing data	static-properties
+Malchive	malware	https://github.com/MITRECND/malchive	Static analysis tools for various aspects of malicious code	static-properties
+Cobalt Strike Config Extractor	malware	https://github.com/strozfriedberg/cobaltstrike-config-extractor	Analyzes Cobalt Strike beacons	static-properties
+xortool	crypto-stego	https://github.com/hellman/xortool	Analyzes XOR-encoded data	static-properties
+DC3-MWCP	malware	https://github.com/Defense-Cyber-Crime-Center/DC3-mwcp	Parses configuration information from malware	static-properties
+unicode	crypto-stego	https://github.com/garabik/unicode	Displays Unicode character properties	static-properties
+Chepy	crypto-stego	https://github.com/securisec/chepy	Decodes and analyzes data via a CLI and Python library	static-properties
+Balbuzard	malware	https://github.com/digitalsleuth/balbuzard	Extracts and deobfuscates patterns from suspicious files	static-properties
+NoMoreXOR.py	crypto-stego	https://github.com/digitalsleuth/NoMoreXOR	Guesses a 256-byte XOR key via frequency analysis	static-properties
+unXOR	crypto-stego	https://github.com/tomchop/unxor/	Deobfuscates XOR-encoded files	static-properties
+brxor.py	crypto-stego	https://github.com/REMnux/distro/blob/master/files/brxor.py	Bruteforces XOR-encoded strings to find English words	static-properties
+xorBruteForcer.py	crypto-stego	https://eternal-todo.com/category/bruteforcer	Bruteforces an XOR-encoded file	static-properties
+strdeob.pl	malware	https://github.com/REMnux/distro/blob/master/files/strdeob.pl	Locates and decodes stack strings in executable files	static-properties
+XORStrings	crypto-stego	https://blog.didierstevens.com/2013/04/15/new-tool-xorstrings/	Searches a file for XOR-encoded strings	static-properties
+XORSearch	crypto-stego	https://blog.didierstevens.com/programs/xorsearch/	Locates and decodes strings obfuscated with common techniques	static-properties
+FLOSS	malware	https://github.com/mandiant/flare-floss	Extracts and deobfuscates strings from PE executables	static-properties
+ex_pe_xor.py	crypto-stego	https://hooked-on-mnemonics.blogspot.com/2014/04/expexorpy.html	Searches an XOR-encoded file for embedded executables	static-properties
+cs-decrypt-metadata.py	malware	https://blog.didierstevens.com/2021/11/12/update-cs-decrypt-metadata-py-version-0-0-2/	Decrypts Cobalt Strike metadata	static-properties
+base64dump.py	crypto-stego	https://blog.didierstevens.com/2020/07/03/update-base64dump-py-version-0-0-12/	Locates and decodes Base64 and other common encodings	static-properties
+xor-kpa.py	crypto-stego	https://blog.didierstevens.com/2017/06/06/update-xor-kpa-py-version-0-0-5/	Implements an XOR known-plaintext attack	static-properties
+cut-bytes.py	crypto-stego	https://blog.didierstevens.com/2015/10/14/cut-bytes-py/	Cuts out a part of a data stream	static-properties
+format-bytes.py	crypto-stego	https://blog.didierstevens.com/2020/02/17/update-format-bytes-py-version-0-0-13/	Decomposes structured binary data using format strings	static-properties
+translate.py	crypto-stego	https://blog.didierstevens.com/programs/translate/	Translates bytes according to a Python expression	static-properties
+sets.py	crypto-stego	https://blog.didierstevens.com/2017/03/05/new-tool-sets-py/	Performs set operations on lines or bytes in text files	static-properties
+1768.py	malware	https://blog.didierstevens.com/2021/05/22/update-1768-py-version-0-0-6/	Analyzes Cobalt Strike beacons	static-properties
+xorsearch.py	crypto-stego	https://blog.didierstevens.com/2020/08/23/new-tool-xorsearch-py/	Searches for XOR, ROL, ROT, and SHIFT encoded strings	static-properties
+re-search.py	malware	https://blog.didierstevens.com/2023/04/03/update-re-search-py-version-0-0-22/	Searches files with a regex library to extract IOCs	static-properties
+hex-to-bin.py	crypto-stego	https://blog.didierstevens.com/2020/04/19/update-hex-to-bin-py-version-0-0-5/	Converts hexadecimal text dumps to binary data	static-properties
+numbers-to-string.py	crypto-stego	https://blog.didierstevens.com/2020/12/12/update-numbers-to-string-py-version-0-0-11/	Translates number sequences into ASCII characters	static-properties
+cs-analyze-processdump.py	malware	https://blog.didierstevens.com/2021/11/25/new-tool-cs-analyze-processdump-py/	Analyzes Cobalt Strike beacon process dumps	static-properties
+cs-extract-key.py	malware	https://blog.didierstevens.com/2021/11/03/new-tool-cs-extract-key-py/	Extracts AES and HMAC keys from Cobalt Strike beacon memory	static-properties
+Ghidra	reversing	https://ghidra-sre.org	NSA software reverse engineering suite	static-analysis
+Cutter	reversing	https://cutter.re	Reverse engineering platform powered by Rizin	static-analysis
+Qiling	malware	https://www.qiling.io	Emulates code execution for PE files, shellcode, and more	static-analysis
+Vivisect	reversing	https://github.com/vivisect/vivisect	Statically examines and emulates binary files	static-analysis
+objdump	reversing	https://en.wikipedia.org/wiki/Objdump	Disassembles binary files	static-analysis
+radare2	reversing	https://www.radare.org/n/radare2.html	Binary analysis framework for disassembly and debugging	static-analysis
+r2decomp	reversing	https://github.com/lennyzeltser/r2decomp	Decompiles the function behind a capa match using radare2 and Ghidra	static-analysis
+AIDebug	malware	https://github.com/anpa1200/AIDebug	AI-assisted malware RE debugger with ATT&CK, YARA, and IOC output	static-analysis
+Bytehist	malware	https://www.cert.at/downloads/software/bytehist_en.html	Generates byte-usage histograms for files	static-analysis
+UPX	malware	https://upx.github.io	Packs and unpacks PE files	static-analysis
+CILantro	malware	https://github.com/jgajek/cilantro	Deobfuscates and unpacks protected .NET programs without running them	static-analysis
+Speakeasy	malware	https://github.com/mandiant/speakeasy	Emulates shellcode, Windows drivers, and Windows PE files	static-analysis
+binee	malware	https://github.com/carbonblack/binee	Emulates PE execution to analyze its I/O operations	static-analysis
+mbcscan	malware	https://github.com/accidentalrebel/mbcscan	Lists a PE file's Malware Behavior Catalog details	static-analysis
+capa	malware	https://github.com/mandiant/capa	Detects suspicious capabilities in PE files	static-analysis
+PyInstaller Extractor	malware	https://github.com/extremecoders-re/pyinstxtractor	Extracts the contents of PyInstaller executables	static-analysis
+Decompyle++	reversing	https://github.com/zrax/pycdc	Disassembles and decompiles Python bytecode	static-analysis
+pyinstxtractor-ng	malware	https://github.com/pyinstxtractor/pyinstxtractor-ng	Extracts PyInstaller executables without a matching Python version	static-analysis
+uncompyle6	reversing	https://github.com/rocky/python-uncompyle6	Cross-version Python bytecode decompiler	static-analysis
+JS Beautifier	malware	https://beautifier.io/	Reformats JavaScript to make it easier to analyze	static-analysis
+decode-vbe.py	malware	https://blog.didierstevens.com/2016/03/29/decoding-vbe/	Decodes encoded VBS (VBE) scripts	static-analysis
+AutoIt-Ripper	malware	https://github.com/nazywam/AutoIt-Ripper	Extracts AutoIt scripts embedded in PE binaries	static-analysis
+GootLoaderAutoJsDecode.py	malware	https://github.com/mandiant/gootloader	Statically deobfuscates GootLoader JScript to recover payload and C2	static-analysis
+cfr	reversing	https://www.benf.org/other/cfr/	Java decompiler that converts bytecode to readable source	static-analysis
+JD-GUI	reversing	https://java-decompiler.github.io/	Graphical tool for browsing and decompiling Java class files	static-analysis
+Java IDX Parser	malware	https://github.com/digitalsleuth/Java_IDX_Parser	Parses and analyzes Java IDX cache files	static-analysis
+Javassist	reversing	https://www.javassist.org/	Library for inspecting and modifying Java bytecode	static-analysis
+Procyon	reversing	https://github.com/mstrobel/procyon	Java decompiler that turns bytecode into source code	static-analysis
+de4dot	malware	https://github.com/0xd4d/de4dot	Removes obfuscation from and unpacks .NET programs	static-analysis
+ILSpy	reversing	https://github.com/icsharpcode/ILSpy	Decompiles .NET programs via the ilspycmd CLI	static-analysis
+JADX	reversing	https://github.com/skylot/jadx	Generates Java source code from DEX and APK files	static-analysis
+apktool	reversing	https://ibotpeaches.github.io/Apktool/	Reverse-engineers Android APK files	static-analysis
+androguard	malware	https://github.com/androguard/androguard	Examines Android files	static-analysis
+AndroidProjectCreator	reversing	https://maxkersten.nl/projects/androidprojectcreator	Converts an APK into an Android Studio project	static-analysis
+baksmali	reversing	https://bitbucket.org/JesusFreke/smali	Disassembles the dex format used by Dalvik	static-analysis
+dex2jar	reversing	https://github.com/pxb1988/dex2jar	Examines Dalvik Executable (dex) files	static-analysis
+APKiD	malware	https://github.com/rednaga/APKiD	Identifies compilers, packers, and obfuscators in APK and DEX files	static-analysis
+Frida	malware	https://frida.re	Dynamic instrumentation toolkit for tracing process behavior	dynamic-analysis
+Wine	malware	https://www.winehq.org	Compatibility layer for running Windows applications on Linux	dynamic-analysis
+r2pipe	reversing	https://rada.re/n/r2pipe.html	Library for scripting radare2 from other programs	dynamic-analysis
+x64dbg Automate MCP	malware	https://github.com/REMnux/x64dbg-skills-opencode	OpenCode commands for driving x64dbg on a remote Windows VM	dynamic-analysis
+shcode2exe	malware	https://github.com/accidentalrebel/shcode2exe	Converts 32- and 64-bit shellcode into a Windows executable	dynamic-analysis
+shellcode2exe.bat	malware	https://github.com/repnz/shellcode2exe	Converts shellcode into a Windows executable (amd64)	dynamic-analysis
+scdbg	malware	http://sandsprite.com/blogs/index.php?uid=7&pid=152	Analyzes shellcode by emulating its execution	dynamic-analysis
+runsc	malware	https://github.com/edygert/runsc	Runs shellcode to trace and analyze its execution	dynamic-analysis
+libemu	malware	https://github.com/buffer/libemu	Library for x86 code emulation and shellcode detection	dynamic-analysis
+objects.js	malware	https://github.com/REMnux/salt-states/blob/master/remnux/config/objects/objects.js	Emulates browser and PDF viewer objects for JS deobfuscation	dynamic-analysis
+STPyV8	malware	https://github.com/cloudflare/stpyv8	Python3-JavaScript interop engine	dynamic-analysis
+JStillery	malware	https://github.com/mindedsecurity/jstillery	Deobfuscates JavaScript using AST and partial evaluation	dynamic-analysis
+box-js	malware	https://github.com/CapacitorSet/box-js	Analyzes suspicious JavaScript scripts	dynamic-analysis
+SpiderMonkey	malware	https://developer.mozilla.org/en-US/docs/Mozilla/Projects/SpiderMonkey	Mozilla standalone engine for executing and deobfuscating JavaScript	dynamic-analysis
+Rhino Debugger	malware	https://developer.mozilla.org/en-US/docs/Mozilla/Projects/Rhino/Debugger	GUI JavaScript debugger	dynamic-analysis
+PowerShell Core	malware	https://github.com/powershell/powershell	Runs PowerShell scripts and commands	dynamic-analysis
+SpiderMonkey (Patched)	malware	https://blog.didierstevens.com/2018/04/19/update-patched-spidermonkey/	Patched SpiderMonkey for executing and deobfuscating JavaScript	dynamic-analysis
+JavaScript Deobfuscator	malware	https://github.com/ben-sb/javascript-deobfuscator	Removes common JS obfuscation such as string arrays and proxy functions	dynamic-analysis
+Webcrack	malware	https://github.com/j4k0xb/webcrack	Deobfuscates, unminifies, and unpacks bundled JavaScript	dynamic-analysis
+js_unshroud	malware	https://github.com/edygert/js_unshroud	Deobfuscates JavaScript behavior in a headless browser	dynamic-analysis
+GDB	malware	https://www.sourceware.org/gdb/	GNU multi-language debugger	dynamic-analysis
+edb	malware	https://github.com/eteran/edb-debugger	Debugger suited to ELF files	dynamic-analysis
+ltrace	malware	https://ltrace.org	Traces library calls and signals	dynamic-analysis
+strace	malware	https://strace.io	Traces a process's system calls and signals	dynamic-analysis
+Volatility Framework	forensics	https://github.com/volatilityfoundation/volatility3	Memory forensics framework for analyzing memory images	memory-forensics
+AESKeyFinder	crypto-stego	https://citp.princeton.edu/our-work/memory/	Finds 128-bit and 256-bit AES keys in a memory image	memory-forensics
+RSAKeyFinder	crypto-stego	https://citp.princeton.edu/our-work/memory/	Finds BER-encoded RSA private keys in a memory image	memory-forensics
+Burp Suite Community Edition	web	https://portswigger.net	Web proxy for investigating website interactions	network
+Network Miner Free Edition	sniff-spoof	https://www.netresec.com/	Examines network traffic and carves PCAP capture files	network
+PolarProxy	sniff-spoof	https://www.netresec.com/	Intercepts and decrypts TLS traffic	network
+mitmproxy	web	https://mitmproxy.org/	Web proxy for investigating website interactions	network
+tshark	sniff-spoof	https://www.wireshark.org	Console sniffer for capturing and analyzing network traffic	network
+wireshark	sniff-spoof	https://www.wireshark.org	Sniffer for capturing and analyzing network traffic	network
+tcpdump	sniff-spoof	https://www.tcpdump.org/	Command-line sniffer for capturing and analyzing traffic	network
+ngrep	sniff-spoof	https://github.com/jpr5/ngrep/	Searches for patterns in network traffic	network
+tcpxtract	sniff-spoof	http://tcpxtract.sourceforge.net/	Extracts files from network traffic	network
+tcpflow	sniff-spoof	https://downloads.digitalcorpora.org/downloads/tcpflow/	Analyzes the flow of network traffic	network
+tcpick	sniff-spoof	http://tcpick.sourceforge.net	Command-line sniffer for capturing and analyzing traffic	network
+cs-parse-traffic.py	malware	https://blog.didierstevens.com/2021/11/29/new-tool-cs-parse-traffic-py/	Decrypts and parses Cobalt Strike beacon network traffic	network
+monitor-network	sniff-spoof	https://github.com/REMnux/distro/blob/master/files/monitor-network	Monitors the first active interface with tshark	network
+Unfurl	malware	https://github.com/obsidianforensics/unfurl	Decodes and breaks down data from a URL	network
+thug	malware	https://github.com/buffer/thug	Low-interaction honeyclient for examining suspicious websites	network
+netcat	malware	https://nc110.sourceforge.io/	Reads and writes data across network connections	network
+tor	privacy	https://www.torproject.org	Routes traffic through anonymizing nodes to obscure its origin	network
+Anomy	privacy	https://github.com/izm1chael/Anomy	Routes wget, ssh, sftp, ftp, and telnet through Tor	network
+EPIC IRC Client	malware	https://www.epicsol.org/	IRC client for examining IRC activity	network
+GNU Wget	malware	https://www.gnu.org/software/wget/	Command-line HTTP, HTTPS, and FTP client	network
+cURL	malware	https://curl.se	Command-line client for HTTP, HTTPS, FTP, IMAP, and more	network
+zbarimg	malware	https://github.com/mchehab/zbar	Decodes QR codes and barcodes from image files	network
+fakedns	malware	https://github.com/SocialExploits/fakedns/blob/main/fakedns.py	Responds to DNS queries with a specified IP address	network
+dnsresolver.py	malware	https://blog.didierstevens.com/2021/07/15/new-tool-dnsresolver-py/	DNS resolver for dynamic analysis with wildcard support	network
+fakemail	malware	https://hg.sr.ht/~olly/fakemail	Fake SMTP server that intercepts and examines email activity	network
+accept-all-ips	malware	https://github.com/REMnux/distro/blob/master/files/accept-all-ips	Accepts connections to all IPs and redirects to matching local ports	network
+Nginx	malware	https://nginx.org	Web server used to emulate services for malware	network
+inspircd 3	malware	https://www.inspircd.org/	IRC server for examining IRC activity	network
+INetSim	malware	https://www.inetsim.org/	Emulates common network services to interact with malware	network
+FakeNet-NG	malware	https://github.com/mandiant/flare-fakenet-ng	Emulates common network services to interact with malware	network
+ProcDOT	malware	https://www.procdot.com	Visualizes and examines Process Monitor output	system-interactions
+sandfly-processdecloak	forensics	https://github.com/sandflysecurity/sandfly-processdecloak	Finds hidden processes on the local Linux system	system-interactions
+Unhide	forensics	http://www.unhide-forensics.info	Finds hidden processes or connections on the local Linux system	system-interactions
+ProcmonMCP	malware	https://github.com/JameZUK/ProcmonMCP	MCP server for analyzing Process Monitor XML captures	system-interactions
+Tesseract OCR	malware	https://github.com/tesseract-ocr/tesseract	Extracts text from document images using OCR	documents
+pdftk-java	malware	https://gitlab.com/pdftk-java/pdftk	Edits, creates, and examines PDF files	documents
+pdfresurrect	malware	https://github.com/enferex/pdfresurrect	Recovers earlier versions of content from PDF files	documents
+qpdf	malware	http://qpdf.sourceforge.net/	Merges, converts, and transforms PDF files	documents
+peepdf-3	malware	https://github.com/digitalsleuth/peepdf-3	Examines the individual elements of a PDF file	documents
+pdftool.py	malware	https://blog.didierstevens.com/2021/01/31/new-tool-pdftool-py/	Identifies incremental updates in a PDF document	documents
+pdfid.py	malware	https://blog.didierstevens.com/programs/pdf-tools/	Flags suspicious elements in a PDF file	documents
+pdf-parser.py	malware	https://blog.didierstevens.com/programs/pdf-tools/	Examines the individual elements of a PDF file	documents
+Origamindee	malware	https://github.com/mindee/origamindee	Parses, modifies, and generates PDF files	documents
+mutool	malware	https://mupdf.com	Examines, converts, and manipulates PDFs	documents
+SSView	malware	https://www.mitec.cz/mssv.html	Viewer for OLE2 Structured Storage files	documents
+msoffcrypto-tool	malware	https://github.com/nolze/msoffcrypto-tool	Decrypts Office files using a password or key material	documents
+pcodedmp	malware	https://github.com/bontchev/pcodedmp	Disassembles VBA p-code	documents
+pcode2code	malware	https://github.com/Big5-sec/pcode2code	Decompiles VBA macro p-code from Office documents	documents
+oletools	malware	https://www.decalage.info/python/oletools	Suite for analyzing OLE2 documents and macros	documents
+EvilClippy	malware	https://github.com/outflanknl/EvilClippy	Modifies Office documents, including removing VBA passwords	documents
+XLMMacroDeobfuscator	malware	https://github.com/DissectMalware/XLMMacroDeobfuscator	Deobfuscates Excel 4.0 (XLM) macros	documents
+libolecf	malware	https://github.com/libyal/libolecf	Library and utilities for OLE2 compound documents	documents
+msoffice-crypt	malware	https://github.com/herumi/msoffice	Encrypts and decrypts OOXML Office documents	documents
+olefile	malware	https://github.com/decalage2/olefile	Python package for parsing, reading, and writing OLE2 files	documents
+msoffcrypto-crack.py	passwords	https://blog.didierstevens.com/2018/12/31/new-tool-msoffcrypto-crack-py/	Recovers the password of an encrypted Office document	documents
+oledump.py	malware	https://blog.didierstevens.com/programs/oledump-py/	Analyzes OLE2 Structured Storage files	documents
+rtfdump.py	malware	https://blog.didierstevens.com/2018/12/10/update-rtfdump-py-version-0-0-9/	Analyzes suspicious RTF files	documents
+zipdump.py	malware	https://blog.didierstevens.com/2020/07/27/update-zipdump-py-version-0-0-20/	Analyzes zip-compressed files	documents
+xmldump.py	malware	https://blog.didierstevens.com/2017/12/18/new-tool-xmldump-py/	Extracts contents of XML files, including OOXML documents	documents
+onedump.py	malware	https://blog.didierstevens.com/2023/01/22/new-tool-onedump-py/	Extracts and analyzes embedded files from OneNote documents	documents
+msg-extractor	malware	https://github.com/TeamMsgExtractor/msg-extractor	Extracts emails and attachments from MSG files	documents
+msgconvert	malware	https://www.matijs.net/software/msgconv/	Converts MSG files to MBOX files	documents
+mail-parser	malware	https://github.com/SpamScope/mail-parser	Parses raw SMTP and MSG messages into a structured object	documents
+emldump.py	malware	https://blog.didierstevens.com/2020/11/29/update-emldump-py-version-0-0-11/	Parses and analyzes EML files	documents
+OpenCode	malware	https://opencode.ai	Open-source AI coding agent for the terminal	ai
+REMnux MCP Server	malware	https://github.com/REMnux/remnux-mcp-server	MCP server for using the REMnux toolkit through AI assistants	ai
+GhidrAssistMCP	reversing	https://github.com/jtang613/GhidrAssistMCP	MCP server for AI-assisted reverse engineering in Ghidra	ai
+r2mcp	reversing	https://github.com/radareorg/radare2-mcp	MCP server for driving radare2 analysis and decompilation	ai
+dissect	forensics	https://github.com/fox-it/dissect	DFIR framework and toolset for forensics and incident response	data
+time-decode	forensics	https://github.com/digitalsleuth/time_decode	Decodes and encodes date and timestamp values	data
+malwoverview	malware	https://github.com/alexandreborges/malwoverview	Queries public malware repositories such as VirusTotal	data
+ipwhois	recon	https://github.com/secynic/ipwhois	Retrieves and parses WHOIS data for IP addresses	data
+pdnstool	recon	https://github.com/chrislee35/passivedns-client	Queries passive DNS databases for DNS records	data
+DeXRAY	forensics	https://www.hexacorn.com/blog/category/software-releases/dexray/	Extracts and decodes data from antivirus quarantine files	data
+virustotal-submit	malware	https://blog.didierstevens.com/programs/virustotal-tools/	Submits files to VirusTotal	data
+virustotal-search	malware	https://blog.didierstevens.com/programs/virustotal-tools/	Searches VirusTotal for file hashes	data
+Scalpel	forensics	https://github.com/sleuthkit/scalpel	Carves contents such as partitions out of binary files	data
+nsrllookup	forensics	https://github.com/rjhansen/nsrllookup	Looks up MD5 hashes in the NIST National Software Reference Library	data
+Yara	malware	https://virustotal.github.io/yara/	Identifies and classifies malware samples using YARA rules	data
+ioc_parser	malware	https://github.com/buffer/ioc_parser	Extracts IOCs from security report PDFs	data
+dnslib	malware	https://github.com/paulc/dnslib	Python library for encoding and decoding DNS wire-format packets	data
+YARA-X	malware	https://github.com/VirusTotal/yara-x	Rust-based next generation of YARA for scanning files with rules	data
+etl-parser	forensics	https://github.com/airbus-cert/etl-parser	Parses Windows Event Trace Log (ETL) files	data
+feh	malware	https://feh.finalrewind.org	Image viewer	view-edit
+Evince	malware	https://wiki.gnome.org/Apps/Evince	Document viewer for PDF and other formats	view-edit
+dos2unix	malware	https://waterlan.home.xs4all.nl/dos2unix.html	Converts line endings between Windows and Unix formats	view-edit
+VBinDiff	reversing	https://www.cjmweb.net/vbindiff/	Compares binary files	view-edit
+SciTE	malware	https://www.scintilla.org/SciTE.html	Text file editor	view-edit
+ImageMagick	malware	https://imagemagick.org/	Views and manipulates images and related files	view-edit
+Visual Studio Code	malware	https://code.visualstudio.com/	Source code editor	view-edit
+Mermaid Viewer	reporting	https://mermaid.js.org/	Renders Mermaid diagrams locally in a browser	view-edit
+REMnux Installer	malware	https://github.com/REMnux/distro/blob/master/files/remnux-installer.sh	Installs and updates the REMnux distro	utilities
+myip	malware	https://github.com/REMnux/distro/blob/master/files/myip	Shows the IP address of the default network interface	utilities
+texteditor.py	malware	https://blog.didierstevens.com/2021/07/05/new-tool-texteditor-py/	Edits text files from the command line with search-and-replace	utilities
+sortcanon.py	malware	https://blog.didierstevens.com/2022/06/18/new-tool-sortcanon-py/	Sorts text files using built-in canonicalization functions	utilities
+OpenSSH	malware	https://www.openssh.com	Starts and accepts SSH and SFTP connections	utilities
+Firefox	malware	https://www.mozilla.org/firefox/	Web browser	utilities
+Info-ZIP	malware	http://infozip.sourceforge.net	Compresses and decompresses zip archives	utilities
+cabextract	malware	https://www.cabextract.org.uk	Extracts Microsoft cabinet (cab) files	utilities
+nasm	reversing	https://www.nasm.us	x86-64 assembler	utilities
+SQLite	malware	http://www.sqlite.org	Manages and queries SQL database files	utilities
+unrar-free	malware	https://www.rarlab.com	Decompresses archives using a variety of algorithms	utilities
+RAR	malware	https://www.rarlab.com	Compresses and decompresses RAR archives (amd64)	utilities
+Docker	malware	https://www.docker.com	Runs and manages containers	utilities
+Nautilus	malware	https://gitlab.gnome.org/GNOME/nautilus	Graphical file manager	utilities
+myjson-filter.py	malware	https://blog.didierstevens.com/2022/04/09/new-tool-myjson-filter-py/	Filters JSON output from Didier Stevens tools	utilities
+sshpass	malware	https://sourceforge.net/projects/sshpass/	Supplies a password to SSH non-interactively	utilities
+restrict-egress	malware	https://github.com/REMnux/distro/blob/master/files/restrict-egress	Restricts outbound traffic to an nftables default-deny allowlist	utilities

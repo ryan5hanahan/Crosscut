@@ -1,0 +1,30 @@
+# crosscut elastic stack — single-node ES + Kibana for ad-hoc onsite IR log ingestion.
+# Pinned: elasticsearch/kibana 9.6.0 (current stable, looked up 2026-12-24). Never :latest.
+# Security is OFF (xpack.security.enabled=false) — throwaway local analysis only, keep on a trusted network.
+services:
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.6.0
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    volumes:
+      - esdata:/usr/share/elasticsearch/data
+    ports:
+      - "9200:9200"   # optional; Kibana reaches ES over the compose network regardless
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:9.6.0
+    environment:
+      - ELASTICSEARCH_HOSTS=http://elasticsearch:9200
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+
+volumes:
+  esdata:

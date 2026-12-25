@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Optional Tools & Features
+GenericName=Extras Installer
+Comment=Install optional and licence-restricted tools and datasets on demand
+Exec=crosscut-extras-gui
+TryExec=yad
+Icon=crosscut
+Terminal=false
+Categories=System;Security;PackageManager;
+Keywords=extras;install;optional;licence;license;burp;metasploit;nessus;wordlists;seclists;rainbow;tables;

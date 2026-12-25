@@ -1,0 +1,32 @@
+# crosscut build environment [T0.2]. Everything that builds RPMs, repos and
+# images runs here so the host OS never matters [N1]. Arch is selected by the
+# caller via `podman build --arch=…`; package names that differ per arch are
+# resolved below. Verified against Fedora 45 repos on 2026-12-22.
+ARG FEDORA_BASE=registry.fedoraproject.org/fedora:45
+FROM ${FEDORA_BASE}
+
+# Pin by digest for releases: set FEDORA_BASE_DIGEST_<ARCH> in
+# build/inputs/target.env and pass it as FEDORA_BASE. Keep this layer minimal.
+#   kiwi CLI: python3-kiwi ships only /usr/bin/kiwi-ng-3; the stable `kiwi-ng`
+#   entrypoint comes from kiwi-cli. Install both. (There is no 'kiwi' package.)
+#   Firmware + qemu system emulator package names differ per arch:
+#     aarch64 -> edk2-aarch64 + qemu-system-aarch64-core
+#     x86_64  -> edk2-ovmf     + qemu-system-x86-core
+RUN set -eux; \
+    common="mock rpm-build rpmdevtools rpmlint createrepo_c dnf-plugins-core \
+            python3-kiwi kiwi-cli kiwi-systemdeps ShellCheck desktop-file-utils git-core make qemu-img"; \
+    case "$(rpm -E %{_arch})" in \
+      aarch64) extra="edk2-aarch64 qemu-system-aarch64-core" ;; \
+      x86_64)  extra="edk2-ovmf qemu-system-x86-core" ;; \
+      *) echo "unsupported builder arch: $(rpm -E %{_arch})" >&2; exit 1 ;; \
+    esac; \
+    dnf -y --setopt=install_weak_deps=False install $common $extra; \
+    dnf clean all
+
+# mock needs a non-root builder in the 'mock' group; callers bind-mount at /src.
+# The host grants loop/kvm access via --privileged only to the image worker.
+RUN useradd -m -G mock builder
+WORKDIR /src
+
+# Smoke the toolchain at build time so a broken image fails here, not mid-build.
+RUN kiwi-ng --version && mock --version && createrepo_c --version && rpmbuild --version

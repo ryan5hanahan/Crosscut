@@ -1,0 +1,7 @@
+PORT=443
+URL_PATH=
+SCHEME=https
+NEEDS_MAP_COUNT=yes
+MIN_RAM_GB=6
+CREDS="admin / SecretPassword"
+BLURB="Wazuh"

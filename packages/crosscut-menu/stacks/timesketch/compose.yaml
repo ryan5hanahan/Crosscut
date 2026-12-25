@@ -1,0 +1,151 @@
+# crosscut stack: Timesketch (+ Plaso) forensic timeline platform — single-node, onsite IR
+# Based on the OFFICIAL upstream deployment: google/timesketch docker/release
+# (docker-compose.yml + config.env + contrib/deploy_timesketch.sh), trimmed to the
+# 5 services an onsite IR node needs. Dropped from upstream: nginx (we publish 5000
+# directly), otel-collector + jaeger (telemetry profile), legacy-ui/v3-ui profiles.
+#
+# Pinned tags verified 2026-12-24 against upstream docker/release/config.env @20261014:
+#   timesketch : us-docker.pkg.dev/osdfir-registry/timesketch/timesketch:20261014
+#   opensearch : opensearchproject/opensearch:2.19.5
+#   postgres   : postgres:13.0-alpine
+#   redis      : redis:7.2.11-alpine
+# (never :latest)
+#
+# -------------------------------------------------------------------------------------
+# ONE-TIME CONFIG GENERATION  (REQUIRED before first `up`)
+# -------------------------------------------------------------------------------------
+# NOTE: crosscut-stack runs this automatically via the `pre-up` hook in this dir.
+# The manual steps below are for reference / running compose without crosscut-stack.
+# Timesketch has NO env-var fallback for its DB / OpenSearch / Redis connections — it
+# reads /etc/timesketch/timesketch.conf. We bind-mount ./etc/timesketch (next to this
+# file) for that config and persist all DATA in named volumes. Generate the config once,
+# from the SAME release ref as the image (reproducible), replicating the upstream
+# deploy_timesketch.sh seds. Run this in the stack dir (the dir holding this compose):
+#
+#   REF=20261014
+#   BASE="https://raw.githubusercontent.com/google/timesketch/${REF}"
+#   mkdir -p etc/timesketch/sigma/rules
+#   for f in timesketch.conf tags.yaml plaso.mappings generic.mappings \
+#            regex_features.yaml winevt_features.yaml ontology.yaml \
+#            intelligence_tag_metadata.yaml sigma_config.yaml plaso_formatters.yaml \
+#            context_links.yaml; do
+#     curl -sSL "$BASE/data/$f" -o "etc/timesketch/$f"
+#   done
+#   curl -sSL "$BASE/data/sigma/rules/lnx_susp_zmap.yml" -o etc/timesketch/sigma/rules/lnx_susp_zmap.yml
+#   SECRET_KEY="$(< /dev/urandom tr -dc A-Za-z0-9 | head -c 32)"
+#   # POSTGRES_PASSWORD below MUST match the postgres service env in this compose:
+#   PGPW="timesketch-crosscut"
+#   C=etc/timesketch/timesketch.conf
+#   sed -i.bak 's#SECRET_KEY = "<KEY_GOES_HERE>"#SECRET_KEY = "'"$SECRET_KEY"'"#' "$C"
+#   sed -i.bak 's#postgresql://<USERNAME>:<PASSWORD>@localhost#postgresql://timesketch:'"$PGPW"'@postgres:5432#' "$C"
+#   sed -i.bak 's#^UPLOAD_ENABLED = False#UPLOAD_ENABLED = True#' "$C"
+#   sed -i.bak 's#^UPLOAD_FOLDER = "/tmp"#UPLOAD_FOLDER = "/usr/share/timesketch/upload"#' "$C"
+#   sed -i.bak 's#^CELERY_BROKER_URL =.*#CELERY_BROKER_URL = "redis://redis:6379"#' "$C"
+#   sed -i.bak 's#^CELERY_RESULT_BACKEND =.*#CELERY_RESULT_BACKEND = "redis://redis:6379"#' "$C"
+#   rm -f "$C.bak"
+# (OPENSEARCH_HOSTS already defaults to host "opensearch" port 9200 — our service name —
+#  so no edit is needed. macOS note: on BSD sed the -i.bak form above is already correct.)
+#
+# -------------------------------------------------------------------------------------
+# FIRST ADMIN USER  (Timesketch has NO default login — you must create one after `up`)
+# -------------------------------------------------------------------------------------
+#   podman exec -it timesketch-web tsctl create-user admin
+# (prompts for a password; this is the Web UI login. See stack.meta CREDS.)
+# -------------------------------------------------------------------------------------
+
+x-timesketch-deps: &timesketch-deps
+  depends_on:
+    opensearch:
+      condition: service_healthy
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+
+services:
+  opensearch:
+    container_name: opensearch
+    image: opensearchproject/opensearch:2.19.5
+    restart: always
+    environment:
+      - TAKE_FILE_OWNERSHIP=1
+      - discovery.type=single-node
+      - DISABLE_INSTALL_DEMO_CONFIG=true
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms2g -Xmx2g  # RAM/2 rule; MIN_RAM_GB=4 → 2g
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - os-data:/usr/share/opensearch/data/
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=50s"]
+      interval: 10s
+      timeout: 10s
+      retries: 5
+
+  postgres:
+    container_name: postgres
+    image: postgres:13.0-alpine
+    restart: always
+    environment:
+      - POSTGRES_USER=timesketch
+      - POSTGRES_PASSWORD=timesketch-crosscut  # must match DB URL in timesketch.conf
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U timesketch -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    container_name: redis
+    image: redis:7.2.11-alpine
+    command: "redis-server"
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  timesketch-web:
+    container_name: timesketch-web
+    image: us-docker.pkg.dev/osdfir-registry/timesketch/timesketch:20261014
+    restart: always
+    command: timesketch-web
+    environment:
+      - NUM_WSGI_WORKERS=4
+      - WSGI_WORKER_CLASS=gthread
+      - NUM_WSGI_THREADS=4
+    ports:
+      - "5000:5000"   # Web UI (gunicorn binds 0.0.0.0:5000 inside the container)
+    volumes:
+      - ./etc/timesketch:/etc/timesketch/
+      - ts-upload:/usr/share/timesketch/upload/
+      - ts-logs:/var/log/timesketch/
+    <<: *timesketch-deps
+
+  timesketch-worker:
+    container_name: timesketch-worker
+    image: us-docker.pkg.dev/osdfir-registry/timesketch/timesketch:20261014
+    restart: always
+    command: timesketch-worker
+    environment:
+      - WORKER_LOG_LEVEL=info
+    volumes:
+      - ./etc/timesketch:/etc/timesketch/
+      - ts-upload:/usr/share/timesketch/upload/
+      - ts-logs:/var/log/timesketch/
+    <<: *timesketch-deps
+
+volumes:
+  os-data:
+  pg-data:
+  ts-upload:
+  ts-logs:

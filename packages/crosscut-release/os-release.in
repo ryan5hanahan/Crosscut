@@ -1,0 +1,10 @@
+NAME="crosscut"
+VERSION="@VERSION@ (crosscut)"
+ID=crosscut
+ID_LIKE=fedora
+VERSION_ID=@VERSION@
+VERSION_CODENAME=crosscut
+PRETTY_NAME="crosscut @VERSION@ (crosscut)"
+ANSI_COLOR="0;36"
+LOGO=crosscut
+CPE_NAME="cpe:/o:crosscut:crosscut:@VERSION@"

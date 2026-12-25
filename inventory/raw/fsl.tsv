@@ -1,0 +1,135 @@
+ArpON	sniff-spoof	http://arpon.sourceforge.net/	ARP handler inspection	security-lab
+afftools	forensics	https://github.com/sshock/AFFLIBv3	Utilities for afflib	security-lab
+aide	malware	https://github.com/aide/aide	Intrusion detection environment	security-lab
+aircrack-ng	wireless	https://github.com/aircrack-ng/aircrack-ng	Tools for auditing 802.11 (wireless) networks	security-lab
+argus	sniff-spoof	http://qosient.com/argus	Network transaction audit tool	security-lab
+argus-clients	sniff-spoof	http://qosient.com/argus	Client tools for argus network audit	security-lab
+arp-scan	recon	https://github.com/royhills/arp-scan	Scanning and fingerprinting tool	security-lab
+binwalk	reversing	https://github.com/ReFirmLabs/binwalk	Firmware analysis tool	security-lab
+bkhive	passwords	http://ophcrack.sourceforge.net/	Dump the syskey bootkey from a Windows system hive	security-lab
+bmon	sniff-spoof	https://github.com/tgraf/bmon	Bandwidth monitor and rate estimator	security-lab
+chkrootkit	malware	http://www.chkrootkit.org	Tool to locally check for signs of a rootkit	security-lab
+cowpatty	wireless	https://www.willhackforsushi.com/?page_id=50	WPA password cracker	security-lab
+dc3dd	forensics	http://sourceforge.net/projects/dc3dd/	Patched version of GNU dd for use in computer forensics	security-lab
+dcfldd	forensics	https://github.com/resurrecting-open-source-projects/dcfldd	Improved dd, useful for forensics and security	security-lab
+ddrescue	forensics	http://www.gnu.org/software/ddrescue/ddrescue.html	Data recovery tool trying hard to rescue data in case of read errors	security-lab
+default-editor	reporting	https://www.nano-editor.org	Metapackage for DNF group	security-lab
+dislocker	forensics	https://github.com/Aorimn/dislocker	Utility to access BitLocker encrypted volumes	security-lab
+dnsenum	recon	https://github.com/SparrowOchon/dnsenum2	A tool to enumerate DNS info about domains	security-lab
+dnsmap	recon	https://github.com/resurrecting-open-source-projects/dnsmap	Sub-domains bruteforcer	security-lab
+dnstop	sniff-spoof	http://dns.measurement-factory.com/tools/dnstop/	Displays information about DNS traffic on your network	security-lab
+dnstracer	recon	http://www.mavetju.org/unix/dnstracer.php	Trace DNS queries to the source	security-lab
+dsniff	sniff-spoof	https://www.monkey.org/~dugsong/dsniff/	Tools for network auditing and penetration testing	security-lab
+etherape	sniff-spoof	http://etherape.sourceforge.net/	Graphical network monitor for Unix	security-lab
+ettercap	sniff-spoof	http://ettercap.sourceforge.net	Network traffic sniffer/analyser, NCURSES interface version	security-lab
+ewftools	forensics	http://sourceforge.net/projects/libewf/	Utilities for the Expert Witness Compression Format (EWF)	security-lab
+extundelete	forensics	https://extundelete.sourceforge.net/	Utility to recover deleted files from ext3 and ext4 filesystem	security-lab
+firewalk	recon	http://www.packetfactory.net/projects/firewalk/	Active reconnaissance network security tool	security-lab
+flawfinder	vuln	http://www.dwheeler.com/flawfinder/	Examines C/C++ source code for security flaws	security-lab
+foremost	forensics	http://foremost.sf.net	Recover files by "carving" them from a raw disk	security-lab
+fpdns	recon	https://github.com/kirei/fpdns	Fingerprint DNS servers	security-lab
+fping	recon	https://www.fping.org/	Scriptable, parallelized ping-like utility	security-lab
+goaccess	web	https://goaccess.io/	Real-time web log analyzer and interactive viewer	security-lab
+gparted	forensics	https://gparted.org	Gnome Partition Editor	security-lab
+hexedit	reversing	http://rigaux.org/hexedit.html	A hexadecimal file viewer and editor	security-lab
+hfsutils	forensics	http://www.mars.org/home/rob/proj/hfs/	Tools for reading and writing Macintosh HFS volumes	security-lab
+hping3	sniff-spoof	http://www.hping.org/	TCP/IP stack auditing and much more	security-lab
+htop	forensics	https://htop.dev/	Interactive process viewer	security-lab
+httpd-tools	web	https://httpd.apache.org/	Tools for use with the Apache HTTP Server	security-lab
+httpie	web	https://httpie.org/	A Curl-like tool for humans	security-lab
+httping	web	https://github.com/folkertvanheusden/HTTPing/	Ping alike tool for http requests	security-lab
+httpry	sniff-spoof	http://dumpsterventures.com/jason/httpry/	A specialized packet sniffer designed for displaying and logging HTTP traffic	security-lab
+httrack	web	https://github.com/xroche/httrack/	Website copier and offline browser	security-lab
+hunt	sniff-spoof	http://lin.fsid.cvut.cz/~kra/index.html	Tool for demonstrating well known weaknesses in the TCP/IP protocol suite	security-lab
+hydra	passwords	https://github.com/vanhauser-thc/thc-hydra	Very fast network log-on cracker	security-lab
+iftop	sniff-spoof	http://www.ex-parrot.com/~pdw/iftop/	Command line tool that displays bandwidth usage on an interface	security-lab
+inxi	hardware	https://smxi.org/docs/inxi.htm	A full featured system information script	security-lab
+iperf	sniff-spoof	http://sourceforge.net/projects/iperf2	Measurement tool for TCP/UDP bandwidth performance	security-lab
+iptraf-ng	sniff-spoof	https://github.com/iptraf-ng/iptraf-ng/	A console-based network monitoring utility	security-lab
+irssi	privacy	http://irssi.org/	Modular text mode IRC client with Perl scripting	security-lab
+john	passwords	https://www.openwall.com/john	John the Ripper password cracker	security-lab
+kismet	wireless	http://www.kismetwireless.net/	WLAN detector, sniffer and IDS	security-lab
+lbd	recon	https://github.com/craig/ge.mine.nu/tree/master/lbd	A DNS/HTTP load balancing detector	security-lab
+lnav	forensics	http://lnav.org	Curses-based tool for viewing and analyzing log files	security-lab
+lynis	vuln	https://cisofy.com/lynis/	Security and system auditing tool	security-lab
+macchanger	sniff-spoof	https://github.com/alobbs/macchanger	An utility for viewing/manipulating the MAC address of network interfaces	security-lab
+masscan	recon	https://github.com/robertdavidgraham/masscan	This is an Internet-scale port scanner	security-lab
+mcabber	privacy	https://mcabber.com	Console Jabber instant messaging client	security-lab
+medusa	passwords	http://www.foofus.net/jmk/medusa/medusa.html	Speedy, parallel, and modular, login brute-forcer	security-lab
+mtr	recon	https://www.bitwizard.nl/mtr/	Network diagnostic tool combining 'traceroute' and 'ping'	security-lab
+mutt	privacy	http://www.mutt.org	A text mode mail user agent	security-lab
+ncrack	passwords	http://nmap.org/ncrack/	A high-speed network auth cracking tool	security-lab
+nebula	privacy	https://github.com/slackhq/nebula	A scalable overlay networking tool with a focus on performance, simplicity and security	security-lab
+net-snmp	recon	http://net-snmp.sourceforge.net/	A collection of SNMP protocol tools and libraries	security-lab
+net-snmp-utils	recon	http://net-snmp.sourceforge.net/	Network management utilities using SNMP, from the NET-SNMP project	security-lab
+nethogs	sniff-spoof	https://github.com/raboof/nethogs/	A tool resembling top for network traffic	security-lab
+netsed	sniff-spoof	http://silicone.homelinux.org/projects/netsed/	Tool to modify network packets	security-lab
+netsniff-ng	sniff-spoof	http://netsniff-ng.org/	Packet sniffing beast	security-lab
+nfswatch	sniff-spoof	http://nfswatch.sourceforge.net	An NFS traffic monitoring tool	security-lab
+ngrep	sniff-spoof	https://github.com/jpr5/ngrep	Network layer grep tool	security-lab
+nicstat	sniff-spoof	http://sourceforge.net/projects/nicstat	CLI utility that prints out network statistics for all network interface	security-lab
+nload	sniff-spoof	http://www.roland-riegel.de/nload/	A tool can monitor network traffic and bandwidth usage in real time	security-lab
+nmap	recon	http://nmap.org/	Network exploration tool and security scanner	security-lab
+nmap-ncat	recon	http://nmap.org/	Nmap's Netcat replacement	security-lab
+nmbscan	recon	http://nmbscan.g76r.eu/	NMB/SMB network scanner	security-lab
+ntfs-3g	forensics	https://github.com/tuxera/ntfs-3g	Linux NTFS userspace driver	security-lab
+ntfsprogs	forensics	https://github.com/tuxera/ntfs-3g	NTFS filesystem libraries and utilities	security-lab
+ntpsec	forensics	https://www.ntpsec.org/	NTP daemon and utilities	security-lab
+nwipe	forensics	https://github.com/martijnvanbrummelen/nwipe	Securely erase disks using a variety of recognized methods	security-lab
+onesixtyone	recon	https://github.com/trailofbits/onesixtyone/	Fast SNMP scanner	security-lab
+openscap-scanner	vuln	http://www.open-scap.org/	OpenSCAP Scanner Tool (oscap)	security-lab
+openssh	privacy	http://www.openssh.com/portable.html	An open source implementation of SSH protocol version 2	security-lab
+ophcrack	passwords	https://ophcrack.sourceforge.io	Free Windows password cracker based on rainbow tables	security-lab
+p0f	recon	http://lcamtuf.coredump.cx/p0f.shtml	Versatile passive OS fingerprinting tool	security-lab
+packETH	sniff-spoof	https://github.com/jemcek/packETH	A GUI packet generator tool	security-lab
+pcapdiff	sniff-spoof	http://www.eff.org/testyourisp/pcapdiff/	Compares packet captures, detects forged, dropped or mangled packets	security-lab
+pcp-system-tools	forensics	https://pcp.io	Performance Co-Pilot (PCP) System and Monitoring Tools	security-lab
+pdfcrack	passwords	http://pdfcrack.sourceforge.net/	A Password Recovery Tool for PDF files	security-lab
+powertop	hardware	http://01.org/powertop/	Power consumption monitor	security-lab
+proxychains-ng	privacy	https://github.com/rofl0r/proxychains-ng	Redirect connections through proxy servers	security-lab
+psad	vuln	https://www.cipherdyne.org/psad/	Port Scan Attack Detector (psad) watches for suspect traffic	security-lab
+pwgen	passwords	http://sf.net/projects/pwgen	Automatic password generation	security-lab
+python3-scapy	sniff-spoof	https://scapy.net/	Interactive packet manipulation tool and network scanner	security-lab
+rats	vuln	https://code.google.com/p/rough-auditing-tool-for-security/	Rough Auditing Tool for Security	security-lab
+reaver	wireless	https://github.com/t6x/reaver-wps-fork-t6x	Brute force attack against Wifi Protected Setup	security-lab
+rkhunter	malware	http://rkhunter.sourceforge.net/	A host-based tool to scan for rootkits, backdoors and local exploits	security-lab
+scanmem	reversing	https://github.com/scanmem/scanmem	Memory scanner	security-lab
+scap-security-guide	vuln	https://github.com/ComplianceAsCode/content/	Security guidance and baselines in SCAP formats	security-lab
+screen	post-exploit	http://www.gnu.org/software/screen	A screen manager that supports multiple logins on one terminal	security-lab
+scrub	forensics	https://github.com/chaos/scrub/	Disk scrubbing program	security-lab
+security-menus	reporting	https://pagure.io/security-lab	Menu Structure for the Fedora Security Lab	security-lab
+setools-gui	vuln	https://github.com/SELinuxProject/setools/wiki	Policy analysis graphical tools for SELinux	security-lab
+siege	web	http://www.joedog.org/JoeDog/Siege	HTTP regression testing and benchmarking utility	security-lab
+sing	sniff-spoof	https://sourceforge.net/projects/sing/	Sends fully customized ICMP packets from command line	security-lab
+sipp	sniff-spoof	https://github.com/SIPp/sipp	SIP test tool / traffic generator	security-lab
+sipsak	recon	https://github.com/nils-ohlmeier/sipsak	SIP swiss army knife	security-lab
+sleuthkit	forensics	https://www.sleuthkit.org	The Sleuth Kit (TSK)	security-lab
+snmpcheck	recon	https://www.nothink.org/codes/snmpcheck/	An utility to get information via SNMP protocols	security-lab
+socat	post-exploit	http://www.dest-unreach.org/socat/	Bidirectional data relay between two data channels ('netcat++')	security-lab
+sockperf	sniff-spoof	https://github.com/Mellanox/sockperf	Network benchmarking utility for testing latency and throughput	security-lab
+ssldump	sniff-spoof	https://github.com/adulau/ssldump	SSL/TLS network protocol analyzer	security-lab
+sslscan	vuln	https://github.com/rbsec/sslscan/	Security assessment tool for SSL/TLS	security-lab
+sslsplit	sniff-spoof	http://www.roe.ch/SSLsplit	Transparent and scalable SSL/TLS interception	security-lab
+subnetcalc	recon	https://www.nntb.no/~dreibh/subnetcalc/	IPv4/IPv6 Subnet Calculator	security-lab
+swaks	recon	http://www.jetmore.org/john/code/swaks	Command-line SMTP transaction tester	security-lab
+sysstat	forensics	https://sysstat.github.io	Collection of performance monitoring tools for Linux	security-lab
+tcpdump	sniff-spoof	http://www.tcpdump.org	A network traffic monitoring tool	security-lab
+tcpflow	sniff-spoof	https://github.com/simsong/tcpflow	Network traffic recorder	security-lab
+tcpick	sniff-spoof	http://tcpick.sourceforge.net/	TCP stream sniffer, tracker and capturer	security-lab
+tcpreplay	sniff-spoof	http://tcpreplay.appneta.com/	Replay captured network traffic	security-lab
+tcptrack	sniff-spoof	https://github.com/bchretien/tcptrack	Displays information about tcp connections on a network interface	security-lab
+telnet	recon	http://web.archive.org/web/20070819111735/www.hcs.harvard.edu/~dholland/computers/old-netkit.html	The client program for the Telnet remote login protocol	security-lab
+testdisk	forensics	https://www.cgsecurity.org/wiki/TestDisk	Tool to check and undelete partition, PhotoRec recovers lost files	security-lab
+thc-ipv6	sniff-spoof	https://github.com/vanhauser-thc/thc-ipv6	Toolkit for attacking the IPv6 protocol suite	security-lab
+tripwire	malware	https://github.com/Tripwire/tripwire-open-source/	IDS (Intrusion Detection System)	security-lab
+unhide	malware	http://www.unhide-forensics.info/	Tool to find hidden processes and TCP/UDP ports from rootkits	security-lab
+uperf	sniff-spoof	http://www.uperf.org/	Network performance tool with modelling and replay support	security-lab
+usbsniff	hardware	https://github.com/vdudouyt/usbsniff	USB traffic capture and replay tools	security-lab
+vim-enhanced	reporting	https://www.vim.org/	A version of the VIM editor which includes recent enhancements	security-lab
+vnstat	sniff-spoof	http://humdi.net/vnstat/	Console-based network traffic monitor	security-lab
+wget2-wget	web	https://gitlab.com/gnuwget/wget2	wget2 shim to provide wget	security-lab
+whois	recon	https://www.linux.it/~md/software/	Improved WHOIS client	security-lab
+wipe	forensics	http://abaababa.ouvaton.org/wipe/	Secure file erasing tool	security-lab
+wireshark	sniff-spoof	http://www.wireshark.org/	Network traffic analyzer	security-lab
+wireshark-cli	sniff-spoof	http://www.wireshark.org/	Network traffic analyzer	security-lab
+zmap	recon	https://zmap.io	Network scanner for Internet-wide network studies	security-lab

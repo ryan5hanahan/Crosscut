@@ -1,0 +1,68 @@
+# Crosscut secure-by-default systemd preset [S2].
+#
+# Evaluated before Fedora's 90-default.preset (lowest-numbered match wins), so
+# these decisions override the vendor default for the named units.
+#
+# Policy: keep the host firewall enabled, and keep every network-LISTENING
+# service disabled by default. Socket-activated listeners count under S2, so
+# their .socket units are disabled alongside the .service units.
+#
+# This preset is a DEFAULT, not a guarantee. A preset file cannot enumerate
+# every third-party unit a security tool may drop in, so the actual absence of
+# non-loopback listeners MUST be verified at runtime (e.g. `ss -tulpnH` and the
+# crosscut selftest), not assumed from this list [S2].
+
+# Host firewall must be enabled (default-deny inbound is configured separately
+# via the crosscut firewalld zone) [S3].
+enable firewalld.service
+
+# Remote login / management surfaces.
+disable sshd.service
+disable sshd.socket
+disable cockpit.socket
+
+# Service discovery / name broadcast.
+disable avahi-daemon.service
+disable avahi-daemon.socket
+
+# Printing (CUPS listens on 631).
+disable cups.service
+disable cups.socket
+
+# RPC / file sharing servers.
+disable rpcbind.service
+disable rpcbind.socket
+disable nfs-server.service
+disable smb.service
+disable nmb.service
+
+# Common server daemons that can arrive with assessment tooling. Kept disabled
+# so they never listen unless an operator explicitly opts in.
+disable httpd.service
+disable nginx.service
+disable postgresql.service
+disable mariadb.service
+disable mysqld.service
+disable vsftpd.service
+disable dnsmasq.service
+
+# Desktop/discovery/identity daemons that listen or broadcast on a workstation
+# but aren't needed for a security spin (opt back in explicitly if required).
+# NetworkManager stays enabled (the networking stack); chronyd stays (time
+# sync); wpa_supplicant stays (wireless tooling needs it).
+disable cups-browsed.service
+disable wsdd.service
+disable sssd.service
+disable sssd.socket
+disable systemd-homed.service
+disable ModemManager.service
+disable systemd-networkd.service
+disable systemd-networkd.socket
+
+# strongSwan IPsec: the charon daemon binds UDP 500/4500 (+68) on the wildcard.
+# `disable` here is intent only and is NOT sufficient — strongSwan's own
+# lower-numbered vendor preset re-enables it (boot-test confirmed charon active).
+# The units are therefore MASKED in crosscut-defaults.spec %install, which is
+# what actually keeps them off [S2].
+disable strongswan.service
+disable strongswan-starter.service

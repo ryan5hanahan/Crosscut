@@ -1,0 +1,129 @@
+aeskeyfind	crypto-stego	https://citp.princeton.edu/our-work/memory/	Locate 128-bit and 256-bit AES keys in a memory image	packages
+afflib-tools	forensics	https://github.com/sshock/AFFLIBv3	Tools for the Advanced Forensic Format (AFF) disk image format	packages
+autopsy	forensics	https://www.sleuthkit.org/autopsy/	Graphical digital forensic platform and front-end to The Sleuth Kit	packages
+binwalk	reversing	https://github.com/ReFirmLabs/binwalk	Firmware analysis tool to find and extract embedded files and code	packages
+bless	forensics	https://github.com/afrantzis/bless	Graphical hex editor for viewing and editing binary files	packages
+bulk-extractor	forensics	https://github.com/simsong/bulk_extractor	Scan disk images and extract emails, URLs, and other features	packages
+ccrypt	crypto-stego	http://ccrypt.sourceforge.net/	Encrypt and decrypt files and streams	packages
+clamav	malware	https://www.clamav.net	Open-source antivirus engine for scanning files for malware signatures	packages
+cmospwd	passwords	https://www.cgsecurity.org/wiki/CmosPwd	Decrypt passwords stored in BIOS/CMOS	packages
+cryptcat	post-exploit	http://cryptcat.sourceforge.net/	Netcat variant with twofish encryption for covert channels	packages
+dc3dd	forensics	https://sourceforge.net/projects/dc3dd/	Patched dd with hashing, logging, and verification for forensic imaging	packages
+dcfldd	forensics	http://dcfldd.sourceforge.net/	Enhanced dd with on-the-fly hashing for forensic imaging	packages
+disktype	forensics	http://disktype.sourceforge.net/	Detect the content and filesystem type of a disk or image	packages
+dislocker	forensics	https://github.com/Aorimn/dislocker	FUSE driver to read and mount BitLocker-encrypted volumes	packages
+driftnet	sniff-spoof	https://github.com/deiv/driftnet	Sniff network traffic and extract images from it	packages
+dsniff	sniff-spoof	https://monkey.org/~dugsong/dsniff/	Suite of network sniffing and MitM tools for credentials	packages
+ent	crypto-stego	https://www.fourmilab.ch/random/	Entropy / pseudorandomness test useful for spotting encryption	packages
+etherape	sniff-spoof	https://etherape.sourceforge.io/	Graphical network traffic monitor	packages
+ettercap	sniff-spoof	https://www.ettercap-project.org/	Suite for man-in-the-middle attacks on a LAN	packages
+exif	forensics	https://libexif.github.io/	Read and manipulate EXIF metadata in JPEG images	packages
+extundelete	forensics	http://extundelete.sourceforge.net/	Recover deleted files from ext3/ext4 filesystems	packages
+foremost	forensics	http://foremost.sourceforge.net	File carving / data recovery based on headers and footers	packages
+ddrescue	forensics	https://www.gnu.org/software/ddrescue/	GNU data recovery tool for imaging damaged media	packages
+ghex	forensics	https://wiki.gnome.org/Apps/Ghex	GNOME graphical hex editor	packages
+gzrt	forensics	https://www.urbanophile.com/arenn/hacking/gzrt/	gzip recovery toolkit for salvaging damaged gzip files	packages
+hashdeep	forensics	https://github.com/jessek/hashdeep	Compute, match, and audit hash sets (md5deep suite)	packages
+hexedit	forensics	http://rigaux.org/hexedit.html	Terminal hex editor for viewing and editing files/devices	packages
+hydra	passwords	https://github.com/vanhauser-thc/thc-hydra	Fast network login / password brute-forcing tool (CLI and GTK GUI)	packages
+libbde-tools	forensics	https://github.com/libyal/libbde	CLI tools to access BitLocker Drive Encryption volumes	packages
+libesedb-tools	forensics	https://github.com/libyal/libesedb	CLI tools to parse ESE database (EDB) files	packages
+libevt-tools	forensics	https://github.com/libyal/libevt	CLI tools to parse legacy Windows EventLog (EVT) files	packages
+libevtx-tools	forensics	https://github.com/libyal/libevtx	CLI tools to parse Windows XML EventLog (EVTX) files	packages
+libewf-tools	forensics	https://github.com/libyal/libewf	CLI tools (ewfacquire/ewfexport/ewfmount) for Expert Witness (E01) images	packages
+libfsapfs-tools	forensics	https://github.com/libyal/libfsapfs	CLI tools to access the Apple File System (APFS)	packages
+libfvde-tools	forensics	https://github.com/libyal/libfvde	CLI tools to access FileVault Drive Encryption volumes	packages
+libplist-utils	forensics	https://github.com/libimobiledevice/libplist	Convert Apple binary and XML property list (plist) files	packages
+libregf-tools	forensics	https://github.com/libyal/libregf	CLI tools to parse Windows registry (REGF) hive files	packages
+libvmdk	forensics	https://github.com/libyal/libvmdk	CLI tools (vmdkinfo/vmdkmount) to access VMware VMDK disk images	packages
+libvshadow-tools	forensics	https://github.com/libyal/libvshadow	CLI tools to access Windows Volume Shadow Snapshots (VSS)	packages
+nbtscan	recon	http://www.unixwiz.net/tools/nbtscan.html	Scan networks for NetBIOS name information	packages
+netcat	post-exploit	https://github.com/openbsd/src/tree/master/usr.bin/nc	OpenBSD netcat for reading/writing arbitrary TCP/UDP connections	packages
+netsed	sniff-spoof	https://packages.ubuntu.com/netsed	Alter the contents of packets passing through in real time	packages
+netwox	sniff-spoof	http://www.laurentconstantin.com/en/netw/netwox/	Network toolbox of 200+ packet crafting and testing utilities	packages
+nfdump	sniff-spoof	https://github.com/phaag/nfdump	Capture and analyze NetFlow data	packages
+ngrep	sniff-spoof	https://github.com/jpr5/ngrep	grep-like pattern matching across live network traffic and pcaps	packages
+nikto	web	https://github.com/sullo/nikto	Web server scanner for dangerous files and misconfigurations	packages
+outguess	crypto-stego	https://github.com/resurrecting-open-source-projects/outguess	Universal steganography tool for hiding data in media	packages
+ophcrack	passwords	https://ophcrack.sourceforge.io/	Windows password cracker using rainbow tables (GUI and CLI)	packages
+p0f	sniff-spoof	https://lcamtuf.coredump.cx/p0f3/	Passive OS and network fingerprinting from captured traffic	packages
+pev	reversing	https://github.com/merces/pev	Toolkit for static analysis of PE (Windows executable) files	packages
+pff-tools	forensics	https://github.com/libyal/libpff	CLI tools to parse PST/OST personal folder (PFF) files	packages
+plaso	forensics	https://github.com/log2timeline/plaso	Super timelining engine (log2timeline/psort) across many artifacts	packages
+radare2	reversing	https://github.com/radareorg/radare2	Reverse-engineering framework for disassembling and debugging binaries	packages
+rsakeyfind	crypto-stego	https://citp.princeton.edu/our-work/memory/	Locate RSA private keys in a memory image	packages
+safecopy	forensics	https://safecopy.sourceforge.net/	Recover data from damaged media or drives with read errors	packages
+samdump2	passwords	https://sourceforge.net/projects/samdump2/	Dump Windows password hashes from SAM/SYSTEM hives	packages
+scalpel	forensics	https://github.com/sleuthkit/scalpel	High-performance file carver based on header/footer signatures	packages
+sleuthkit	forensics	https://github.com/sleuthkit/sleuthkit	The Sleuth Kit: filesystem and volume forensic analysis toolkit	packages
+ssdeep	forensics	https://ssdeep-project.github.io/ssdeep/	Compute and compare fuzzy (context-triggered piecewise) hashes	packages
+ssldump	sniff-spoof	https://github.com/adulau/ssldump	SSL/TLS network protocol analyzer	packages
+sslsniff	sniff-spoof	https://github.com/moxie0/sslsniff	SSL/TLS man-in-the-middle interception tool	packages
+tcpflow	sniff-spoof	https://github.com/simsong/tcpflow	Capture and reconstruct TCP stream data for analysis	packages
+tcpick	sniff-spoof	https://tcpick.sourceforge.net/	Track and reassemble TCP streams from the wire or a pcap	packages
+tcpreplay	sniff-spoof	https://tcpreplay.appneta.com/	Replay captured network traffic from pcap files	packages
+tcpslice	sniff-spoof	https://github.com/the-tcpdump-group/tcpslice	Extract and concatenate portions of pcap capture files	packages
+tcpstat	sniff-spoof	https://frenchfries.net/paul/tcpstat/	Report network interface statistics from live traffic or pcaps	packages
+tcptrack	sniff-spoof	https://packages.ubuntu.com/tcptrack	Monitor TCP connections on an interface in real time	packages
+tcptrace	sniff-spoof	https://www.tcptrace.org/	Analyze TCP connections from pcap capture files	packages
+tcpxtract	sniff-spoof	https://tcpxtract.sourceforge.net/	Extract files from network traffic by signature	packages
+testdisk	forensics	https://www.cgsecurity.org/wiki/TestDisk	Partition recovery and file undelete (ships PhotoRec carver)	packages
+upx	reversing	https://upx.github.io/	Pack/unpack executables; used to unpack packed malware	packages
+vbindiff	forensics	https://www.cjmweb.net/vbindiff/	Visual binary diff for comparing files byte by byte	packages
+vmfs-tools	forensics	https://github.com/glandium/vmfs-tools	Read-only access to VMware VMFS filesystems	packages
+wireshark	sniff-spoof	https://www.wireshark.org/	Graphical network protocol analyzer and packet capture tool	packages
+xmount	forensics	https://www.pinguin.lu/xmount	Convert and mount disk images between formats on the fly	packages
+yara	malware	https://github.com/VirusTotal/yara	Pattern-matching engine to identify and classify malware by rule	packages
+aircrack-ng	wireless	https://www.aircrack-ng.org/	Wi-Fi security assessment and WEP/WPA cracking suite	packages
+arp-scan	recon	https://github.com/royhills/arp-scan	Discover and fingerprint hosts on a LAN via ARP	packages
+lft	recon	https://pwhois.org/lft/	Layer-four traceroute for path and firewall discovery	packages
+android-sdk-platform-tools	forensics	https://developer.android.com/tools/releases/platform-tools	ADB/fastboot tools for Android device access and acquisition	packages
+flowgrep	sniff-spoof	https://github.com/zi0r/flowgrep	grep through network flow payloads using regular expressions	packages
+analyzemft	forensics	https://github.com/rowingdude/analyzeMFT	Parse the NTFS Master File Table (MFT)	python3-packages
+defang	malware	https://bitbucket.org/johannestaas/defang/src/master/	Defang and refang malicious URLs and IOCs	python3-packages
+hindsight	forensics	https://github.com/obsidianforensics/hindsight	Parse Google Chrome / Chromium browser history and artifacts	python3-packages
+imagemounter	forensics	https://github.com/ralphje/imagemounter	Mount and unmount forensic disk images from the command line	python3-packages
+indxparse	forensics	https://github.com/williballenthin/INDXParse	Toolsuite to inspect NTFS INDX and other artifacts	python3-packages
+ioc-writer	reporting	https://github.com/mandiant/ioc_writer/	Create and edit OpenIOC indicator-of-compromise objects	python3-packages
+java-idx-parser	forensics	https://github.com/digitalsleuth/Java_IDX_Parser	Parse Java cache IDX files	python3-packages
+mac-apt	forensics	https://github.com/ydkhatri/mac_apt	macOS and iOS artifact parsing tool	python3-packages
+machinae	recon	https://github.com/HurricaneLabs/machinae	OSINT collector for intel on IPs, domains, URLs, and hashes	python3-packages
+mvt	forensics	https://docs.mvt.re/en/latest/	Mobile Verification Toolkit for Android and iOS forensic triage	python3-packages
+page-brute	forensics	https://github.com/digitalsleuth/page-brute	Analyze Windows pagefile for recoverable structures	python3-packages
+pe-carver	malware	https://github.com/digitalsleuth/pe-carver	Carve Windows PE executables from data files	python3-packages
+pe-scanner	malware	https://github.com/digitalsleuth/pe-scanner	Static triage scanner for malicious PE files	python3-packages
+python-evtx	forensics	https://github.com/williballenthin/python-evtx	Pure-Python parser for Windows EVTX event log files	python3-packages
+sqlite-carver	forensics	https://github.com/digitalsleuth/sqlite-carver	Recover deleted entries from SQLite databases	python3-packages
+stix-validator	reporting	https://github.com/STIXProject/stix-validator	Validate STIX structured threat-information documents	python3-packages
+ufade	forensics	https://github.com/prosch88/UFADE	Extraction tool for Apple mobile devices	python3-packages
+usbdeviceforensics	forensics	https://github.com/digitalsleuth/usbdeviceforensics	Parse USB device artifacts from Windows registry hives	python3-packages
+usnparser	forensics	https://github.com/digitalsleuth/USN-Journal-Parser	Parse the NTFS USN change journal	python3-packages
+volatility3	forensics	https://github.com/volatilityfoundation/volatility3	Memory forensics framework for analyzing RAM images	python3-packages
+windowsprefetch	forensics	https://github.com/PoorBillionaire/Windows-Prefetch-Parser	Parse Windows prefetch (.pf) files	python3-packages
+amcache	forensics	https://github.com/williballenthin/python-registry	Parse the Windows Amcache.hve registry file	scripts
+packerid	malware	https://github.com/sooshie/packerid	Identify packers/compilers used on PE files via signatures	scripts
+densityscout	malware	https://cert.at/en/downloads/software/software-densityscout	Entropy (density) scanner to flag packed/encrypted malware	scripts
+cyberchef	crypto-stego	https://github.com/gchq/CyberChef/	Web app for encoding, decoding, crypto, and data transformation	scripts
+dump-mft-entry	forensics	https://github.com/superponible/DFIR	Dump and decode a single NTFS MFT entry	scripts
+regripper	forensics	https://github.com/keydet89/RegRipper3.0	Windows registry hive parsing toolsuite (rip.pl + plugins)	scripts
+exiftool	forensics	https://exiftool.org	Read, write, and edit metadata across many file formats	scripts
+keydet-tools	forensics	https://github.com/keydet89/Tools	Harlan Carvey's Perl parsers for Windows DFIR artifacts (EVT, LNK, jobs, prefetch, etc.)	scripts
+4n6-scripts	forensics	https://github.com/digitalsleuth/4n6-scripts	Cheeky4N6Monkey collection of mobile/app/filesystem forensic scripts	scripts
+pdfid	malware	https://blog.didierstevens.com/programs/pdf-tools/	Triage PDFs by scanning for suspicious keywords and structures	scripts
+pdf-parser	malware	https://blog.didierstevens.com/programs/pdf-tools/	Parse PDF objects to analyze potentially malicious documents	scripts
+pdftool	malware	https://blog.didierstevens.com/programs/pdf-tools/	Didier Stevens PDF manipulation and analysis utility	scripts
+AmcacheParser	forensics	https://ericzimmerman.github.io/	Parse the Windows Amcache.hve application-execution artifact	scripts
+AppCompatCacheParser	forensics	https://ericzimmerman.github.io/	Parse the Windows AppCompatCache (Shimcache) artifact	scripts
+bstrings	forensics	https://ericzimmerman.github.io/	Enhanced strings extractor with regex and encoding support	scripts
+EvtxECmd	forensics	https://ericzimmerman.github.io/	Parse Windows EVTX event logs with custom maps	scripts
+iisGeolocate	forensics	https://ericzimmerman.github.io/	Geolocate IP addresses found in IIS web server logs	scripts
+JLECmd	forensics	https://ericzimmerman.github.io/	Parse Windows Jump List files	scripts
+LECmd	forensics	https://ericzimmerman.github.io/	Parse Windows LNK shortcut files	scripts
+MFTECmd	forensics	https://ericzimmerman.github.io/	Parse NTFS $MFT, $J, $Boot, $SDS, and related metadata files	scripts
+RBCmd	forensics	https://ericzimmerman.github.io/	Parse Windows Recycle Bin $I/INFO2 artifacts	scripts
+RecentFileCacheParser	forensics	https://ericzimmerman.github.io/	Parse the Windows RecentFileCache.bcf artifact	scripts
+RECmd	forensics	https://ericzimmerman.github.io/	Command-line Windows registry hive parser with batch plugins	scripts
+rla	forensics	https://ericzimmerman.github.io/	Replay transaction logs to clean dirty registry hives	scripts
+SBECmd	forensics	https://ericzimmerman.github.io/	Parse Windows shellbag artifacts from registry hives	scripts
+SQLECmd	forensics	https://ericzimmerman.github.io/	Run curated SQL queries against SQLite artifact databases	scripts
+WxTCmd	forensics	https://ericzimmerman.github.io/	Parse the Windows 10 Timeline (ActivitiesCache.db) artifact	scripts

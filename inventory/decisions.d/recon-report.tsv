@@ -1,0 +1,71 @@
+0trace	status=pkg	note=upstream kali shell/C traceroute tool packageable
+aix	status=pkg	note=projectdiscovery Go CLI
+alterx	status=pkg	note=projectdiscovery Go CLI
+amap	status=pkg	note=THC C tool packageable from upstream
+amass	status=pkg	note=OWASP Go tool packageable from upstream
+assetfinder	status=pkg	note=tomnomnom Go CLI
+autorecon	status=pkg	note=Tib3rius Python CLI
+braa	status=pkg	note=C SNMP scanner packageable from upstream
+cdncheck	status=pkg	note=projectdiscovery Go CLI
+chaos-client	status=pkg	note=projectdiscovery Go CLI
+dmitry	status=pkg	note=C tool packageable from upstream
+dnsrecon	status=pkg	note=darkoperator Python CLI
+dnswalk	status=pkg	note=Perl tool packageable from upstream
+dradis	status=pkg	note=Ruby on Rails web app dradis-ce packageable from upstream
+emailharvester	status=pkg	note=Python CLI
+enum4linux	status=pkg	note=Perl wrapper over samba tools packageable
+enumiax	status=pkg	note=C IAX enumerator packageable from upstream
+faraday	status=pkg	note=infobyte Python app packageable from upstream
+fierce	status=pkg	note=Python CLI
+fragrouter	status=pkg	note=C tool packageable from upstream
+ftester	status=pkg	note=Perl firewall tester packageable
+ike-scan	status=pkg	note=C tool packageable from upstream
+inspy	status=pkg	note=Python CLI
+instaloader	status=pkg	note=Python package on PyPI
+intrace	status=pkg	note=C tool packageable from upstream
+ioc-writer	status=pkg	note=mandiant Python package on PyPI
+ipwhois	status=pkg	note=Python library on PyPI
+irpas	status=pkg	note=C tool suite packageable from upstream
+ismtp	status=pkg	note=Python CLI packageable from upstream
+legion	status=pkg	note=Python PyQt GUI packageable from upstream
+lft	status=pkg	note=C layer-four traceroute packageable from upstream
+logseq	status=pkg	note=Electron desktop app packageable from upstream
+machinae	status=pkg	note=Python CLI packageable from upstream
+maltego	status=fetch	note=proprietary closed-source commercial installer fetched from maltego.com
+maryam	status=pkg	note=Python OSINT framework
+mermaid-viewer	status=pkg	note=JS npm mermaid diagram viewer packageable
+metagoofil	status=pkg	note=Python CLI
+naabu	status=pkg	note=projectdiscovery Go CLI
+nbtscan	status=pkg	note=C tool packageable from upstream
+netdiscover	status=pkg	note=C tool packageable from upstream
+nmapsi4	status=pkg	note=C++ Qt nmap GUI packageable from upstream
+openrisk	status=pkg	note=projectdiscovery Go CLI
+osrframework	status=pkg	note=i3visio Python OSINT framework
+patchleaks	status=pkg	note=Python CVE-patch analysis tool packageable from upstream
+pdnstool	status=pkg	note=Ruby gem passivedns-client packageable from upstream
+pdtm	status=pkg	note=projectdiscovery Go tool manager
+projectdiscovery-tools	status=pkg	note=meta-package for ProjectDiscovery Go suite
+python3-shodan	status=pkg	note=Python shodan API client on PyPI
+qsslcaudit	status=pkg	note=gremwell C++ Qt tool packageable from upstream
+recon-ng	status=pkg	note=Python recon framework packageable from upstream
+recordmydesktop	status=pkg	note=C screen recorder packageable from enselic upstream fork
+sctpscan	status=pkg	note=C tool packageable from upstream
+shuffledns	status=pkg	note=projectdiscovery Go CLI
+sipvicious	status=pkg	note=Python VoIP audit toolkit
+smbmap	status=pkg	note=Python CLI
+smtp-user-enum	status=pkg	note=pentestmonkey Python/Perl CLI
+spiderfoot	status=pkg	note=Python OSINT framework
+sslyze	status=pkg	note=Python tool on PyPI
+stix-validator	status=pkg	note=STIXProject Python package on PyPI
+theharvester	status=pkg	note=Python CLI
+tldfinder	status=pkg	note=projectdiscovery Go CLI
+tlssled	status=pkg	note=shell script wrapper packageable from upstream
+tlsx	status=pkg	note=projectdiscovery Go CLI
+twofi	status=pkg	note=digininja Ruby tool packageable from upstream
+uncover	status=pkg	note=projectdiscovery Go CLI
+unicornscan	status=pkg	note=C tool packageable from upstream
+urlcrazy	status=pkg	note=Ruby tool packageable from upstream
+urlfinder	status=pkg	note=projectdiscovery Go CLI
+vectr	status=skip	note=Java Tomcat purple-team web platform delivered as Docker containers not RPM-packageable
+witnessme	status=pkg	note=byt3bl33d3r Python tool packageable from upstream
+zenmap	status=pkg	note=Python GTK official nmap GUI packageable from upstream

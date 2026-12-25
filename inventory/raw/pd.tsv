@@ -1,0 +1,26 @@
+nuclei	vuln	https://github.com/projectdiscovery/nuclei	Fast customizable vulnerability scanner driven by a YAML-based DSL	suite
+subfinder	recon	https://github.com/projectdiscovery/subfinder	Fast passive subdomain enumeration tool	suite
+httpx	web	https://github.com/projectdiscovery/httpx	Fast multi-purpose HTTP toolkit for probing web servers	suite
+naabu	recon	https://github.com/projectdiscovery/naabu	Fast and reliable port scanner for attack surface discovery	suite
+katana	web	https://github.com/projectdiscovery/katana	Next-generation web crawling and spidering framework	suite
+dnsx	recon	https://github.com/projectdiscovery/dnsx	Fast and multi-purpose DNS toolkit for running DNS queries	suite
+asnmap	recon	https://github.com/projectdiscovery/asnmap	Map organization network ranges using ASN information	suite
+shuffledns	recon	https://github.com/projectdiscovery/shuffledns	MassDNS wrapper for subdomain brute-force and wildcard-filtered resolution	suite
+chaos-client	recon	https://github.com/projectdiscovery/chaos-client	Client for the Chaos DNS dataset API	suite
+tlsx	recon	https://github.com/projectdiscovery/tlsx	Fast and configurable TLS grabber for TLS-based data collection	suite
+uncover	recon	https://github.com/projectdiscovery/uncover	Discover exposed hosts on the internet via multiple search engines	suite
+interactsh	vuln	https://github.com/projectdiscovery/interactsh	Out-of-band (OOB) interaction gathering server and client	suite
+cdncheck	recon	https://github.com/projectdiscovery/cdncheck	Detect CDN, WAF, and cloud technology for a given IP address	suite
+mapcidr	recon	https://github.com/projectdiscovery/mapcidr	Perform multiple operations on subnet/CIDR ranges	suite
+alterx	recon	https://github.com/projectdiscovery/alterx	Fast and customizable subdomain permutation wordlist generator	suite
+notify	reporting	https://github.com/projectdiscovery/notify	Stream tool output to multiple notification platforms	suite
+proxify	web	https://github.com/projectdiscovery/proxify	Portable proxy for capturing, manipulating, and replaying HTTP(S) traffic	suite
+vulnx	vuln	https://github.com/projectdiscovery/vulnx	Modern CLI for exploring vulnerability data (formerly cvemap)	suite
+cloudlist	cloud	https://github.com/projectdiscovery/cloudlist	List assets from multiple cloud providers	suite
+tldfinder	recon	https://github.com/projectdiscovery/tldfinder	Discover private TLDs for security research	suite
+urlfinder	recon	https://github.com/projectdiscovery/urlfinder	Passively gather URLs for web asset discovery	suite
+openrisk	reporting	https://github.com/projectdiscovery/openrisk	Generate a risk score from Nuclei scan results	suite
+simplehttpserver	web	https://github.com/projectdiscovery/simplehttpserver	Go alternative to Python SimpleHTTPServer	suite
+depx	malware	https://github.com/projectdiscovery/depx	Malicious package and supply-chain intelligence tool	suite
+pdtm	recon	https://github.com/projectdiscovery/pdtm	ProjectDiscovery open-source tool manager	suite
+aix	recon	https://github.com/projectdiscovery/aix	CLI to interact with Large Language Model (LLM) APIs	suite

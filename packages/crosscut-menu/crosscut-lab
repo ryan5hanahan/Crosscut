@@ -1,0 +1,48 @@
+#!/bin/bash
+# crosscut-lab <lab> [stop|status] — run a local, deliberately-vulnerable
+# practice target as a ROOTLESS podman container, wait for it, open it in the
+# browser. Idempotent: a second start reuses the existing container. The
+# container keeps running detached after this exits; stop it with `... stop`.
+#
+# ponytail: a case table of labs, not a framework. Add a lab = add one row.
+set -euo pipefail
+
+lab=${1:?usage: crosscut-lab <juice-shop|dvwa> [stop|status]}
+action=${2:-start}
+cname="crosscut-lab-$lab"
+
+case "$lab" in
+  juice-shop)
+    image=docker.io/bkimminich/juice-shop:latest; hp=3000; cp=3000
+    url="http://localhost:3000/"; label="OWASP Juice Shop" ;;
+  dvwa)
+    image=ghcr.io/digininja/dvwa:latest; hp=8080; cp=80
+    url="http://localhost:8080/"
+    label="DVWA — log in admin/password, then click Create/Reset Database" ;;
+  *) echo "unknown lab: '$lab' (known: juice-shop, dvwa)" >&2; exit 2 ;;
+esac
+
+command -v podman >/dev/null 2>&1 || { echo "podman not installed" >&2; exit 1; }
+
+case "$action" in
+  stop)   podman rm -f "$cname" >/dev/null 2>&1 && echo "stopped $lab" || echo "$lab was not running"; exit 0 ;;
+  status) podman ps -a --filter "name=$cname" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'; exit 0 ;;
+  start)  : ;;
+  *) echo "unknown action: '$action' (start|stop|status)" >&2; exit 2 ;;
+esac
+
+if podman container exists "$cname" 2>/dev/null; then
+  podman start "$cname" >/dev/null
+else
+  echo ">> First run pulls the image (can be large). Starting $label ..."
+  podman run -d --name "$cname" -p "$hp:$cp" "$image" >/dev/null
+fi
+
+printf '>> Waiting for %s on %s ' "$label" "$url"
+for _ in $(seq 1 90); do
+  if (exec 3<>"/dev/tcp/127.0.0.1/$hp") 2>/dev/null; then exec 3>&- 3<&-; printf ' ready.\n'; break; fi
+  printf '.'; sleep 1
+done
+
+if command -v xdg-open >/dev/null 2>&1; then xdg-open "$url" >/dev/null 2>&1 || true; else echo ">> Open $url"; fi
+echo ">> Running detached. Stop with:  crosscut-lab $lab stop"

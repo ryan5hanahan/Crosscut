@@ -1,0 +1,7 @@
+PORT=5000
+URL_PATH=
+SCHEME=http
+NEEDS_MAP_COUNT=yes
+MIN_RAM_GB=4
+CREDS="admin / (create with tsctl — see top-of-file comment: podman exec -it timesketch-web tsctl create-user admin)"
+BLURB="Timesketch"

@@ -1,0 +1,504 @@
+#!/usr/bin/env bash
+#
+# crosscut-extras - user-driven post-install fetcher for licence-blocked tools.
+#
+# Fetches tools that crosscut may not redistribute (SPEC.md 7.1 [F15,S9,L3]).
+# Never runs on its own. Never caches or redistributes a vendor installer.
+# Prints vendor/URL/size/licence and requires typed consent before fetching.
+# Verifies a pinned SHA256 (archive) or a pinned GPG fingerprint (repo) and
+# fails closed BEFORE anything is executed or installed. Root is requested
+# only for the install step, never for the download.
+#
+set -euo pipefail
+
+PROG=crosscut-extras
+RECIPE_DIR=${CROSSCUT_EXTRAS_DIR:-/usr/share/crosscut/extras.d}
+DESKTOP_DIR=${CROSSCUT_DESKTOP_DIR:-/usr/share/applications}
+REPO_D=${CROSSCUT_YUMREPOS_DIR:-/etc/yum.repos.d}
+RPM_GPG_DIR=${CROSSCUT_RPM_GPG_DIR:-/etc/pki/rpm-gpg}
+
+die()  { printf '%s: error: %s\n' "$PROG" "$*" >&2; exit 1; }
+warn() { printf '%s: %s\n' "$PROG" "$*" >&2; }
+
+# Run a command as root only when we are not already root. This is the ONLY
+# place privilege is escalated: the download and verification above run as the
+# invoking user (SPEC 7.1: "Asks for root only for the install step").
+as_root() {
+	if [ "$(id -u)" -eq 0 ]; then
+		"$@"
+	elif command -v sudo >/dev/null 2>&1; then
+		sudo "$@"
+	else
+		die "need root for this step and sudo is not available; re-run as root"
+	fi
+}
+
+recipe_path() { printf '%s/%s.conf' "$RECIPE_DIR" "$1"; }
+
+# Source a recipe in a subshell-safe way after clearing known keys, following
+# one level of ALIAS. Sets the global recipe variables.
+load_recipe() {
+	local id=$1 path
+	path=$(recipe_path "$id")
+	[ -f "$path" ] || die "unknown tool: $id (no $path)"
+	unset NAME VENDOR LICENSE_URL METHOD SUMMARY SIZE TODO_VERIFY ALIAS \
+		URL SHA256 URL_x86_64 SHA256_x86_64 URL_aarch64 SHA256_aarch64 \
+		URL_jar SHA256_jar VERSION ARCHIVE_FORMAT INSTALL_DIR RUN_ARGS \
+		DESKTOP_NAME DESKTOP_EXEC DESKTOP_ICON DESKTOP_CATEGORIES \
+		PRO_KEY_DEST PRO_ACTIVATION_NOTE POST_INSTALL_MESSAGE \
+		REPO_ID REPO_NAME REPO_BASEURL REPO_PACKAGE GPG_KEY_URL GPG_FINGERPRINT \
+		TORRENT MAGNET PIPX_PACKAGE FLATPAK_REF FLATPAK_REMOTE FLATPAK_REMOTE_URL \
+		STRIP_COMPONENTS BIN_NAME RAW_MODE MINISIGN_PUBKEY
+	# shellcheck disable=SC1090  # recipe path is composed from our own dir
+	. "$path"
+	if [ -n "${ALIAS:-}" ]; then
+		local target=$ALIAS
+		path=$(recipe_path "$target")
+		[ -f "$path" ] || die "recipe $id aliases unknown tool: $target"
+		# shellcheck disable=SC1090
+		. "$path"
+		unset ALIAS
+	fi
+	INSTALL_DIR=${INSTALL_DIR:-/opt/$id}
+	: "${NAME:?recipe $id missing NAME}"
+	: "${METHOD:?recipe $id missing METHOD}"
+}
+
+# Choose URL/SHA256 for this machine's architecture. Prefers an arch-specific
+# pin, then a JAR / arch-independent fallback, then a plain URL/SHA256.
+# Sets globals ART_URL and ART_SHA256 (SHA256 may be empty for TODO_VERIFY).
+pick_artifact() {
+	local m a uvar svar
+	m=$(uname -m)
+	case "$m" in
+		aarch64 | arm64) a=aarch64 ;;
+		x86_64 | amd64)  a=x86_64 ;;
+		*)               a="" ;;
+	esac
+	ART_URL=""; ART_SHA256=""
+	if [ -n "$a" ]; then
+		uvar="URL_$a"; svar="SHA256_$a"
+		ART_URL=${!uvar:-}; ART_SHA256=${!svar:-}
+	fi
+	if [ -z "$ART_URL" ] && [ -n "${URL_jar:-}" ]; then
+		ART_URL=$URL_jar; ART_SHA256=${SHA256_jar:-}
+	fi
+	if [ -z "$ART_URL" ]; then
+		ART_URL=${URL:-}; ART_SHA256=${SHA256:-}
+	fi
+	[ -n "$ART_URL" ] || die "$NAME: no download URL for architecture '$m'"
+}
+
+installed_p() {
+	local id=$1
+	case "${METHOD:-}" in
+		repo)            [ -n "${REPO_PACKAGE:-}" ] && rpm -q "$REPO_PACKAGE" >/dev/null 2>&1 ;;
+		archive|torrent)
+			# With BIN_NAME the artifact is one file (possibly in a shared dir like
+			# /usr/local/bin), so check for that file; otherwise a non-empty INSTALL_DIR.
+			if [ -n "${BIN_NAME:-}" ]; then [ -e "$INSTALL_DIR/$BIN_NAME" ]
+			else [ -d "$INSTALL_DIR" ] && [ -n "$(ls -A "$INSTALL_DIR" 2>/dev/null)" ]; fi ;;
+		pipx)            command -v pipx >/dev/null 2>&1 && pipx list 2>/dev/null | grep -q "package ${PIPX_PACKAGE:-$id} " ;;
+		flatpak)         command -v flatpak >/dev/null 2>&1 && flatpak info "${FLATPAK_REF:-}" >/dev/null 2>&1 ;;
+		*)               return 1 ;;
+	esac
+}
+
+cmd_list() {
+	local porcelain=0
+	[ "${1:-}" = --porcelain ] && porcelain=1
+	[ -d "$RECIPE_DIR" ] || die "no recipe directory: $RECIPE_DIR"
+	local path id state todo
+	[ "$porcelain" = 0 ] && printf '%-32s %-9s %s\n' "TOOL" "STATUS" "DESCRIPTION"
+	for path in "$RECIPE_DIR"/*.conf; do
+		[ -e "$path" ] || break
+		id=$(basename "$path" .conf)
+		# Skip alias recipes (they just point at another tool) so they don't show
+		# as a duplicate row (e.g. burp-suite-community-edition -> burpsuite).
+		grep -q '^[[:space:]]*ALIAS=' "$path" && continue
+		load_recipe "$id"
+		if installed_p "$id"; then state=installed; else state=available; fi
+		todo=${TODO_VERIFY:-0}
+		if [ "$porcelain" = 1 ]; then
+			# Stable TSV for front-ends: id state todo method name size vendor summary
+			printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+				"$id" "$state" "$todo" "${METHOD:-}" "${NAME:-$id}" \
+				"${SIZE:-}" "${VENDOR:-}" "${SUMMARY:-${NAME:-$id}}"
+		else
+			[ "$todo" = 1 ] && state="$state*"
+			printf '%-32s %-9s %s\n' "$id" "$state" "${SUMMARY:-$NAME}"
+		fi
+	done
+	[ "$porcelain" = 1 ] && return 0
+	echo
+	echo "* recipe has unverified fields (TODO_VERIFY=1); not installable until pinned."
+	echo "Run '$PROG info <tool>' for details, '$PROG install <tool>' to fetch."
+}
+
+cmd_info() {
+	local id=${1:?usage: $PROG info <tool>}
+	load_recipe "$id"
+	echo "Tool:        $id"
+	echo "Name:        $NAME"
+	echo "Vendor:      ${VENDOR:-unknown}"
+	echo "Licence:     ${LICENSE_URL:-unknown}"
+	echo "Method:      $METHOD"
+	[ -n "${SUMMARY:-}" ] && echo "Summary:     $SUMMARY"
+	case "$METHOD" in
+		archive)
+			pick_artifact
+			echo "Will download:"
+			echo "  URL:    $ART_URL"
+			[ -n "${SIZE:-}" ]   && echo "  Size:   $SIZE"
+			if [ -n "$ART_SHA256" ]; then
+				echo "  SHA256: $ART_SHA256 (pinned)"
+			else
+				echo "  SHA256: NOT PINNED"
+			fi
+			echo "Installs to: $INSTALL_DIR"
+			;;
+		torrent)
+			echo "Will fetch over BitTorrent (aria2; content hash-verified):"
+			[ -n "${MAGNET:-}" ]  && echo "  magnet:  ${MAGNET}"
+			[ -n "${TORRENT:-}" ] && echo "  torrent: ${TORRENT}"
+			[ -n "${SIZE:-}" ]    && echo "  Size:    $SIZE"
+			echo "Installs to: $INSTALL_DIR"
+			;;
+		pipx)
+			echo "Will pipx-install (into your ~/.local venv, no root):"
+			echo "  package: ${PIPX_PACKAGE:-$id} (from PyPI)"
+			;;
+		flatpak)
+			echo "Will flatpak-install (verifies its own signatures):"
+			echo "  ref:    ${FLATPAK_REF:-unknown}"
+			echo "  remote: ${FLATPAK_REMOTE:-flathub} (${FLATPAK_REMOTE_URL:-https://flathub.org/repo/flathub.flatpakrepo})"
+			;;
+		repo)
+			echo "Will configure vendor dnf repo:"
+			echo "  repo:    ${REPO_BASEURL:-unknown}"
+			echo "  package: ${REPO_PACKAGE:-unknown}"
+			echo "  GPG key: ${GPG_KEY_URL:-unknown}"
+			echo "  fingerprint (pinned): ${GPG_FINGERPRINT:-NOT PINNED}"
+			;;
+	esac
+	if [ "${TODO_VERIFY:-0}" = 1 ]; then
+		echo
+		echo "WARNING: this recipe is marked TODO_VERIFY=1 - its URL and/or"
+		echo "checksum have not been verified and install is refused until pinned."
+	fi
+}
+
+# Normalise a gpg colon-listing fingerprint for comparison (strip spaces/case).
+norm_fpr() { printf '%s' "$1" | tr -d ' :' | tr '[:lower:]' '[:upper:]'; }
+
+# -- install -----------------------------------------------------------------
+
+accept_prompt() {
+	local accepted=$1
+	echo
+	echo "By continuing you accept the vendor's licence (see link above)."
+	echo "crosscut does not host or redistribute this software [L3]."
+	if [ "$accepted" = 1 ]; then
+		echo "Licence accepted via --accept-license (scripted, recorded here)."
+		return 0
+	fi
+	printf "Type 'yes' to accept and continue: "
+	local reply
+	IFS= read -r reply || reply=""
+	[ "$reply" = yes ] || die "licence not accepted; aborting (nothing fetched)"
+	echo "Licence accepted interactively."
+}
+
+install_archive() {
+	local id=$1 pro_key=$2
+	pick_artifact
+	if [ "${TODO_VERIFY:-0}" = 1 ]; then
+		die "$NAME: not pinned for this architecture (TODO_VERIFY); refusing to install"
+	fi
+	# Each artifact is pinned by a SHA256 OR a minisign public key (signature).
+	if [ -z "$ART_SHA256" ] && [ -z "${MINISIGN_PUBKEY:-}" ]; then
+		die "$NAME: no pinned SHA256 or minisign pubkey for this architecture; refusing to install"
+	fi
+
+	# --- download as the invoking user (no root) ---
+	local tmp file
+	tmp=$(mktemp -d "${TMPDIR:-/tmp}/$PROG.XXXXXX")
+	# shellcheck disable=SC2064  # expand tmp now so the trap removes this dir
+	trap "rm -rf '$tmp'" EXIT
+	file="$tmp/artifact"
+	echo "Downloading $ART_URL ..."
+	curl -fL --proto '=https' --tlsv1.2 -o "$file" "$ART_URL" \
+		|| die "download failed (nothing installed)"
+
+	# --- verify BEFORE anything is executed or installed (fail closed) ---
+	if [ -n "${MINISIGN_PUBKEY:-}" ]; then
+		command -v minisign >/dev/null 2>&1 || die "minisign not installed (needed to verify $NAME)"
+		echo "Downloading signature ($ART_URL.minisig) ..."
+		curl -fL --proto '=https' --tlsv1.2 -o "$file.minisig" "$ART_URL.minisig" \
+			|| die "signature download failed (nothing installed)"
+		minisign -V -P "$MINISIGN_PUBKEY" -x "$file.minisig" -m "$file" \
+			|| die "minisign verification FAILED; aborting (nothing installed)"
+		echo "minisign signature verified"
+	else
+		local got
+		got=$(sha256sum "$file" | awk '{print $1}')
+		if [ "$got" != "$ART_SHA256" ]; then
+			die "SHA256 MISMATCH - expected $ART_SHA256 got $got; aborting (nothing installed)"
+		fi
+		echo "SHA256 verified: $got"
+	fi
+
+	# --- install (root only from here) ---
+	echo "Installing to $INSTALL_DIR (root required) ..."
+	as_root mkdir -p "$INSTALL_DIR"
+	case "${ARCHIVE_FORMAT:-tarball}" in
+		tarball)
+			as_root tar -xf "$file" -C "$INSTALL_DIR" --strip-components="${STRIP_COMPONENTS:-1}" ;;
+		zip)
+			command -v unzip >/dev/null 2>&1 || die "unzip not available"
+			as_root unzip -o -q "$file" -d "$INSTALL_DIR" ;;
+		raw)
+			# Place the downloaded file as-is. BIN_NAME renames it (e.g. a single
+			# binary → a clean command name); RAW_MODE 0755 makes it executable.
+			dest="$INSTALL_DIR/${BIN_NAME:-$(basename "$ART_URL" | sed 's/[?].*//')}"
+			as_root install -m "${RAW_MODE:-0644}" "$file" "$dest" ;;
+		run)
+			local args=${RUN_ARGS:-}
+			args=${args//\{DIR\}/$INSTALL_DIR}
+			# vendor self-installer, run unattended; word-split args intentionally
+			# shellcheck disable=SC2086
+			as_root sh "$file" $args || die "vendor installer failed"
+			;;
+		*) die "unknown ARCHIVE_FORMAT: $ARCHIVE_FORMAT" ;;
+	esac
+
+	if [ -n "${DESKTOP_EXEC:-}" ]; then
+		write_desktop "$id"
+	fi
+	if [ -n "$pro_key" ] && [ -n "${PRO_KEY_DEST:-}" ]; then
+		[ -f "$pro_key" ] || die "pro key file not found: $pro_key"
+		as_root install -m 0600 "$pro_key" "$PRO_KEY_DEST"
+		echo "Pro licence file placed at $PRO_KEY_DEST."
+	fi
+	echo "Installed $NAME."
+	[ -n "${PRO_ACTIVATION_NOTE:-}" ] && { echo; echo "$PRO_ACTIVATION_NOTE"; }
+	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
+	return 0
+}
+
+write_desktop() {
+	local id=$1 exec_line icon df
+	exec_line=${DESKTOP_EXEC//\{DIR\}/$INSTALL_DIR}
+	icon=${DESKTOP_ICON:-}
+	icon=${icon//\{DIR\}/$INSTALL_DIR}
+	df="$DESKTOP_DIR/$id.desktop"
+	echo "Writing launcher $df ..."
+	as_root mkdir -p "$DESKTOP_DIR"
+	as_root tee "$df" >/dev/null <<-EOF
+		[Desktop Entry]
+		Type=Application
+		Name=${DESKTOP_NAME:-$NAME}
+		Exec=$exec_line
+		Icon=$icon
+		Terminal=false
+		Categories=${DESKTOP_CATEGORIES:-X-crosscut-extras;}
+	EOF
+	as_root chmod 0644 "$df"
+}
+
+install_repo() {
+	local id=$1
+	[ -n "${GPG_FINGERPRINT:-}" ] || die "$NAME: no pinned GPG fingerprint; refusing to install"
+	[ -n "${GPG_KEY_URL:-}" ]     || die "$NAME: recipe missing GPG_KEY_URL"
+	[ -n "${REPO_PACKAGE:-}" ]    || die "$NAME: recipe missing REPO_PACKAGE"
+
+	# --- fetch key and verify fingerprint as the invoking user (no root) ---
+	local tmp key fpr want
+	tmp=$(mktemp -d "${TMPDIR:-/tmp}/$PROG.XXXXXX")
+	# shellcheck disable=SC2064
+	trap "rm -rf '$tmp'" EXIT
+	key="$tmp/key.asc"
+	echo "Fetching GPG key $GPG_KEY_URL ..."
+	curl -fL --proto '=https' --tlsv1.2 -o "$key" "$GPG_KEY_URL" \
+		|| die "key download failed (nothing installed)"
+	command -v gpg >/dev/null 2>&1 || die "gpg not available to verify key fingerprint"
+	fpr=$(norm_fpr "$(gpg --show-keys --with-colons --with-fingerprint "$key" \
+		2>/dev/null | awk -F: '/^fpr:/{print $10; exit}')")
+	want=$(norm_fpr "$GPG_FINGERPRINT")
+	if [ -z "$fpr" ] || [ "$fpr" != "$want" ]; then
+		die "GPG FINGERPRINT MISMATCH - expected $want got ${fpr:-none}; aborting (nothing installed)"
+	fi
+	echo "GPG fingerprint verified: $fpr"
+
+	# --- install (root only from here); gpgcheck=1 so dnf fails closed too ---
+	echo "Configuring repo and installing $REPO_PACKAGE (root required) ..."
+	as_root mkdir -p "$RPM_GPG_DIR" "$REPO_D"
+	as_root install -m 0644 "$key" "$RPM_GPG_DIR/RPM-GPG-KEY-$id"
+	as_root tee "$REPO_D/$id.repo" >/dev/null <<-EOF
+		[${REPO_ID:-$id}]
+		name=${REPO_NAME:-$NAME}
+		baseurl=$REPO_BASEURL
+		enabled=1
+		gpgcheck=1
+		gpgkey=file://$RPM_GPG_DIR/RPM-GPG-KEY-$id
+	EOF
+	as_root dnf -y install "$REPO_PACKAGE" || die "dnf install failed"
+	echo "Installed $NAME via vendor repo; updates arrive through 'dnf upgrade'."
+	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
+	return 0
+}
+
+install_torrent() {
+	local id=$1
+	command -v aria2c >/dev/null 2>&1 \
+		|| die "$NAME: aria2 not available (install aria2); cannot fetch torrent"
+	local src=${MAGNET:-${TORRENT:-}}
+	[ -n "$src" ] || die "$NAME: recipe missing MAGNET or TORRENT"
+	# BitTorrent integrity is inherent: aria2 verifies every piece against the
+	# hashes carried in the metadata, which are anchored by the infohash. A
+	# pinned magnet (xt=urn:btih:<hash>) is therefore self-verifying — content
+	# cannot be tampered with undetected — so these recipes need no SHA256.
+	echo "Fetching $NAME via BitTorrent into $INSTALL_DIR (root required for the target) ..."
+	as_root mkdir -p "$INSTALL_DIR"
+	# --seed-time=0: leech only, stop at 100%. Content is hash-verified by aria2.
+	as_root aria2c --seed-time=0 --summary-interval=15 --dir="$INSTALL_DIR" "$src" \
+		|| die "torrent fetch failed (any partial data left in $INSTALL_DIR)"
+	echo "Fetched $NAME into $INSTALL_DIR."
+	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
+	return 0
+}
+
+install_pipx() {
+	local id=$1 pkg=${PIPX_PACKAGE:-$id}
+	command -v pipx >/dev/null 2>&1 || die "$NAME: pipx not available (install pipx); cannot install"
+	# pipx installs into the invoking user's own venv (~/.local) — NO root needed.
+	echo "Installing $pkg into a pipx-managed venv (no root) ..."
+	pipx install "$pkg" || die "pipx install failed"
+	echo "Installed $NAME via pipx (upgrade later with: pipx upgrade $pkg)."
+	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
+	return 0
+}
+
+install_flatpak() {
+	local id=$1 ref=${FLATPAK_REF:-}
+	[ -n "$ref" ] || die "$NAME: recipe missing FLATPAK_REF"
+	command -v flatpak >/dev/null 2>&1 || die "$NAME: flatpak not available (install flatpak); cannot install"
+	local remote=${FLATPAK_REMOTE:-flathub}
+	local url=${FLATPAK_REMOTE_URL:-https://flathub.org/repo/flathub.flatpakrepo}
+	# System-wide flatpak install needs root for the remote + app; the flatpak
+	# transaction verifies its own GPG signatures (fail-closed) [S9].
+	echo "Adding flatpak remote '$remote' and installing $ref (root required) ..."
+	as_root flatpak remote-add --if-not-exists "$remote" "$url" || die "flatpak remote-add failed"
+	as_root flatpak install -y "$remote" "$ref" || die "flatpak install failed"
+	# Register a Crosscut>Extras menu entry (flatpak's own .desktop lands under the
+	# app's native category/Other, not Crosscut).
+	DESKTOP_EXEC="flatpak run $ref" DESKTOP_NAME="$NAME" DESKTOP_ICON="$ref" \
+		DESKTOP_CATEGORIES="X-crosscut-extras;" write_desktop "crosscut-extra-$id"
+	echo "Installed $NAME via flatpak (run: flatpak run $ref)."
+	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
+	return 0
+}
+
+cmd_install() {
+	local accepted=0 pro_key="" id=""
+	while [ $# -gt 0 ]; do
+		case "$1" in
+			--accept-license) accepted=1 ;;
+			--pro-key) shift; pro_key=${1:?--pro-key needs a file} ;;
+			--pro-key=*) pro_key=${1#*=} ;;
+			-*) die "unknown option: $1" ;;
+			*) if [ -z "$id" ]; then id=$1; else die "unexpected argument: $1"; fi ;;
+		esac
+		shift
+	done
+	[ -n "$id" ] || die "usage: $PROG install <tool> [--accept-license] [--pro-key FILE]"
+	load_recipe "$id"
+	if installed_p "$id"; then
+		echo "$NAME already installed."; return 0
+	fi
+	if [ "${TODO_VERIFY:-0}" = 1 ]; then
+		die "$NAME: recipe is TODO_VERIFY=1 (URL/checksum not verified); install refused until pinned"
+	fi
+
+	# Print vendor / URL / size / licence BEFORE asking for consent (SPEC 7.1).
+	echo "About to install: $NAME"
+	echo "Vendor:  ${VENDOR:-unknown}"
+	echo "Licence: ${LICENSE_URL:-unknown}"
+	case "$METHOD" in
+		archive) pick_artifact; echo "Source:  $ART_URL"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;
+		torrent) echo "Source:  BitTorrent (${MAGNET:+magnet}${TORRENT:+.torrent $TORRENT})"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;
+		pipx)    echo "Source:  PyPI via pipx (package ${PIPX_PACKAGE:-$id})" ;;
+		flatpak) echo "Source:  flatpak ${FLATPAK_REF:-?} from ${FLATPAK_REMOTE:-flathub}" ;;
+		repo)    echo "Source:  vendor dnf repo ${REPO_BASEURL:-unknown} (package ${REPO_PACKAGE:-unknown})" ;;
+	esac
+	accept_prompt "$accepted"
+
+	case "$METHOD" in
+		archive) install_archive "$id" "$pro_key" ;;
+		torrent) install_torrent "$id" ;;
+		pipx)    install_pipx "$id" ;;
+		flatpak) install_flatpak "$id" ;;
+		repo)    install_repo "$id" ;;
+		*)       die "unknown METHOD: $METHOD" ;;
+	esac
+}
+
+cmd_remove() {
+	local id=${1:?usage: $PROG remove <tool>}
+	load_recipe "$id"
+	case "$METHOD" in
+		archive|torrent)
+			[ -d "$INSTALL_DIR" ] || { echo "$NAME not installed."; return 0; }
+			echo "Removing $INSTALL_DIR and launcher (root required) ..."
+			as_root rm -rf "$INSTALL_DIR"
+			as_root rm -f "$DESKTOP_DIR/$id.desktop"
+			[ -n "${PRO_KEY_DEST:-}" ] && as_root rm -f "$PRO_KEY_DEST"
+			;;
+		pipx)
+			command -v pipx >/dev/null 2>&1 || { echo "pipx not present."; return 0; }
+			echo "Removing ${PIPX_PACKAGE:-$id} from pipx (no root) ..."
+			pipx uninstall "${PIPX_PACKAGE:-$id}" || warn "not installed via pipx"
+			;;
+		flatpak)
+			echo "Removing flatpak ${FLATPAK_REF:-$id} (root required) ..."
+			as_root flatpak uninstall -y "${FLATPAK_REF:-$id}" || warn "not installed via flatpak"
+			;;
+		repo)
+			echo "Removing $REPO_PACKAGE and vendor repo (root required) ..."
+			as_root dnf -y remove "$REPO_PACKAGE" || warn "package was not installed"
+			as_root rm -f "$REPO_D/$id.repo" "$RPM_GPG_DIR/RPM-GPG-KEY-$id"
+			;;
+		*) die "unknown METHOD: $METHOD" ;;
+	esac
+	echo "Removed $NAME."
+}
+
+usage() {
+	cat <<EOF
+Usage: $PROG <command> [args]
+
+  list                 list fetchable tools and whether each is installed
+  info  <tool>         show vendor, licence link and what will be downloaded
+  install <tool>       accept licence, fetch, verify, install
+                       [--accept-license] scripted consent (recorded)
+                       [--pro-key FILE]    supply a commercial licence file
+  remove <tool>        uninstall a previously fetched tool
+
+Recipes: $RECIPE_DIR/<tool>.conf   (SPEC.md 7.1 [F15,S9,L3])
+EOF
+}
+
+main() {
+	[ $# -ge 1 ] || { usage; exit 2; }
+	local cmd=$1; shift
+	case "$cmd" in
+		list)    cmd_list "$@" ;;
+		info)    cmd_info "$@" ;;
+		install) cmd_install "$@" ;;
+		remove)  cmd_remove "$@" ;;
+		-h | --help | help) usage ;;
+		*) usage; die "unknown command: $cmd" ;;
+	esac
+}
+
+main "$@"

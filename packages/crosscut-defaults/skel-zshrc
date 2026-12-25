@@ -1,0 +1,33 @@
+# Crosscut enhanced zsh defaults (/etc/skel/.zshrc) — oh-my-zsh-style experience
+# via Fedora's zsh plugins, no framework. Edit freely; this file is yours.
+
+umask 027
+HISTFILE=~/.zsh_history; HISTSIZE=10000; SAVEHIST=10000
+setopt autocd interactivecomments hist_ignore_dups hist_ignore_space share_history
+
+# Completion
+autoload -Uz compinit && compinit -u
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# Plugins (Fedora packages): autosuggestions + syntax highlighting + fzf
+source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh 2>/dev/null
+[ -f /usr/share/fzf/shell/key-bindings.zsh ] && source /usr/share/fzf/shell/key-bindings.zsh
+[ -f /usr/share/fzf/shell/completion.zsh ]   && source /usr/share/fzf/shell/completion.zsh
+# syntax-highlighting must be sourced last
+source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh 2>/dev/null
+
+# Two-line prompt with cwd + git branch + a crosscut tag
+autoload -Uz vcs_info
+zstyle ':vcs_info:git:*' formats ' (%b)'
+precmd() { vcs_info }
+setopt prompt_subst
+PROMPT='%F{cyan}%n@%m%f %F{yellow}%~%f%F{green}${vcs_info_msg_0_}%f
+%F{magenta}crosscut%f %# '
+
+# Wordlists env + CTF conveniences (mirrors the bash defaults)
+export WORDLISTS=/usr/share/wordlists SECLISTS=/usr/share/seclists
+alias wordlists='ls -1 "$WORDLISTS" 2>/dev/null'
+alias serve='python3 -m http.server'
+alias vpnip='ip -4 -br addr show tun0 2>/dev/null | awk "{print \$3}"'
+alias ll='ls -lah --color=auto'

@@ -1,0 +1,212 @@
+## crosscut-defaults — secure-by-default system configuration [S1-S3, S7].
+## Ships systemd presets, a default-deny inbound firewalld zone, shell defaults
+## and privileged-capture permissions. Contains NO identity/branding and NO
+## repository definitions (those are crosscut-release and crosscut-repos).
+##
+## SELinux posture (S1): enforcing stays on; this package ships NO custom
+## policy and performs NO policy grants or permissive toggles. Correct
+## packaging and file labels are preferred, and any narrow policy change needs
+## owner review. Nothing here requires one.
+##
+## Forensic zero-write mode (D4) is out of scope for this package.
+
+Name:           crosscut-defaults
+Version:        45
+Release:        1%{?dist}
+Summary:        Secure-by-default system configuration for Crosscut
+
+License:        MIT
+URL:            https://example.invalid/crosscut
+BuildArch:      noarch
+
+Source0:        85-crosscut-defaults.preset
+Source1:        crosscut-wireshark.conf
+Source2:        crosscut.xml
+Source3:        crosscut-defaults.sh
+Source4:        skel-crosscut.sh
+Source5:        crosscut-resolved.conf
+Source6:        skel-zshrc
+
+BuildRequires:  systemd-rpm-macros
+
+# Firewall: zone is shipped here and set as default in scriptlets.
+Requires:       firewalld
+# setcap(8) for the dumpcap capability scriptlet.
+Requires:       libcap
+# Creates the 'wireshark' system group via sysusers.d.
+%{?sysusers_requires_compat}
+
+%description
+System-wide secure defaults for Crosscut: systemd service/socket presets that
+keep network-listening services disabled by default [S2], a default-deny
+inbound firewalld zone set as the default zone [S3], restrictive shell defaults
+and privileged packet-capture permissions (wireshark group plus dumpcap file
+capabilities) so capture works without full root [S7]. SELinux remains
+enforcing and no custom policy is shipped [S1].
+
+%prep
+# No upstream source to unpack; all inputs are packaged config files.
+
+%build
+# Nothing to build (noarch config).
+
+%install
+# systemd preset (disable listeners by default).
+install -D -m 0644 %{SOURCE0} %{buildroot}%{_presetdir}/85-crosscut-defaults.preset
+
+# sysusers.d: 'wireshark' system group.
+install -D -m 0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/crosscut-wireshark.conf
+
+# firewalld default-deny inbound zone.
+install -D -m 0644 %{SOURCE2} %{buildroot}%{_prefix}/lib/firewalld/zones/crosscut.xml
+
+# Shell defaults: system-wide umask and per-account skel snippet.
+install -D -m 0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/profile.d/crosscut-defaults.sh
+install -D -m 0644 %{SOURCE4} %{buildroot}%{_sysconfdir}/skel/.bashrc.d/crosscut.sh
+# NOTE: the zsh package already owns /etc/skel/.zshrc, so we can't ship it there
+# (RPM file conflict). Ship our enhanced zshrc at a private path; the image's
+# config.sh copies it over /etc/skel/.zshrc + the default user's ~/.zshrc.
+install -D -m 0644 %{SOURCE6} %{buildroot}%{_datadir}/crosscut-defaults/skel.zshrc
+
+# Mask the listeners that `disable` cannot stop: rpcbind is socket-activated and
+# avahi-daemon is D-Bus-activated, so a preset-disable still lets them start.
+# Masking (symlink to /dev/null) hard-off them for the no-listeners posture [S2].
+install -d %{buildroot}%{_sysconfdir}/systemd/system
+# The IPsec/IKE daemons are masked here too: both ship their own vendor presets
+# that re-enable them, and both bind UDP 500/4500 on the wildcard. boot-test
+# found strongSwan's charon, then (once that was masked) Libreswan's pluto on
+# the routable address. Neither is needed on a workstation by default; mask them
+# so nothing listens regardless of preset ordering [S2].
+# Also mask the server daemons the full ~300-tool Fedora set drags in: a preset
+# `disable` loses to their vendor presets, so boot-test found httpd/mariadb/ntpd/
+# snmp/sslh/PCP listening. Masking wins over any preset. They stay installed
+# (argus/darkstat/iodine/nebula/stunnel/snmp ARE catalogued tools); the operator
+# unmasks + starts one when needed. Over-masking an absent unit is a harmless
+# dangling symlink [S2].
+for u in \
+    rpcbind.service rpcbind.socket avahi-daemon.service avahi-daemon.socket \
+    strongswan.service strongswan-starter.service ipsec.service \
+    httpd.service httpd.socket nginx.service \
+    mariadb.service mysqld.service \
+    ntpd.service \
+    snmpd.service snmptrapd.service \
+    sslh.service sslh.socket \
+    pmcd.service pmlogger.service pmproxy.service pmie.service \
+    2ping.service argus.service darkstat.service \
+    iodined.service iodine.service iodine-server.service iodine-client.service \
+    nebula.service stunnel.service clamav-clamonacc.service nfs-server.service \
+    abrtd.service abrt-journal-core.service abrt-oops.service abrt-xorg.service \
+    abrt-vmcore.service abrt-pstoreoops.service abrt-bodhi.service \
+    packagekit.service packagekit-offline-update.service \
+    fwupd.service fwupd-refresh.service fwupd-refresh.timer geoclue.service; do
+    ln -s /dev/null %{buildroot}%{_sysconfdir}/systemd/system/$u
+done
+
+# Telemetry / phone-home off [privacy]:
+#  - NetworkManager's periodic connectivity check pings a Fedora URL; disable it.
+install -d %{buildroot}%{_sysconfdir}/NetworkManager/conf.d
+cat > %{buildroot}%{_sysconfdir}/NetworkManager/conf.d/00-crosscut-no-connectivity.conf <<'NMCC'
+# crosscut: no outbound connectivity-check ping (privacy) [S2]
+[connectivity]
+enabled=false
+NMCC
+#  - Browser telemetry: Chromium + Firefox managed policies disabling metrics.
+install -d %{buildroot}%{_sysconfdir}/chromium/policies/managed
+cat > %{buildroot}%{_sysconfdir}/chromium/policies/managed/crosscut-privacy.json <<'CRPOL'
+{ "MetricsReportingEnabled": false, "SpellCheckServiceEnabled": false,
+  "UrlKeyedAnonymizedDataCollectionEnabled": false, "SafeBrowsingExtendedReportingEnabled": false,
+  "FeedbackSurveysEnabled": false, "DefaultBrowserSettingEnabled": false }
+CRPOL
+install -d %{buildroot}%{_sysconfdir}/firefox/policies
+cat > %{buildroot}%{_sysconfdir}/firefox/policies/policies.json <<'FFPOL'
+{ "policies": { "DisableTelemetry": true, "DisableFirefoxStudies": true,
+  "DisablePocket": true, "DisableFirefoxAccounts": false,
+  "DisableDefaultBrowserAgent": true, "DataCollection": { "Enabled": false },
+  "UserMessaging": { "WhatsNew": false, "ExtensionRecommendations": false } } }
+FFPOL
+# Turn off systemd-resolved's LLMNR + multicast-DNS listeners (the stub DNS on
+# 127.0.0.53 stays; it is loopback-only, not a network listener) [S2].
+install -D -m 0644 %{SOURCE5} %{buildroot}%{_sysconfdir}/systemd/resolved.conf.d/crosscut.conf
+
+# Kali-style wordlist discovery path. Tools and operators expect lists under
+# /usr/share/wordlists; symlink the in-image lists plus the fetch-on-demand sets
+# (seclists/rockyou dangle until `crosscut-extras install seclists` populates
+# /usr/share/seclists; rockyou.txt resolves once its .tar.gz is extracted) [F8].
+install -d %{buildroot}%{_datadir}/wordlists
+ln -s ../dirb/wordlists %{buildroot}%{_datadir}/wordlists/dirb
+ln -s ../seclists %{buildroot}%{_datadir}/wordlists/seclists
+ln -s ../seclists/Passwords/Leaked-Databases/rockyou.txt \
+    %{buildroot}%{_datadir}/wordlists/rockyou.txt
+
+
+%pre
+# Create the 'wireshark' group before files are laid down [S7].
+%sysusers_create_compat %{SOURCE1}
+
+%post
+# S3: make the default-deny 'crosscut' zone the default zone. firewall-offline-cmd
+# edits firewalld's on-disk config safely; this works during image compose and
+# on a live host. The resulting default zone MUST be verified at runtime
+# (`firewall-cmd --get-default-zone`), not assumed from this scriptlet.
+if command -v firewall-offline-cmd >/dev/null 2>&1; then
+    firewall-offline-cmd --set-default-zone=crosscut >/dev/null 2>&1 || :
+fi
+
+# S7: ensure dumpcap can capture without full root. wireshark-cli normally
+# ships dumpcap as root:wireshark 0750 with these file capabilities; we
+# reassert them idempotently in case dumpcap is present without them (e.g.
+# capabilities stripped during image assembly). No-op if dumpcap is absent.
+# The resulting ownership and capabilities MUST be verified at runtime
+# (`getcap /usr/bin/dumpcap`), not assumed from this scriptlet.
+if [ -x %{_bindir}/dumpcap ]; then
+    chgrp wireshark %{_bindir}/dumpcap >/dev/null 2>&1 || :
+    chmod 0750 %{_bindir}/dumpcap >/dev/null 2>&1 || :
+    setcap cap_net_raw,cap_net_admin=ep %{_bindir}/dumpcap >/dev/null 2>&1 || :
+fi
+
+%postun
+# On full removal (not upgrade), restore a valid default zone so firewalld is
+# not left pointing at the now-absent 'crosscut' zone.
+if [ $1 -eq 0 ]; then
+    if command -v firewall-offline-cmd >/dev/null 2>&1; then
+        firewall-offline-cmd --set-default-zone=public >/dev/null 2>&1 || :
+    fi
+fi
+
+%files
+%{_presetdir}/85-crosscut-defaults.preset
+%{_sysusersdir}/crosscut-wireshark.conf
+%{_prefix}/lib/firewalld/zones/crosscut.xml
+%config(noreplace) %{_sysconfdir}/profile.d/crosscut-defaults.sh
+%dir %{_sysconfdir}/skel/.bashrc.d
+%{_sysconfdir}/skel/.bashrc.d/crosscut.sh
+%dir %{_datadir}/crosscut-defaults
+%{_datadir}/crosscut-defaults/skel.zshrc
+# Masks (symlinks to /dev/null) — hard-off socket/D-Bus-activated listeners.
+# All listener-daemon masks (symlinks to /dev/null we create in %install; this
+# dir holds only our masks, so the globs own exactly them).
+%{_sysconfdir}/systemd/system/*.service
+%{_sysconfdir}/systemd/system/*.socket
+%{_sysconfdir}/systemd/system/*.timer
+# Telemetry / phone-home off (privacy)
+%dir %{_sysconfdir}/NetworkManager/conf.d
+%config(noreplace) %{_sysconfdir}/NetworkManager/conf.d/00-crosscut-no-connectivity.conf
+%dir %{_sysconfdir}/chromium
+%dir %{_sysconfdir}/chromium/policies
+%dir %{_sysconfdir}/chromium/policies/managed
+%{_sysconfdir}/chromium/policies/managed/crosscut-privacy.json
+%dir %{_sysconfdir}/firefox
+%dir %{_sysconfdir}/firefox/policies
+%config(noreplace) %{_sysconfdir}/firefox/policies/policies.json
+%dir %{_sysconfdir}/systemd/resolved.conf.d
+%config(noreplace) %{_sysconfdir}/systemd/resolved.conf.d/crosscut.conf
+# Kali-style /usr/share/wordlists discovery path (seclists/rockyou dangle until fetched).
+%dir %{_datadir}/wordlists
+%{_datadir}/wordlists/dirb
+%{_datadir}/wordlists/seclists
+%{_datadir}/wordlists/rockyou.txt
+
+%changelog
+* Wed Dec 23 2026 Crosscut <noreply@example.invalid> - 45-1
+- Initial secure-by-default config package: systemd presets [S2], default-deny
+  inbound firewalld zone [S3], shell defaults, and capture permissions [S7].

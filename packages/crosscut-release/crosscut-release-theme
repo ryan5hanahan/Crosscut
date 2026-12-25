@@ -1,0 +1,5 @@
+# crosscut image theme hook — identity only, no desktop configuration.
+# Downstream theming (desktop, crosscut-defaults) reads this file; it carries
+# no settings of its own. Artwork comes from generic-logos (trademark-free).
+THEME=crosscut
+LOGO=generic-logo-icon

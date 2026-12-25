@@ -1,0 +1,304 @@
+# crosscut stack: Wazuh SIEM/XDR — single-node (manager + indexer + dashboard)
+#
+# Pinned Wazuh version: 4.14.12   (pinned 2026-12-24)
+#   Images: wazuh/wazuh-manager:4.14.12, wazuh/wazuh-indexer:4.14.12,
+#           wazuh/wazuh-dashboard:4.14.12, wazuh/wazuh-certs-generator:0.0.5
+#   Adapted from the OFFICIAL wazuh/wazuh-docker single-node deployment,
+#   git tag v4.14.12 (single-node/docker-compose.yml + generate-indexer-certs.yml).
+#   Why 4.14.12 and not 5.0.0: 5.0.0 (2026-12-15) is a 9-day-old major that
+#   re-architects the platform and needs pre-seeded ./config/credentials/*.env
+#   secrets files; Wazuh shipped 4.14.12 (2026-12-21) AND 4.10.6 (2026-12-22)
+#   AFTER 5.0.0, i.e. 4.x is the maintained production line. For an onsite IR
+#   appliance the proven 4.14 line is the safe pin. Bump to 5.0.x once it settles.
+#
+# TLS certs — handled as a SINGLE compose (one `up`), no manual pre-step:
+#   The one-shot `wazuh-certs-generator` service runs the official wazuh-certs-tool
+#   and writes the cluster certs into the named volume `wazuh_certs`, then widens
+#   the dir to 555 so each service UID can traverse it. The three main services
+#   mount that volume read-only at their cert dirs. The tool sets file ownership
+#   to uid 1000 (indexer/dashboard) and uid 999 (manager + root-ca-manager.*),
+#   mode 400 — so the manager references root-ca-manager.pem, not root-ca.pem.
+#   All non-cert config (opensearch.yml, internal_users.yml, dashboard yml,
+#   wazuh.yml, certs.yml) is embedded below via top-level `configs:` inline
+#   content, so the whole stack is self-contained in this one file (the contract
+#   forbids a ./config/ tree; upstream bind-mounts one).
+#
+# NETWORK: the first `up` downloads the images AND the cert tool from
+#   packages.wazuh.com/4.14/ (see the generator). Not air-gapped-safe as-is;
+#   pre-pull images + bake the cert tool for offline onsite use.
+#
+# PORT 443 (rootless): published as 443:5601 to match the upstream default UI
+#   port (chosen per contract: "prefer the upstream default UI port"; modern
+#   Fedora rootless can bind low ports). If rootless binding 443 is refused on a
+#   host, either `sysctl net.ipv4.ip_unprivileged_port_start=443` or change this
+#   mapping to "8443:5601" and set PORT=8443 in stack.meta.
+#
+# Simplifications vs upstream (deliberate, single-node onsite):
+#   - manager ossec.conf is NOT overridden; the image's default standalone
+#     config is correct for a single-node manager.
+#   - Credentials are the Wazuh demo defaults (admin / SecretPassword). Fine for
+#     ad-hoc onsite IR; rotate for anything persistent.
+#
+# NOT brought up: validated by parse/config only (images are multi-GB). A full
+#   `up` was NOT performed.
+
+services:
+  wazuh-certs-generator:
+    image: wazuh/wazuh-certs-generator:0.0.5
+    hostname: wazuh-certs-generator
+    restart: "no"
+    # Run the official generator, then make the cert dir traversable (the tool
+    # leaves it mode 500/root, which blocks the non-root service UIDs).
+    entrypoint: ["/bin/bash", "-c", "/entrypoint.sh && chmod 555 /certificates && ls -la /certificates"]
+    environment:
+      - CERT_TOOL_VERSION=4.14
+    configs:
+      - source: certs_yml
+        target: /config/certs.yml
+    volumes:
+      - wazuh_certs:/certificates
+
+  wazuh.indexer:
+    image: wazuh/wazuh-indexer:4.14.12
+    hostname: wazuh.indexer
+    restart: always
+    depends_on:
+      wazuh-certs-generator:
+        condition: service_completed_successfully
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    ports:
+      - "9200:9200"
+    environment:
+      - "OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g"
+    configs:
+      - source: indexer_yml
+        target: /usr/share/wazuh-indexer/config/opensearch.yml
+      - source: internal_users_yml
+        target: /usr/share/wazuh-indexer/config/opensearch-security/internal_users.yml
+    volumes:
+      - wazuh-indexer-data:/var/lib/wazuh-indexer
+      - wazuh_certs:/usr/share/wazuh-indexer/config/certs
+
+  wazuh.manager:
+    image: wazuh/wazuh-manager:4.14.12
+    hostname: wazuh.manager
+    restart: always
+    depends_on:
+      - wazuh.indexer
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 655360
+        hard: 655360
+    ports:
+      - "1514:1514"
+      - "1515:1515"
+      - "514:514/udp"
+      - "55000:55000"
+    environment:
+      - INDEXER_URL=https://wazuh.indexer:9200
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=SecretPassword
+      - FILEBEAT_SSL_VERIFICATION_MODE=full
+      # root-ca-manager.pem + manager certs are the uid-999-owned copies.
+      - SSL_CERTIFICATE_AUTHORITIES=/etc/ssl/wazuh/root-ca-manager.pem
+      - SSL_CERTIFICATE=/etc/ssl/wazuh/wazuh.manager.pem
+      - SSL_KEY=/etc/ssl/wazuh/wazuh.manager-key.pem
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=MyS3cr37P450r.*-
+    volumes:
+      - wazuh_api_configuration:/var/ossec/api/configuration
+      - wazuh_etc:/var/ossec/etc
+      - wazuh_logs:/var/ossec/logs
+      - wazuh_queue:/var/ossec/queue
+      - wazuh_var_multigroups:/var/ossec/var/multigroups
+      - wazuh_integrations:/var/ossec/integrations
+      - wazuh_active_response:/var/ossec/active-response/bin
+      - wazuh_agentless:/var/ossec/agentless
+      - wazuh_wodles:/var/ossec/wodles
+      - filebeat_etc:/etc/filebeat
+      - filebeat_var:/var/lib/filebeat
+      - wazuh_certs:/etc/ssl/wazuh
+
+  wazuh.dashboard:
+    image: wazuh/wazuh-dashboard:4.14.12
+    hostname: wazuh.dashboard
+    restart: always
+    depends_on:
+      - wazuh.indexer
+    ports:
+      - "443:5601"
+    environment:
+      - INDEXER_USERNAME=admin
+      - INDEXER_PASSWORD=SecretPassword
+      - WAZUH_API_URL=https://wazuh.manager
+      - DASHBOARD_USERNAME=kibanaserver
+      - DASHBOARD_PASSWORD=kibanaserver
+      - API_USERNAME=wazuh-wui
+      - API_PASSWORD=MyS3cr37P450r.*-
+    configs:
+      - source: dashboard_yml
+        target: /usr/share/wazuh-dashboard/config/opensearch_dashboards.yml
+      - source: wazuh_yml
+        target: /usr/share/wazuh-dashboard/data/wazuh/config/wazuh.yml
+    volumes:
+      - wazuh_certs:/usr/share/wazuh-dashboard/certs
+      - wazuh-dashboard-config:/usr/share/wazuh-dashboard/data/wazuh/config
+      - wazuh-dashboard-custom:/usr/share/wazuh-dashboard/plugins/wazuh/public/assets/custom
+    links:
+      - wazuh.indexer:wazuh.indexer
+      - wazuh.manager:wazuh.manager
+
+configs:
+  certs_yml:
+    content: |
+      nodes:
+        indexer:
+          - name: wazuh.indexer
+            ip: wazuh.indexer
+        server:
+          - name: wazuh.manager
+            ip: wazuh.manager
+        dashboard:
+          - name: wazuh.dashboard
+            ip: wazuh.dashboard
+
+  indexer_yml:
+    content: |
+      network.host: "0.0.0.0"
+      node.name: "wazuh.indexer"
+      cluster.name: "wazuh-cluster"
+      path.data: /var/lib/wazuh-indexer
+      path.logs: /var/log/wazuh-indexer
+      discovery.type: single-node
+      compatibility.override_main_response_version: true
+      plugins.security.ssl.http.pemcert_filepath: /usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem
+      plugins.security.ssl.http.pemkey_filepath: /usr/share/wazuh-indexer/config/certs/wazuh.indexer-key.pem
+      plugins.security.ssl.http.pemtrustedcas_filepath: /usr/share/wazuh-indexer/config/certs/root-ca.pem
+      plugins.security.ssl.transport.pemcert_filepath: /usr/share/wazuh-indexer/config/certs/wazuh.indexer.pem
+      plugins.security.ssl.transport.pemkey_filepath: /usr/share/wazuh-indexer/config/certs/wazuh.indexer-key.pem
+      plugins.security.ssl.transport.pemtrustedcas_filepath: /usr/share/wazuh-indexer/config/certs/root-ca.pem
+      plugins.security.ssl.http.enabled: true
+      plugins.security.ssl.transport.enforce_hostname_verification: false
+      plugins.security.ssl.transport.resolve_hostname: false
+      plugins.security.ssl.http.enabled_ciphers:
+        - "TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256"
+        - "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384"
+        - "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256"
+        - "TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384"
+      plugins.security.ssl.http.enabled_protocols:
+        - "TLSv1.2"
+      plugins.security.authcz.admin_dn:
+      - "CN=admin,OU=Wazuh,O=Wazuh,L=California,C=US"
+      plugins.security.check_snapshot_restore_write_privileges: true
+      plugins.security.enable_snapshot_restore_privilege: true
+      plugins.security.nodes_dn:
+      - "CN=wazuh.indexer,OU=Wazuh,O=Wazuh,L=California,C=US"
+      plugins.security.restapi.roles_enabled:
+      - "all_access"
+      - "security_rest_api_access"
+      plugins.security.system_indices.enabled: true
+      plugins.security.system_indices.indices: [".opendistro-alerting-config", ".opendistro-alerting-alert*", ".opendistro-anomaly-results*", ".opendistro-anomaly-detector*", ".opendistro-anomaly-checkpoints", ".opendistro-anomaly-detection-state", ".opendistro-reports-*", ".opendistro-notifications-*", ".opendistro-notebooks", ".opensearch-observability", ".opendistro-asynchronous-search-response*", ".replication-metadata-store"]
+      plugins.security.allow_default_init_securityindex: true
+      cluster.routing.allocation.disk.threshold_enabled: false
+
+  internal_users_yml:
+    content: |
+      ---
+      _meta:
+        type: "internalusers"
+        config_version: 2
+      # Bcrypt hashes: every literal '$' is doubled to '$$' so Compose variable
+      # interpolation leaves the hash intact (otherwise admin login breaks).
+      admin:
+        hash: "$$2y$$12$$K/SpwjtB.wOHJ/Nc6GVRDuc1h0rM1DfvziFRNPtk27P.c4yDr9njO"
+        reserved: true
+        backend_roles:
+        - "admin"
+        description: "Demo admin user"
+      kibanaserver:
+        hash: "$$2a$$12$$4AcgAt3xwOWadA5s5blL6ev39OXDNhmOesEoo33eZtrq2N0YrU3H."
+        reserved: true
+        description: "Demo kibanaserver user"
+      kibanaro:
+        hash: "$$2a$$12$$JJSXNfTowz7Uu5ttXfeYpeYE0arACvcwlPBStB1F.MI7f0U9Z4DGC"
+        reserved: false
+        backend_roles:
+        - "kibanauser"
+        - "readall"
+        attributes:
+          attribute1: "value1"
+          attribute2: "value2"
+          attribute3: "value3"
+        description: "Demo kibanaro user"
+      logstash:
+        hash: "$$2a$$12$$u1ShR4l4uBS3Uv59Pa2y5.1uQuZBrZtmNfqB3iM/.jL0XoV9sghS2"
+        reserved: false
+        backend_roles:
+        - "logstash"
+        description: "Demo logstash user"
+      readall:
+        hash: "$$2a$$12$$ae4ycwzwvLtZxwZ82RmiEunBbIPiAmGZduBAjKN0TXdwQFtCwARz2"
+        reserved: false
+        backend_roles:
+        - "readall"
+        description: "Demo readall user"
+      snapshotrestore:
+        hash: "$$2y$$12$$DpwmetHKwgYnorbgdvORCenv4NAK8cPUg8AI6pxLCuWf/ALc0.v7W"
+        reserved: false
+        backend_roles:
+        - "snapshotrestore"
+        description: "Demo snapshotrestore user"
+
+  dashboard_yml:
+    content: |
+      server.host: 0.0.0.0
+      server.port: 5601
+      opensearch.hosts: https://wazuh.indexer:9200
+      opensearch.ssl.verificationMode: certificate
+      opensearch.requestHeadersWhitelist: ["securitytenant","Authorization"]
+      opensearch_security.multitenancy.enabled: false
+      opensearch_security.readonly_mode.roles: ["kibana_read_only"]
+      server.ssl.enabled: true
+      server.ssl.key: "/usr/share/wazuh-dashboard/certs/wazuh.dashboard-key.pem"
+      server.ssl.certificate: "/usr/share/wazuh-dashboard/certs/wazuh.dashboard.pem"
+      opensearch.ssl.certificateAuthorities: ["/usr/share/wazuh-dashboard/certs/root-ca.pem"]
+      uiSettings.overrides.defaultRoute: /app/wz-home
+      opensearch_security.cookie.ttl: 900000
+      opensearch_security.session.ttl: 900000
+      opensearch_security.session.keepalive: true
+
+  wazuh_yml:
+    content: |
+      hosts:
+        - 1513629884013:
+            url: "https://wazuh.manager"
+            port: 55000
+            username: wazuh-wui
+            password: "MyS3cr37P450r.*-"
+            run_as: true
+
+volumes:
+  wazuh_api_configuration:
+  wazuh_etc:
+  wazuh_logs:
+  wazuh_queue:
+  wazuh_var_multigroups:
+  wazuh_integrations:
+  wazuh_active_response:
+  wazuh_agentless:
+  wazuh_wodles:
+  filebeat_etc:
+  filebeat_var:
+  wazuh-indexer-data:
+  wazuh-dashboard-config:
+  wazuh-dashboard-custom:
+  wazuh_certs:

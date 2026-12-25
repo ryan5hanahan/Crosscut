@@ -1,0 +1,37 @@
+#!/bin/bash
+# Timesketch one-time config generation — run automatically by crosscut-stack
+# before the first `up` (cwd is the writable working copy of this stack dir).
+# Replicates upstream deploy_timesketch.sh, pinned to the same release ref as the
+# image. Idempotent: if timesketch.conf already exists the config is done — leave
+# it (preserves the generated SECRET_KEY and the operator's data).
+set -euo pipefail
+
+C=etc/timesketch/timesketch.conf
+[ -f "$C" ] && { echo "   Timesketch config already present — skipping."; exit 0; }
+
+REF=20261014   # == the pinned timesketch image tag, so config matches the image
+BASE="https://raw.githubusercontent.com/google/timesketch/${REF}"
+PGPW="timesketch-crosscut"   # MUST match the postgres service env in compose.yaml
+
+echo "   generating Timesketch config from upstream @${REF} (needs internet)…"
+mkdir -p etc/timesketch/sigma/rules
+# Supporting files first; timesketch.conf LAST so its presence => all fetched OK.
+for f in tags.yaml plaso.mappings generic.mappings regex_features.yaml \
+         winevt_features.yaml ontology.yaml intelligence_tag_metadata.yaml \
+         sigma_config.yaml plaso_formatters.yaml context_links.yaml; do
+  curl -fsSL "$BASE/data/$f" -o "etc/timesketch/$f"
+done
+curl -fsSL "$BASE/data/sigma/rules/lnx_susp_zmap.yml" -o etc/timesketch/sigma/rules/lnx_susp_zmap.yml
+curl -fsSL "$BASE/data/timesketch.conf" -o "$C.tmp"
+
+SECRET_KEY="$(< /dev/urandom tr -dc A-Za-z0-9 | head -c 32)"
+sed -i.bak 's#SECRET_KEY = "<KEY_GOES_HERE>"#SECRET_KEY = "'"$SECRET_KEY"'"#' "$C.tmp"
+sed -i.bak 's#postgresql://<USERNAME>:<PASSWORD>@localhost#postgresql://timesketch:'"$PGPW"'@postgres:5432#' "$C.tmp"
+sed -i.bak 's#^UPLOAD_ENABLED = False#UPLOAD_ENABLED = True#' "$C.tmp"
+sed -i.bak 's#^UPLOAD_FOLDER = "/tmp"#UPLOAD_FOLDER = "/usr/share/timesketch/upload"#' "$C.tmp"
+sed -i.bak 's#^CELERY_BROKER_URL =.*#CELERY_BROKER_URL = "redis://redis:6379"#' "$C.tmp"
+sed -i.bak 's#^CELERY_RESULT_BACKEND =.*#CELERY_RESULT_BACKEND = "redis://redis:6379"#' "$C.tmp"
+rm -f "$C.tmp.bak"
+mv "$C.tmp" "$C"   # atomic finalize: timesketch.conf appears only when complete
+echo "   Timesketch config ready. After 'up', create the admin user with:"
+echo "     podman exec -it timesketch-web tsctl create-user admin"

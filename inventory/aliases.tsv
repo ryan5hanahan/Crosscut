@@ -1,0 +1,20 @@
+# Same-tool name variants across sources (dropped_id<TAB>canonical_id). Merged at
+# build time; overlays for the dropped id follow the canonical. Separator/case
+# variants (7-zip,sleuth-kit,...) are handled automatically and need no entry.
+aeskeyfinder	aeskeyfind
+rsakeyfinder	rsakeyfind
+afflib-tools	afftools
+libewf-tools	ewftools
+binwalk3	binwalk
+rizin-cutter	cutter
+ettercap-graphical	ettercap
+thc-hydra	hydra
+john-the-ripper	john
+netcat-openbsd	netcat
+nmap-ncat	ncat
+ophcrack-cli	ophcrack
+proxychains-ng	proxychains
+proxychains4	proxychains
+upx-ucl	upx
+wireshark-cli	tshark
+zulupolkit	zulucrypt-gui

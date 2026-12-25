@@ -1,0 +1,20 @@
+# Build artifacts, repos, images, gate evidence — all regenerated.
+/out/
+*.rpm
+*.srpm
+*.iso
+*.qcow2
+
+# Local backups snapshot (kept out of history).
+/backups/
+
+# --- public repo: exclude vendored UPSTREAM source tarballs (fetched at build) ---
+# Our own generated build inputs are force-kept below.
+packages/*.tar.gz
+packages/*.zip
+packages/*/*.tar.gz
+packages/*/*.zip
+!packages/crosscut-menu/menudata.tar.gz
+!packages/crosscut-menu/stacks.tar.gz
+!packages/crosscut-extras/extras.d.tar.gz
+.DS_Store
