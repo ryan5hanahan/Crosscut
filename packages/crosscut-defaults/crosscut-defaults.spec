@@ -12,7 +12,7 @@
 
 Name:           crosscut-defaults
 Version:        45
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Secure-by-default system configuration for Crosscut
 
 License:        MIT
@@ -26,6 +26,10 @@ Source3:        crosscut-defaults.sh
 Source4:        skel-crosscut.sh
 Source5:        crosscut-resolved.conf
 Source6:        skel-zshrc
+Source7:        crosscut-forensic
+Source8:        crosscut-forensic.service
+Source9:        crosscut-forensic-ro
+Source10:       60-crosscut-forensic-ro.rules
 
 BuildRequires:  systemd-rpm-macros
 
@@ -53,6 +57,12 @@ enforcing and no custom policy is shipped [S1].
 %install
 # systemd preset (disable listeners by default).
 install -D -m 0644 %{SOURCE0} %{buildroot}%{_presetdir}/85-crosscut-defaults.preset
+
+# Forensic zero-write enforcement (SPEC F24): script + unit + udev hot-plug rule.
+install -D -m 0755 %{SOURCE7} %{buildroot}%{_libexecdir}/crosscut-forensic
+install -D -m 0644 %{SOURCE8} %{buildroot}%{_unitdir}/crosscut-forensic.service
+install -D -m 0755 %{SOURCE9} %{buildroot}%{_libexecdir}/crosscut-forensic-ro
+install -D -m 0644 %{SOURCE10} %{buildroot}%{_udevrulesdir}/60-crosscut-forensic-ro.rules
 
 # sysusers.d: 'wireshark' system group.
 install -D -m 0644 %{SOURCE1} %{buildroot}%{_sysusersdir}/crosscut-wireshark.conf
@@ -187,6 +197,10 @@ fi
 
 %files
 %{_presetdir}/85-crosscut-defaults.preset
+%{_libexecdir}/crosscut-forensic
+%{_libexecdir}/crosscut-forensic-ro
+%{_unitdir}/crosscut-forensic.service
+%{_udevrulesdir}/60-crosscut-forensic-ro.rules
 %{_sysusersdir}/crosscut-wireshark.conf
 %{_prefix}/lib/firewalld/zones/crosscut.xml
 %config(noreplace) %{_sysconfdir}/profile.d/crosscut-defaults.sh
@@ -220,6 +234,11 @@ fi
 %{_datadir}/wordlists/rockyou.txt
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
+- Add forensic zero-write mode (SPEC F24): crosscut-forensic.service (gated on the
+  crosscut.forensic kernel cmdline) swapoff + blockdev --setro every disk before
+  local-fs/swap, stops NetworkManager/udisks; udev rule write-blocks hot-plugged
+  disks. Inert without the flag, so safe in every image.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-2
 - Randomize MAC per connection by default (Wi-Fi + Ethernet) for opsec on
   client networks; override per-connection in NetworkManager when needed.

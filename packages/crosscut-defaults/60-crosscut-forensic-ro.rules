@@ -1,0 +1,3 @@
+# In crosscut forensic mode, write-block every newly-added whole disk at add time
+# (the helper checks the kernel cmdline, so this is inert in a normal boot).
+ACTION=="add", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", KERNEL=="sd*|nvme*|vd*|mmcblk*", RUN+="/usr/libexec/crosscut-forensic-ro %k"

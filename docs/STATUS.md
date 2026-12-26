@@ -16,7 +16,7 @@
 
 ## Full stable v1 — honest open gaps
 The appliance is fully usable for the owner's **private daily-use profile** now. For **full stable v1** per REQUIREMENTS/SPEC, these mandatory items are not yet done:
-- **F24** forensic live mode (zero-write evidence) and **F10/F25** ephemeral + encrypted-persistent USB sessions (WORKPLAN P2: TF.6/TG.6) — not built.
+- **F24** forensic live mode — enforcement **built** (crosscut-defaults 45-3: `crosscut-forensic.service`, gated on the `crosscut.forensic` kernel cmdline, `swapoff` + `blockdev --setro` every disk before local-fs/swap + stops NetworkManager/udisks; udev rule write-blocks hot-plugged disks). **Pending:** a dedicated GRUB entry on the live ISO and the qemu zero-write verification (`make test-field`, TG.6). **F10/F25** ephemeral + encrypted-persistent USB sessions — not yet built.
 - **P4 release engineering** — RPM/metadata **signing**, SBOM, signed-snapshot update path (G2) and provenance (G5) — not started (release key deferred).
 - **SELinux enforcing** — still boots `selinux=0` (needs an SELinux-capable builder).
 - **TB.4** per-tool known-output test IDs and **TG.4** final profile reconciliation (zero unresolved in-scope rows, 100% core passes).

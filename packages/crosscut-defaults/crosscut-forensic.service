@@ -1,0 +1,17 @@
+[Unit]
+Description=crosscut forensic zero-write enforcement (SPEC F24)
+Documentation=https://github.com/ryan5hanahan/Crosscut
+DefaultDependencies=no
+After=systemd-udevd.service
+Before=sysinit.target local-fs-pre.target swap.target network-pre.target
+ConditionKernelCommandLine=crosscut.forensic
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/crosscut-forensic
+StandardOutput=journal+console
+StandardError=journal+console
+
+[Install]
+WantedBy=sysinit.target

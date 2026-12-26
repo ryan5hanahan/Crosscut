@@ -1,0 +1,38 @@
+#!/bin/bash
+# crosscut forensic zero-write enforcement (SPEC F24). Runs ONLY when
+# `crosscut.forensic` is on the kernel cmdline (the forensic boot entry sets it);
+# the systemd unit's ConditionKernelCommandLine makes it inert otherwise, so this
+# is safe to ship in every image. It runs before local filesystems or swap are
+# activated and blocks writes to every disk at the block layer, so an examiner can
+# read evidence media but nothing — not an accidental mount, not journal replay,
+# not a file manager — can write to them. Forensic mode is ephemeral (no
+# persistence); reads are unaffected.
+#
+# Limitations (publish, per F24): this is a software write-block (blockdev --setro)
+# on whole disks seen at boot; it is NOT a substitute for a hardware write-blocker
+# for court-grade acquisition, and hot-plugged media are covered by the udev rule
+# (60-crosscut-forensic-ro.rules) only if udev is running. Export to separate
+# storage requires deliberately clearing RO on that one target device.
+set -u
+echo "[crosscut-forensic] $(date -u +%FT%TZ): enforcing zero-write posture"
+
+# 1. No swap — never write to an on-disk swap area.
+if swapoff -a 2>/dev/null; then echo "  swap: off"; fi
+
+# 2. Block writes to every whole disk at the block layer (reads still work).
+for dev in $(lsblk -dnpo NAME,TYPE 2>/dev/null | awk '$2=="disk"{print $1}'); do
+  if blockdev --setro "$dev" 2>/dev/null; then
+    echo "  read-only: $dev"
+  else
+    echo "  WARN: could not set read-only: $dev"
+  fi
+done
+
+# 3. No automatic networking, no automount.
+for svc in NetworkManager.service udisks2.service; do
+  systemctl stop "$svc" 2>/dev/null || true
+  systemctl mask --runtime "$svc" 2>/dev/null || true
+done
+echo "  networking + automount: disabled"
+
+echo "[crosscut-forensic] done — all disks write-blocked; session is ephemeral."

@@ -66,3 +66,8 @@ disable systemd-networkd.socket
 # what actually keeps them off [S2].
 disable strongswan.service
 disable strongswan-starter.service
+
+# Forensic zero-write enforcement (SPEC F24). Enabled always but INERT unless
+# `crosscut.forensic` is on the kernel cmdline (ConditionKernelCommandLine in the
+# unit); the forensic boot entry sets that flag.
+enable crosscut-forensic.service

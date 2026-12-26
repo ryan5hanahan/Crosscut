@@ -14,7 +14,7 @@
 Name:           crosscut-extras
 # Derived from RELEASEVER; bump Release as the monotonic revision (SPEC §5).
 Version:        45
-Release:        9%{?dist}
+Release:        10%{?dist}
 Summary:        Consent-based fetcher for licence-blocked security tools
 
 License:        MIT
@@ -95,6 +95,8 @@ install -D -m 0755 %{SOURCE7} %{buildroot}%{_datadir}/crosscut/extras-scripts/in
 %{_datadir}/crosscut/extras-scripts/*.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-10
+- Add Signal Desktop + Telegram Desktop recipes (flatpak, Flathub).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-9
 - Prefer uv (uv tool install, system Python) over pipx for Python extras, pipx
   fallback; installed_p detects uv-installed tools. Add bbrf (Bug Bounty Recon
