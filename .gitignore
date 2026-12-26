@@ -16,6 +16,7 @@ packages/*/*.tar.gz
 packages/*/*.zip
 !packages/crosscut-menu/menudata.tar.gz
 !packages/crosscut-menu/stacks.tar.gz
+!packages/crosscut-menu/playbooks-docs.tar.gz
 !packages/crosscut-extras/extras.d.tar.gz
 .DS_Store
 
