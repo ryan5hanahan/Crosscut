@@ -269,6 +269,10 @@ RSYNC
        --kiwi-file=Fedora.kiwi \
        system build --description . --target-dir "$build"
 
+  # Add the dedicated FORENSIC (zero-write) boot entry to the live ISO grub menu
+  # (clones the default entry + crosscut.forensic rd.live.overlay.readonly) [F24].
+  for _iso in "$build"/*.iso; do [ -e "$_iso" ] && bash /src/image/add-forensic-bootentry.sh "$_iso"; done
+
   dest=/src/out/liveiso/$ARCH
   mkdir -p "$dest"
   find "$build" -maxdepth 1 -type f \
