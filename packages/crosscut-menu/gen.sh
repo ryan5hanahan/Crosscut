@@ -362,6 +362,20 @@ Terminal=true
 Categories=X-crosscut-system;
 Keywords=playbook;hacktricks;payloads;gtfobins;lolbas;wstg;cheatsheet;reference;
 EOF
+cat > "$root/applications/crosscut-playbooks-browse.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Browse Playbooks
+GenericName=Open the playbooks folder
+Comment=Open the installed offline playbooks in the file manager (install them first via Playbooks)
+TryExec=crosscut-playbooks
+Exec=crosscut-playbooks open
+Icon=folder-documents
+Terminal=false
+Categories=X-crosscut-system;
+Keywords=playbook;browse;read;hacktricks;payloads;gtfobins;lolbas;wstg;reference;
+EOF
 cat > "$root/applications/crosscut-stack-bbrf.desktop" <<EOF
 [Desktop Entry]
 Type=Application
@@ -475,6 +489,7 @@ menu="$root/xdg/menus/applications-merged/crosscut.menu"
 	printf '      <Include><Filename>crosscut-engagement.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-engagement-bb.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-playbooks.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-playbooks-browse.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-stack-bbrf.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-welcome.desktop</Filename></Include>\n'
 	printf '      <Include><Category>X-crosscut-extras</Category></Include>\n'

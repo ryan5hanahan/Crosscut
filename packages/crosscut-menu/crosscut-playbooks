@@ -38,6 +38,7 @@ crosscut-playbooks — offline pentest / bug-bounty references in $PB
   install <name|all>   shallow-clone a reference (or all)
   update  <name|all>   refresh to latest
   search <term>        grep (case-insensitive) across installed references
+  open                 open the references folder in the file manager
   add <name> <giturl>  register your OWN repo (persisted to $CONF)
   remove <name>        unregister a custom repo (clone left on disk)
   serve                serve $PB at http://localhost:8088 (raw files)
@@ -103,6 +104,9 @@ case "$cmd" in
     # grep -v exits 1 when it removes the last line, so don't gate mv on it.
     { grep -v "^$n|" "$CONF" || true; } > "$CONF.tmp"; mv "$CONF.tmp" "$CONF"
     echo ">> unregistered $n. Its clone (if any) is left at $PB/$n — rm -rf to delete." ;;
+  open)
+    d="$PB"; { [ -d "$PB" ] && [ -n "$(ls -A "$PB" 2>/dev/null)" ]; } || d="$SHIPPED"
+    command -v xdg-open >/dev/null 2>&1 && xdg-open "$d" >/dev/null 2>&1 || echo "$d" ;;
   serve)
     [ -d "$PB" ] || { echo "no references yet — run: crosscut-playbooks install all" >&2; exit 1; }
     echo ">> serving $PB at http://localhost:8088 (Ctrl-C to stop)"

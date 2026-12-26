@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        15%{?dist}
+Release:        16%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -119,6 +119,10 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-16
+- crosscut-playbooks: add `open` subcommand + "Browse Playbooks" menu entry so
+  installed playbooks are reachable from the menu (opens ~/playbooks in the file
+  manager; falls back to the shipped docs).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-15
 - Add BBRF backend stack (CouchDB 3.5.4, crosscut-stack bbrf) + menu entry under
   Crosscut; the bbrf client ships as a pipx/uv Extra.
