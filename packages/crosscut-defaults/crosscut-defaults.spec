@@ -12,7 +12,7 @@
 
 Name:           crosscut-defaults
 Version:        45
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        Secure-by-default system configuration for Crosscut
 
 License:        MIT
@@ -31,6 +31,7 @@ Source8:        crosscut-forensic.service
 Source9:        crosscut-forensic-ro
 Source10:       60-crosscut-forensic-ro.rules
 Source11:       crosscut-pkgcompat
+Source12:       crosscut-no-floppy.conf
 
 BuildRequires:  systemd-rpm-macros
 
@@ -61,6 +62,7 @@ install -D -m 0644 %{SOURCE0} %{buildroot}%{_presetdir}/85-crosscut-defaults.pre
 
 # Forensic zero-write enforcement (SPEC F24): script + unit + udev hot-plug rule.
 install -D -m 0755 %{SOURCE11} %{buildroot}%{_bindir}/crosscut-pkgcompat
+install -D -m 0644 %{SOURCE12} %{buildroot}%{_sysconfdir}/modprobe.d/crosscut-no-floppy.conf
 install -D -m 0755 %{SOURCE7} %{buildroot}%{_libexecdir}/crosscut-forensic
 install -D -m 0644 %{SOURCE8} %{buildroot}%{_unitdir}/crosscut-forensic.service
 install -D -m 0755 %{SOURCE9} %{buildroot}%{_libexecdir}/crosscut-forensic-ro
@@ -210,6 +212,7 @@ fi
 %files
 %{_presetdir}/85-crosscut-defaults.preset
 %{_bindir}/crosscut-pkgcompat
+%{_sysconfdir}/modprobe.d/crosscut-no-floppy.conf
 %{_libexecdir}/crosscut-forensic
 %{_libexecdir}/crosscut-forensic-ro
 %{_unitdir}/crosscut-forensic.service
@@ -247,6 +250,9 @@ fi
 %{_datadir}/wordlists/rockyou.txt
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-6
+- Blacklist the legacy floppy module (modprobe.d) so VMs never show a phantom
+  /dev/fd0 floppy (USB floppies unaffected).
 * Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-5
 - Add apt/apt-get/pacman -> dnf compatibility shim (crosscut-pkgcompat) for
   Kali/Ubuntu/Arch users; translate-and-teach (prints the dnf command), symlinked
