@@ -9,7 +9,7 @@
 # ponytail: a name|url table + git + grep. No renderer, no service. `search` is the
 # feature that matters; add rendering only if someone actually asks.
 set -euo pipefail
-PB="${CROSSCUT_PLAYBOOKS:-$HOME/playbooks}"
+PB="${CROSSCUT_PLAYBOOKS:-${PLAYBOOKS:-$HOME/playbooks}}"
 # Your own repos go here (name|giturl per line), managed with `add`/`remove`.
 CONF="${XDG_CONFIG_HOME:-$HOME/.config}/crosscut/playbooks.list"
 # crosscut-authored docs baked into the image (always present, no fetch needed).
@@ -38,6 +38,7 @@ crosscut-playbooks — offline pentest / bug-bounty references in $PB
   install <name|all>   shallow-clone a reference (or all)
   update  <name|all>   refresh to latest
   search <term>        grep (case-insensitive) across installed references
+  read [name|path]     render a playbook (or browse a dir) with glow in the terminal
   open                 open the references folder in the file manager
   add <name> <giturl>  register your OWN repo (persisted to $CONF)
   remove <name>        unregister a custom repo (clone left on disk)
@@ -104,6 +105,14 @@ case "$cmd" in
     # grep -v exits 1 when it removes the last line, so don't gate mv on it.
     { grep -v "^$n|" "$CONF" || true; } > "$CONF.tmp"; mv "$CONF.tmp" "$CONF"
     echo ">> unregistered $n. Its clone (if any) is left at $PB/$n — rm -rf to delete." ;;
+  read)
+    f="${1:-$PB}"
+    [ -e "$f" ] || for b in "$PB/$f" "$PB/$f.md" "$SHIPPED/$f" "$SHIPPED/$f.md"; do [ -e "$b" ] && { f="$b"; break; }; done
+    if command -v glow >/dev/null 2>&1; then
+      [ -d "$f" ] && glow "$f" || glow -p "$f"
+    else
+      echo "glow not installed (sudo dnf install glow) — showing raw:" >&2; "${PAGER:-less}" "$f"
+    fi ;;
   open)
     d="$PB"; { [ -d "$PB" ] && [ -n "$(ls -A "$PB" 2>/dev/null)" ]; } || d="$SHIPPED"
     command -v xdg-open >/dev/null 2>&1 && xdg-open "$d" >/dev/null 2>&1 || echo "$d" ;;

@@ -12,7 +12,7 @@
 
 Name:           crosscut-defaults
 Version:        45
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        Secure-by-default system configuration for Crosscut
 
 License:        MIT
@@ -234,6 +234,8 @@ fi
 %{_datadir}/wordlists/rockyou.txt
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-4
+- Export $PLAYBOOKS (offline playbooks dir) in profile.d, like $WORDLISTS/$SECLISTS.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
 - Add forensic zero-write mode (SPEC F24): crosscut-forensic.service (gated on the
   crosscut.forensic kernel cmdline) swapoff + blockdev --setro every disk before

@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        16%{?dist}
+Release:        18%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -119,6 +119,12 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-18
+- crosscut-playbooks honors $PLAYBOOKS (exported by crosscut-defaults) as the
+  canonical dir override (CROSSCUT_PLAYBOOKS still wins for back-compat).
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-17
+- crosscut-playbooks: add `read` subcommand (render a playbook/dir with glow in
+  the terminal; glow added to the image).
 * Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-16
 - crosscut-playbooks: add `open` subcommand + "Browse Playbooks" menu entry so
   installed playbooks are reachable from the menu (opens ~/playbooks in the file

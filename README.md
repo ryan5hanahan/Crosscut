@@ -371,7 +371,7 @@ closed**:
 Root is requested **only for the install step**, never for the download. A
 recipe with unverified URL/checksum carries `TODO_VERIFY=1`: it shows as
 `available*` in the list and **install is refused until pinned**. There is a
-`yad` GUI (`crosscut-extras-gui`) over the same engine. ~66 recipes ship today
+`yad` GUI (`crosscut-extras-gui`) over the same engine. ~69 recipes ship today
 (Burp Suite is the fully-pinned worked example; also Metasploit, Nessus, Maltego,
 Ghidra, IDA Free, VS Code/VSCodium, PowerShell, SecLists, the C2 frameworks
 Sliver / Merlin / Mythic / Empire, note tools, and more).
@@ -541,11 +541,14 @@ included.
   HackTricks alone is large): `crosscut-playbooks install all` shallow-clones them
   into `~/playbooks`, `… update` refreshes, `… search <term>` greps across all of
   them (the point: full-text lookup with no/untrusted internet during an
-  engagement), `… serve` exposes them at `http://localhost:8088`. Menu entry
-  "Playbooks (offline refs)" under Crosscut. Override the dir with
-  `$CROSSCUT_PLAYBOOKS`. **Add your own:** `crosscut-playbooks add <name> <giturl>`
+  engagement). Read them with `… read [name]` (rendered in the terminal via **glow**),
+  `… open` (file manager), or `… serve` (`http://localhost:8088`); `$PLAYBOOKS`
+  (exported like `$WORDLISTS`) points at the dir, so you can also browse it in Obsidian
+  or any editor. Two menu entries under Crosscut: **Playbooks (offline refs)** (CLI)
+  and **Browse Playbooks** (opens the folder). A crosscut-authored **redirectors**
+  playbook ships baked in. **Add your own:** `crosscut-playbooks add <name> <giturl>`
   registers a custom repo (persisted to `~/.config/crosscut/playbooks.list`), and any
-  plain files you drop under `~/playbooks/<dir>` are searched too.
+  plain files you drop under `$PLAYBOOKS/<dir>` are searched too.
 - **Self-hosted OOB (interactsh).** `infra/interactsh/` is a Terraform/OpenTofu
   module that stands up your own interactsh server on a domain you control (AWS by
   default: EC2 + Elastic IP + Route53 subdomain delegation; pinned `interactsh-server`

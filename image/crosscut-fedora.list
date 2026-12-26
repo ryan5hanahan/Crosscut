@@ -306,3 +306,4 @@ wireguard-tools
 java-latest-openjdk-headless
 git
 uv
+glow

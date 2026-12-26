@@ -10,3 +10,8 @@ umask 027
 # e.g. `ffuf -w $WORDLISTS/rockyou.txt` or `hydra -P $SECLISTS/Passwords/...`.
 export WORDLISTS=/usr/share/wordlists
 export SECLISTS=/usr/share/seclists
+
+# Offline pentest/bug-bounty playbooks (HackTricks, PayloadsAllTheThings, …),
+# fetched via `crosscut-playbooks install`. Per-user; point Obsidian/your editor
+# here, `cd $PLAYBOOKS`, or `crosscut-playbooks read`. CROSSCUT_PLAYBOOKS overrides.
+export PLAYBOOKS="${CROSSCUT_PLAYBOOKS:-$HOME/playbooks}"
