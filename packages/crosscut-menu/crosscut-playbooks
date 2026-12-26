@@ -10,8 +10,12 @@
 # feature that matters; add rendering only if someone actually asks.
 set -euo pipefail
 PB="${CROSSCUT_PLAYBOOKS:-$HOME/playbooks}"
+# Your own repos go here (name|giturl per line), managed with `add`/`remove`.
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/crosscut/playbooks.list"
+# crosscut-authored docs baked into the image (always present, no fetch needed).
+SHIPPED="${CROSSCUT_PLAYBOOKS_SHIPPED:-/usr/share/crosscut/playbooks}"
 
-repos() {
+builtin_repos() {
   cat <<'EOF'
 hacktricks|https://github.com/HackTricks-wiki/hacktricks
 hacktricks-cloud|https://github.com/HackTricks-wiki/hacktricks-cloud
@@ -21,7 +25,10 @@ lolbas|https://github.com/LOLBAS-Project/LOLBAS
 wstg|https://github.com/OWASP/wstg
 EOF
 }
-url_of(){ repos | awk -F'|' -v n="$1" '$1==n{print $2}'; }
+# built-in + your custom repos (blank/# lines in CONF ignored)
+repos(){ builtin_repos; [ -f "$CONF" ] && grep -vE '^[[:space:]]*(#|$)' "$CONF" || true; }
+custom_names(){ [ -f "$CONF" ] && grep -vE '^[[:space:]]*(#|$)' "$CONF" | cut -d'|' -f1 || true; }
+url_of(){ repos | awk -F'|' -v n="$1" '$1==n{print $2; exit}'; }
 names(){ repos | cut -d'|' -f1; }
 
 usage(){ cat <<EOF
@@ -31,10 +38,13 @@ crosscut-playbooks — offline pentest / bug-bounty references in $PB
   install <name|all>   shallow-clone a reference (or all)
   update  <name|all>   refresh to latest
   search <term>        grep (case-insensitive) across installed references
+  add <name> <giturl>  register your OWN repo (persisted to $CONF)
+  remove <name>        unregister a custom repo (clone left on disk)
   serve                serve $PB at http://localhost:8088 (raw files)
   path                 print the references directory
 
 Available: $(names | tr '\n' ' ')
+Tip: drop your own notes as plain files under $PB/<dir> — 'search' greps them too.
 EOF
 }
 
@@ -43,12 +53,21 @@ need_git(){ command -v git >/dev/null 2>&1 || { echo "git is required (not insta
 cmd=${1:-list}; shift || true
 case "$cmd" in
   list)
-    printf '%-18s %-10s %s\n' NAME STATE URL
+    cust=" $(custom_names | tr '\n' ' ') "
+    printf '%-18s %-10s %-7s %s\n' NAME STATE SOURCE URL
     for n in $(names); do
       [ -d "$PB/$n/.git" ] && s=installed || s=-
-      printf '%-18s %-10s %s\n' "$n" "$s" "$(url_of "$n")"
+      case "$cust" in *" $n "*) src=custom ;; *) src=builtin ;; esac
+      printf '%-18s %-10s %-7s %s\n' "$n" "$s" "$src" "$(url_of "$n")"
     done
-    echo; echo "Dir: $PB   (install all with:  crosscut-playbooks install all)" ;;
+    if [ -d "$SHIPPED" ]; then
+      for f in "$SHIPPED"/*.md; do
+        [ -e "$f" ] || continue
+        printf '%-18s %-10s %-7s %s\n' "$(basename "$f" .md)" "shipped" "crosscut" "$SHIPPED"
+      done
+    fi
+    echo; echo "Dir: $PB   (install all with:  crosscut-playbooks install all)"
+    echo "Crosscut docs: $SHIPPED  (always available, already searched)" ;;
   install|update)
     need_git
     sel=${1:?usage: crosscut-playbooks $cmd <name|all>}
@@ -65,9 +84,25 @@ case "$cmd" in
     echo ">> done. Search with:  crosscut-playbooks search <term>" ;;
   search)
     t=${1:?usage: crosscut-playbooks search <term>}
-    [ -d "$PB" ] && [ -n "$(ls -A "$PB" 2>/dev/null)" ] || { echo "no references yet — run: crosscut-playbooks install all" >&2; exit 1; }
-    if command -v rg >/dev/null 2>&1; then rg -i -n --color=always "$t" "$PB"
-    else grep -rin --color=always "$t" "$PB" 2>/dev/null; fi ;;
+    dirs=()
+    [ -d "$PB" ] && [ -n "$(ls -A "$PB" 2>/dev/null)" ] && dirs+=("$PB")
+    [ -d "$SHIPPED" ] && dirs+=("$SHIPPED")
+    [ ${#dirs[@]} -gt 0 ] || { echo "nothing to search — run: crosscut-playbooks install all" >&2; exit 1; }
+    if command -v rg >/dev/null 2>&1; then rg -i -n --color=always "$t" "${dirs[@]}"
+    else grep -rin --color=always "$t" "${dirs[@]}" 2>/dev/null; fi ;;
+  add)
+    n=${1:?usage: crosscut-playbooks add <name> <giturl>}
+    u=${2:?usage: crosscut-playbooks add <name> <giturl>}
+    repos | grep -q "^$n|" && { echo "already registered: $n" >&2; exit 1; }
+    mkdir -p "$(dirname "$CONF")"
+    printf '%s|%s\n' "$n" "$u" >> "$CONF"
+    echo ">> added $n -> $u. Install it:  crosscut-playbooks install $n" ;;
+  remove)
+    n=${1:?usage: crosscut-playbooks remove <name>}
+    [ -f "$CONF" ] && grep -q "^$n|" "$CONF" || { echo "not a custom repo: $n" >&2; exit 1; }
+    # grep -v exits 1 when it removes the last line, so don't gate mv on it.
+    { grep -v "^$n|" "$CONF" || true; } > "$CONF.tmp"; mv "$CONF.tmp" "$CONF"
+    echo ">> unregistered $n. Its clone (if any) is left at $PB/$n — rm -rf to delete." ;;
   serve)
     [ -d "$PB" ] || { echo "no references yet — run: crosscut-playbooks install all" >&2; exit 1; }
     echo ">> serving $PB at http://localhost:8088 (Ctrl-C to stop)"

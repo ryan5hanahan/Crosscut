@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        12%{?dist}
+Release:        14%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -26,6 +26,7 @@ Source13:       crosscut-empire
 Source14:       crosscut-starkiller
 Source15:       crosscut-metasploit
 Source16:       crosscut-playbooks
+Source17:       playbooks-docs.tar.gz
 
 # The one "Install extra tools" entry drives crosscut-extras (default image,
 # separate package). Soft dep: the menu is useful without it, the entry just
@@ -81,6 +82,8 @@ install -D -m 0755 %{SOURCE8} %{buildroot}%{_bindir}/crosscut-wraith
 install -D -m 0755 %{SOURCE9} %{buildroot}%{_bindir}/crosscut-engagement
 install -D -m 0755 %{SOURCE10} %{buildroot}%{_bindir}/crosscut-welcome
 install -D -m 0755 %{SOURCE16} %{buildroot}%{_bindir}/crosscut-playbooks
+install -d %{buildroot}%{_datadir}/crosscut/playbooks
+tar xzf %{SOURCE17} -C %{buildroot}%{_datadir}/crosscut/playbooks
 install -D -m 0755 %{SOURCE11} %{buildroot}%{_bindir}/crosscut-merlin
 install -D -m 0755 %{SOURCE12} %{buildroot}%{_bindir}/crosscut-mythic
 install -D -m 0755 %{SOURCE13} %{buildroot}%{_bindir}/crosscut-empire
@@ -102,6 +105,7 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_bindir}/crosscut-engagement
 %{_bindir}/crosscut-welcome
 %{_bindir}/crosscut-playbooks
+%{_datadir}/crosscut/playbooks
 %{_bindir}/crosscut-merlin
 %{_bindir}/crosscut-mythic
 %{_bindir}/crosscut-empire
@@ -115,6 +119,14 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-14
+- Ship a crosscut-authored redirectors playbook (C2/OOB infra; domain fronting is
+  dead -> redirectors) at /usr/share/crosscut/playbooks; crosscut-playbooks now
+  lists + searches these baked docs (always available, no fetch).
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-13
+- crosscut-playbooks: support custom repos (add/remove, persisted to
+  ~/.config/crosscut/playbooks.list; list marks builtin/custom). Fix remove
+  no-op when deleting the last entry (grep -v exit code).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-12
 - Add crosscut-playbooks: on-demand offline pentest/bug-bounty references
   (HackTricks, HackTricks-Cloud, PayloadsAllTheThings, GTFOBins, LOLBAS, OWASP

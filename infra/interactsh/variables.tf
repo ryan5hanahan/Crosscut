@@ -4,9 +4,26 @@ variable "aws_region" {
   description = "AWS region for the interactsh server."
 }
 
+variable "dns_mode" {
+  type        = string
+  default     = "manual"
+  description = "How the DNS delegation is created: manual (you add the records at your DNS host — see README for Namecheap/Cloudflare; the `dns_records` output tells you exactly what), cloudflare (this module creates them in your Cloudflare zone), or route53."
+  validation {
+    condition     = contains(["manual", "cloudflare", "route53"], var.dns_mode)
+    error_message = "dns_mode must be manual, cloudflare, or route53."
+  }
+}
+
 variable "parent_domain" {
   type        = string
-  description = "An EXISTING Route53 public hosted zone you control, e.g. example.com. The OOB subdomain is delegated inside it."
+  description = "A domain you control, e.g. example.com. The OOB subdomain is delegated inside it. For cloudflare/route53 mode the zone must already exist at that provider."
+}
+
+variable "cloudflare_api_token" {
+  type        = string
+  default     = ""
+  sensitive   = true
+  description = "Cloudflare API token with Zone:DNS:Edit on the parent zone. Only needed when dns_mode = cloudflare."
 }
 
 variable "subdomain" {

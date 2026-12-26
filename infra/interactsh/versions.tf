@@ -5,13 +5,21 @@ terraform {
       source  = "hashicorp/aws"
       version = "~> 5.60"
     }
+    cloudflare = {
+      source  = "cloudflare/cloudflare"
+      version = "~> 4.40"
+    }
   }
 }
 
-# Works with OpenTofu too (`tofu` ships in crosscut). AWS is the default provider;
-# the module is structured so compute (aws_instance/aws_eip) and DNS
-# (aws_route53_record) are the only provider-specific pieces — swap those two for a
-# GCP/Azure equivalent to port it. No other provider is implemented until needed.
+# Works with OpenTofu too (`tofu` ships in crosscut). Compute is always AWS; DNS
+# delegation is pluggable via var.dns_mode (manual | cloudflare | route53) — see
+# dns.tf and README. The cloudflare provider is only exercised when dns_mode =
+# cloudflare (token left empty otherwise).
 provider "aws" {
   region = var.aws_region
+}
+
+provider "cloudflare" {
+  api_token = var.cloudflare_api_token
 }

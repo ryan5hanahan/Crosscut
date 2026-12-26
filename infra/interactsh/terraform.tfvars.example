@@ -2,8 +2,16 @@
 # (never committed) — it holds your domain, source IP and auth token.
 
 aws_region    = "us-east-1"
-parent_domain = "example.com"   # an EXISTING Route53 hosted zone you control
+parent_domain = "example.com"   # a domain you control (zone on Cloudflare/Route53, or managed manually)
 subdomain     = "oob"           # OOB domain becomes oob.example.com
+
+# How the DNS delegation is created:
+#   "manual"     — you add the records yourself (see README: Namecheap / Cloudflare);
+#                  `terraform output dns_records` prints exactly what to add.
+#   "cloudflare" — this module creates them in your Cloudflare zone (set the token below).
+#   "route53"    — this module creates them in your Route53 hosted zone.
+dns_mode = "manual"
+# cloudflare_api_token = "cf-token-with-Zone-DNS-Edit"   # only for dns_mode = "cloudflare"
 
 instance_type = "t3.micro"      # or "t4g.micro" with cpu_arch = "arm64" (cheaper)
 cpu_arch      = "x86_64"

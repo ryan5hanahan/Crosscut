@@ -543,7 +543,9 @@ included.
   them (the point: full-text lookup with no/untrusted internet during an
   engagement), `… serve` exposes them at `http://localhost:8088`. Menu entry
   "Playbooks (offline refs)" under Crosscut. Override the dir with
-  `$CROSSCUT_PLAYBOOKS`.
+  `$CROSSCUT_PLAYBOOKS`. **Add your own:** `crosscut-playbooks add <name> <giturl>`
+  registers a custom repo (persisted to `~/.config/crosscut/playbooks.list`), and any
+  plain files you drop under `~/playbooks/<dir>` are searched too.
 - **Self-hosted OOB (interactsh).** `infra/interactsh/` is a Terraform/OpenTofu
   module that stands up your own interactsh server on a domain you control (AWS by
   default: EC2 + Elastic IP + Route53 subdomain delegation; pinned `interactsh-server`

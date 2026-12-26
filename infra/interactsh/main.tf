@@ -2,11 +2,6 @@ locals {
   oob_domain = "${var.subdomain}.${var.parent_domain}"
 }
 
-data "aws_route53_zone" "parent" {
-  name         = var.parent_domain
-  private_zone = false
-}
-
 data "aws_ami" "al2023" {
   most_recent = true
   owners      = ["amazon"]
@@ -113,28 +108,4 @@ resource "aws_eip_association" "is" {
   allocation_id = aws_eip.is.id
 }
 
-# Delegate the OOB subdomain to the interactsh server, which IS the authoritative
-# nameserver for it. Two NS labels pointing at the one EIP satisfy resolvers.
-resource "aws_route53_record" "ns1_a" {
-  zone_id = data.aws_route53_zone.parent.zone_id
-  name    = "ns1.${local.oob_domain}"
-  type    = "A"
-  ttl     = 300
-  records = [aws_eip.is.public_ip]
-}
-
-resource "aws_route53_record" "ns2_a" {
-  zone_id = data.aws_route53_zone.parent.zone_id
-  name    = "ns2.${local.oob_domain}"
-  type    = "A"
-  ttl     = 300
-  records = [aws_eip.is.public_ip]
-}
-
-resource "aws_route53_record" "delegation" {
-  zone_id = data.aws_route53_zone.parent.zone_id
-  name    = local.oob_domain
-  type    = "NS"
-  ttl     = 300
-  records = ["ns1.${local.oob_domain}", "ns2.${local.oob_domain}"]
-}
+# DNS delegation lives in dns.tf (pluggable per var.dns_mode).
