@@ -42,7 +42,8 @@ endef
 
 .PHONY: help target builder fetch-sources \
         inventory providers spec srpm rpm rpm-parallel repo container iso \
-        test test-iso test-lifecycle test-field candidate promote
+        test test-iso test-lifecycle test-field candidate promote \
+        sign verify-sign sbom provenance verify-sbom snapshot verify-update
 
 help: ## List targets, required inputs and local-vs-release behavior
 	@echo "crosscut — make targets"
@@ -129,5 +130,23 @@ test-field: ## Offline, evidence-device and persistence scenarios [TG.6]
 candidate: ## Run the local private pipeline; produce a candidate + gate report [TA.1]
 	$(call pending,TA.1)
 
+# --- P4 release engineering (scripts in build/release/; TEST key — real key is an
+#     owner/offline action). sign->verify-sign (G2), sbom/provenance->verify-sbom (G5),
+#     snapshot->promote->verify-update (G2 local signed update). ---
+sign: ## Sign all RPMs in out/repo + the repo metadata with the TEST key [S8,S11,S12]
+	@build/release/sign.sh
+verify-sign: ## Gate: every RPM signed + repomd signature valid [G2]
+	@build/release/verify-sign.sh
+sbom: ## Per-artifact SBOMs (CycloneDX) -> out/sbom [G5,S11]
+	@build/release/sbom.sh
+provenance: ## Per-artifact provenance attestations -> out/provenance [G5]
+	@build/release/provenance.sh
+verify-sbom: ## Gate: re-derive manifests + verify SBOMs/SOURCES pins/digests [G5]
+	@build/release/verify-sbom.sh
+snapshot: ## Assemble a signed, mountable local update snapshot [G2,F35]
+	@build/release/snapshot.sh
 promote: ## Select a verified immutable snapshot locally (DIGEST=…) [TH.3]
-	$(call pending,TH.3)
+	@test -n "$(DIGEST)" || { echo "ERROR: set DIGEST=<snapshot digest> (see out/release/snapshots/)"; exit 2; }
+	@sh build/release/promote.sh $(DIGEST)
+verify-update: ## Rehearse G2: client consumes the signed snapshot + tamper rejection [G2]
+	@build/release/verify-update.sh

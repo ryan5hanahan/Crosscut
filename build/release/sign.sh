@@ -24,6 +24,10 @@ for f in "$REPODIR"/*.rpm; do
 done
 [ "$#" -gt 0 ] || { echo "ERROR: no binary RPMs in $REPODIR" >&2; exit 1; }
 
+# rpm --addsign needs rpmsign (rpm-sign pkg); the builder doesn't ship it. Install
+# on demand (we're in the builder container with dnf) so signing is reproducible.
+command -v rpmsign >/dev/null 2>&1 || dnf install -y rpm-sign >/dev/null 2>&1 || true
+
 # 1. Sign every binary RPM. _gpg_name selects the key; rpm invokes gpg with
 #    GNUPGHOME from the environment (exported by env.sh). The test key has no
 #    passphrase, so --addsign is non-interactive -- no ~/.rpmmacros needed.

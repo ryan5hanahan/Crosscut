@@ -31,7 +31,7 @@ for f in "$REPODIR"/*.rpm; do
 	out=$(rpm --dbpath "$rpmdb" --checksig -v "$f" 2>&1 || true)
 	if printf '%s\n' "$out" | grep -qiE 'NOKEY|NOT OK'; then
 		echo "INVALID:  $(basename "$f")"; fail=1
-	elif printf '%s\n' "$out" | grep -qE 'Signature.*: OK'; then
+	elif printf '%s\n' "$out" | grep -qiE 'signature.*: *OK'; then
 		echo "OK:       $(basename "$f")"
 	else
 		echo "UNSIGNED: $(basename "$f")"; fail=1
