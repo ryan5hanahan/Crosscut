@@ -24,7 +24,10 @@ done
 curl -fsSL "$BASE/data/sigma/rules/lnx_susp_zmap.yml" -o etc/timesketch/sigma/rules/lnx_susp_zmap.yml
 curl -fsSL "$BASE/data/timesketch.conf" -o "$C.tmp"
 
-SECRET_KEY="$(< /dev/urandom tr -dc A-Za-z0-9 | head -c 32)"
+# set +o pipefail: head closes the pipe at 32 bytes, so tr dies with SIGPIPE —
+# fatal under the script's pipefail. LC_ALL=C: let tr read raw bytes (a UTF-8
+# locale makes it reject most of /dev/urandom and return nothing).
+SECRET_KEY="$(set +o pipefail; LC_ALL=C tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32)"
 sed -i.bak 's#SECRET_KEY = "<KEY_GOES_HERE>"#SECRET_KEY = "'"$SECRET_KEY"'"#' "$C.tmp"
 sed -i.bak 's#postgresql://<USERNAME>:<PASSWORD>@localhost#postgresql://timesketch:'"$PGPW"'@postgres:5432#' "$C.tmp"
 sed -i.bak 's#^UPLOAD_ENABLED = False#UPLOAD_ENABLED = True#' "$C.tmp"

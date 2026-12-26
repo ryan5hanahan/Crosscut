@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -112,6 +112,12 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-11
+- DVWA lab: run MariaDB beside DVWA in one pod (digininja/dvwa ships no DB), so it
+  reaches the DB on 127.0.0.1:3306 (fixes "Connection refused" on login.php).
+- Timesketch stack pre-up: fix SECRET_KEY generation aborting under pipefail
+  (tr|head SIGPIPE) + UTF-8 locale yielding an empty key (LC_ALL=C).
+- crosscut-lab stop/status now pod-aware.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-10
 - wazuh stack: fully-qualify images to docker.io/wazuh/* so podman does not
   prompt for a registry (and does not pick a wrong one).

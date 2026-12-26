@@ -456,9 +456,11 @@ top-level Xfce menus** — **Crosscut**, **Security Labs** and **Incident Respon
    among the stock menus, e.g. between Office and System), while staying
    duplicated as a submenu under Crosscut: browser links (Hack The Box,
    TryHackMe, PortSwigger Academy, pwn.college, OverTheWire, VulnHub) **plus
-   local container labs** — `crosscut-lab` runs single deliberately-vulnerable
-   targets (OWASP Juice Shop, DVWA) as rootless podman containers and opens the
-   browser.
+   local container labs** — `crosscut-lab` runs deliberately-vulnerable targets
+   (OWASP Juice Shop as a single container; DVWA as a two-container pod — the
+   maintained `digininja/dvwa` image ships no database, so MariaDB runs beside it
+   in the same pod and DVWA reaches it on `127.0.0.1:3306`) as rootless podman and
+   opens the browser.
 3. **Incident Response** — `crosscut-stack` stands up multi-container IR/SIEM
    stacks on demand via rootless `podman-compose`: Timesketch (one-click, with a
    pre-up hook), Wazuh, Elastic (ELK).

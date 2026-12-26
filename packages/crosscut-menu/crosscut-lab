@@ -26,6 +26,9 @@ case "$lab" in
   dvwa)
     image=ghcr.io/digininja/dvwa:latest; hp=8080; cp=80
     url="http://localhost:8080/"
+    # digininja/dvwa ships NO database; run MariaDB beside it in the same pod so
+    # DVWA reaches it on its default 127.0.0.1:3306 (shared pod network namespace).
+    db_image=docker.io/library/mariadb:11
     label="DVWA — log in admin/password, then click Create/Reset Database" ;;
   *) echo "unknown lab: '$lab' (known: juice-shop, dvwa)" >&2; exit 2 ;;
 esac
@@ -33,19 +36,38 @@ esac
 command -v podman >/dev/null 2>&1 || { echo "podman not installed" >&2; exit 1; }
 
 case "$action" in
-  stop)   podman rm -f "$cname" >/dev/null 2>&1 && echo "stopped $lab" || echo "$lab was not running"
+  stop)   if podman pod exists "$cname" 2>/dev/null; then podman pod rm -f "$cname" >/dev/null 2>&1 && echo "stopped $lab"
+          else podman rm -f "$cname" >/dev/null 2>&1 && echo "stopped $lab" || echo "$lab was not running"; fi
           crosscut-fw close "$hp" >/dev/null 2>&1 || true   # revert the firewall opening
           exit 0 ;;
-  status) podman ps -a --filter "name=$cname" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'; exit 0 ;;
+  status) if podman pod exists "$cname" 2>/dev/null; then podman pod ps --filter "name=$cname" --format '{{.Name}}\t{{.Status}}'
+          else podman ps -a --filter "name=$cname" --format '{{.Names}}\t{{.Status}}\t{{.Ports}}'; fi; exit 0 ;;
   start)  : ;;
   *) echo "unknown action: '$action' (start|stop|status)" >&2; exit 2 ;;
 esac
 
-if podman container exists "$cname" 2>/dev/null; then
-  podman start "$cname" >/dev/null
+if [ -n "${db_image:-}" ]; then
+  # Two containers in one pod so the app reaches its DB on 127.0.0.1.
+  if podman pod exists "$cname" 2>/dev/null; then
+    podman pod start "$cname" >/dev/null
+  else
+    echo ">> First run pulls images (app + database). Starting $label ..."
+    podman pod create --name "$cname" -p "$hp:$cp" >/dev/null
+    podman run -d --pod "$cname" --name "$cname-db" \
+      -e MARIADB_DATABASE=dvwa -e MARIADB_USER=dvwa -e MARIADB_PASSWORD=p@ssw0rd \
+      -e MARIADB_RANDOM_ROOT_PASSWORD=1 "$db_image" >/dev/null
+    podman run -d --pod "$cname" --name "$cname-web" \
+      -e DVWA_DB_SERVER=127.0.0.1 -e DVWA_DB_USER=dvwa -e DVWA_DB_PASSWORD=p@ssw0rd \
+      -e DVWA_DB_DATABASE=dvwa "$image" >/dev/null
+    echo ">> Give the database ~15s to initialise before clicking Create/Reset Database."
+  fi
 else
-  echo ">> First run pulls the image (can be large). Starting $label ..."
-  podman run -d --name "$cname" -p "$hp:$cp" "$image" >/dev/null
+  if podman container exists "$cname" 2>/dev/null; then
+    podman start "$cname" >/dev/null
+  else
+    echo ">> First run pulls the image (can be large). Starting $label ..."
+    podman run -d --name "$cname" -p "$hp:$cp" "$image" >/dev/null
+  fi
 fi
 
 printf '>> Waiting for %s on %s ' "$label" "$url"
