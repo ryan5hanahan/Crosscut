@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Crosscut backdrop
+Comment=Apply the Crosscut default desktop backdrop on first login
+Exec=/usr/libexec/crosscut-backdrop
+OnlyShowIn=XFCE;
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

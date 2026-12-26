@@ -1,6 +1,6 @@
 Name:           crosscut-artwork
 Version:        45
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        Logo and desktop artwork for crosscut
 
 # Project artwork (Crosscut icon + "Crosscut Cascades" wallpaper). License is
@@ -12,12 +12,16 @@ BuildArch:      noarch
 # Pre-staged overlay tree (usr/share/{icons,backgrounds,gnome-background-
 # properties,glib-2.0/schemas}); mock copies only this package dir as sources.
 Source0:        crosscut-artwork-data.tar.gz
-# XFCE default backdrop for new users (crosscut is an Xfce spin, not GNOME, so
-# the GNOME gschema override alone won't set the default desktop background).
-Source1:        xfce4-desktop.xml
+# First-login backdrop setter (autostart). A static skel xfce4-desktop.xml can't
+# cover every GPU/hypervisor monitor name (that was the VMware "default wallpaper"
+# bug), so the shipped /usr/libexec/crosscut-backdrop sets it live for the real
+# monitors; this .desktop runs it once per user from XDG autostart.
+Source1:        crosscut-backdrop.desktop
 
 # Compiling the GSettings override needs the schema toolchain present on-target.
 Requires:       glib2
+# /usr/libexec/crosscut-backdrop uses xfconf-query to set the backdrop live.
+Requires:       xfconf
 Requires(post): glib2
 Requires(post): hicolor-icon-theme
 
@@ -41,9 +45,9 @@ cp -a usr %{buildroot}/
 find %{buildroot}%{_datadir} -type d -exec chmod 0755 {} +
 find %{buildroot}%{_datadir} -type f -exec chmod 0644 {} +
 
-# Xfce default backdrop for fresh profiles.
+# First-login backdrop autostart (the libexec setter ships in the data overlay).
 install -D -m 0644 %{SOURCE1} \
-  %{buildroot}%{_sysconfdir}/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+  %{buildroot}%{_sysconfdir}/xdg/autostart/crosscut-backdrop.desktop
 
 %check
 # Icon the LOGO/launchers reference must be present, and the wallpaper the
@@ -51,8 +55,9 @@ install -D -m 0644 %{SOURCE1} \
 test -f %{buildroot}%{_datadir}/icons/hicolor/scalable/apps/crosscut.svg
 test -f %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/crosscut.png
 test -f %{buildroot}%{_datadir}/backgrounds/crosscut/crosscut-cascades.png
-grep -q crosscut-cascades.png \
-  %{buildroot}%{_sysconfdir}/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+test -f %{buildroot}%{_datadir}/backgrounds/crosscut/crosscut-neon-canyon.png
+test -x %{buildroot}%{_libexecdir}/crosscut-backdrop
+grep -q crosscut-cascades.png %{buildroot}%{_libexecdir}/crosscut-backdrop
 
 %post
 glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
@@ -66,14 +71,18 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas &>/dev/null || :
 %{_datadir}/icons/hicolor/*/apps/crosscut.png
 %{_datadir}/icons/hicolor/scalable/apps/crosscut.svg
 %dir %{_datadir}/backgrounds/crosscut
-%{_datadir}/backgrounds/crosscut/crosscut-cascades.png
+%{_datadir}/backgrounds/crosscut/*.png
 %{_datadir}/gnome-background-properties/crosscut.xml
 %{_datadir}/glib-2.0/schemas/90_crosscut.gschema.override
-%dir %{_sysconfdir}/skel/.config/xfce4
-%dir %{_sysconfdir}/skel/.config/xfce4/xfconf
-%dir %{_sysconfdir}/skel/.config/xfce4/xfconf/xfce-perchannel-xml
-%{_sysconfdir}/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-desktop.xml
+%{_libexecdir}/crosscut-backdrop
+%{_sysconfdir}/xdg/autostart/crosscut-backdrop.desktop
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-2
+- Fix default backdrop not applying under VMware/other GPUs: replace the static
+  skel xfce4-desktop.xml (hardcoded monitor names) with a first-login autostart
+  (/usr/libexec/crosscut-backdrop) that sets the backdrop for the real monitors.
+- Add 4 desktop background options: Alpine Ridge, Server Corridor, Storm Coast,
+  Neon Canyon (registered in the background picker).
 * Tue Dec 23 2026 crosscut <noreply@crosscut.invalid> - 45-1
 - Initial: Crosscut icon (hicolor) + Crosscut Cascades wallpaper, Xfce default
