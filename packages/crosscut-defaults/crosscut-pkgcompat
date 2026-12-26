@@ -1,0 +1,48 @@
+#!/bin/bash
+# crosscut package-manager compatibility shim. Translates apt / apt-get / pacman
+# muscle memory to dnf for Kali/Ubuntu/Arch users trying crosscut (which is Fedora:
+# dnf/rpm/SELinux/systemd). It PRINTS the real dnf command each time, so it's an
+# onramp that teaches dnf rather than hiding it. It maps VERBS only — not any
+# distro's package SET: crosscut's tools come from dnf, the crosscut repo and the
+# consent-based Extras, so e.g. `apt install kali-linux-everything` won't exist.
+# Invoked via /usr/local/bin/{apt,apt-get,pacman} symlinks (created in %post).
+set -u
+me=$(basename "$0")
+R(){ printf '>> crosscut is Fedora (dnf/rpm); running: sudo %s\n' "$*" >&2; exec sudo "$@"; }   # mutating -> root
+U(){ printf '>> crosscut is Fedora (dnf/rpm); running: %s\n' "$*" >&2; exec "$@"; }              # read-only
+
+case "$me" in
+  apt|apt-get)
+    c=${1:-}; shift 2>/dev/null || true
+    case "$c" in
+      install)                            R dnf install "$@" ;;
+      remove|purge)                       R dnf remove "$@" ;;
+      autoremove)                         R dnf autoremove "$@" ;;
+      upgrade|full-upgrade|dist-upgrade)  R dnf upgrade "$@" ;;
+      update)                             U dnf check-upgrade "$@" ;;   # apt update = refresh+list, NOT an upgrade
+      search)                             U dnf search "$@" ;;
+      show)                               U dnf info "$@" ;;
+      list)                               U dnf list "$@" ;;
+      ""|-h|--help|help)
+        echo "crosscut is Fedora; 'apt' is mapped to dnf. Verbs: install remove purge autoremove update(=check-upgrade) upgrade search show list. Learn the real tool: 'man dnf'." ;;
+      *) echo "apt-compat: '$c' isn't mapped — run it directly: dnf $c $*" >&2; exit 2 ;;
+    esac ;;
+  pacman)
+    o=${1:-}; shift 2>/dev/null || true
+    case "$o" in
+      -S|--sync)                 R dnf install "$@" ;;
+      -Su|-Syu|-Syyu)            R dnf upgrade "$@" ;;
+      -Sy|-Syy)                  U dnf check-upgrade "$@" ;;
+      -R|-Rs|-Rns|-Rdd|-Rnsc)    R dnf remove "$@" ;;
+      -Ss)                       U dnf search "$@" ;;
+      -Si)                       U dnf info "$@" ;;
+      -Qi)                       U rpm -qi "$@" ;;
+      -Q|-Qe|-Qq)                U rpm -qa ;;
+      -Qs)                       printf '>> running: rpm -qa | grep -i %s\n' "$*" >&2; rpm -qa | grep -i -- "$@"; exit $? ;;
+      -F|-Fy)                    U dnf provides "$@" ;;
+      ""|-h|--help)
+        echo "crosscut is Fedora; 'pacman' is mapped to dnf. -S install, -Syu upgrade, -Ss search, -Si info, -R remove, -Q list, -F provides. Learn the real tool: 'man dnf'." ;;
+      *) echo "pacman-compat: '$o' isn't mapped — use dnf directly ('man dnf')." >&2; exit 2 ;;
+    esac ;;
+  *) echo "crosscut-pkgcompat: unexpected invocation '$me'" >&2; exit 2 ;;
+esac

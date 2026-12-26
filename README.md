@@ -567,6 +567,12 @@ included.
 - **Tools.** ~390 are present out of the box (nmap, wireshark, john, hydra,
   aircrack-ng, ettercap, sqlmap, nikto, amass, bettercap, recon-ng, wifite, …).
   Clicking a launcher opens a stay-open terminal presenting the tool.
+- **Coming from Kali/Ubuntu/Arch?** `apt`, `apt-get` and `pacman` are mapped to `dnf`
+  by a compatibility shim (`crosscut-pkgcompat`): `apt install X`, `apt update`
+  (→ `dnf check-upgrade`, a refresh — not a surprise upgrade), `apt search`,
+  `pacman -Syu`, etc. all work and **print the real dnf command** so you learn it. It
+  maps verbs, not package sets — crosscut's tools come from dnf, the crosscut repo and
+  Extras. `man dnf` is still the real reference.
 - **Labs.** `crosscut-lab juice-shop` / `crosscut-lab dvwa`
   (`… stop` / `… status`). Rootless podman; browser opens when ready.
 - **IR stacks.** `crosscut-stack timesketch up` (also `wazuh`, `elastic`); then

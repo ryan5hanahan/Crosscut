@@ -12,7 +12,7 @@
 
 Name:           crosscut-defaults
 Version:        45
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        Secure-by-default system configuration for Crosscut
 
 License:        MIT
@@ -30,6 +30,7 @@ Source7:        crosscut-forensic
 Source8:        crosscut-forensic.service
 Source9:        crosscut-forensic-ro
 Source10:       60-crosscut-forensic-ro.rules
+Source11:       crosscut-pkgcompat
 
 BuildRequires:  systemd-rpm-macros
 
@@ -59,6 +60,7 @@ enforcing and no custom policy is shipped [S1].
 install -D -m 0644 %{SOURCE0} %{buildroot}%{_presetdir}/85-crosscut-defaults.preset
 
 # Forensic zero-write enforcement (SPEC F24): script + unit + udev hot-plug rule.
+install -D -m 0755 %{SOURCE11} %{buildroot}%{_bindir}/crosscut-pkgcompat
 install -D -m 0755 %{SOURCE7} %{buildroot}%{_libexecdir}/crosscut-forensic
 install -D -m 0644 %{SOURCE8} %{buildroot}%{_unitdir}/crosscut-forensic.service
 install -D -m 0755 %{SOURCE9} %{buildroot}%{_libexecdir}/crosscut-forensic-ro
@@ -186,6 +188,13 @@ if [ -x %{_bindir}/dumpcap ]; then
     setcap cap_net_raw,cap_net_admin=ep %{_bindir}/dumpcap >/dev/null 2>&1 || :
 fi
 
+# apt/apt-get/pacman -> dnf compat shim for Kali/Ubuntu/Arch users. Symlinked into
+# /usr/local/bin (precedes /usr/bin in PATH; avoids any file conflict with Fedora's
+# real 'apt' package). Removed in %postun on full uninstall.
+for n in apt apt-get pacman; do
+    ln -sf %{_bindir}/crosscut-pkgcompat /usr/local/bin/$n >/dev/null 2>&1 || :
+done
+
 %postun
 # On full removal (not upgrade), restore a valid default zone so firewalld is
 # not left pointing at the now-absent 'crosscut' zone.
@@ -193,10 +202,14 @@ if [ $1 -eq 0 ]; then
     if command -v firewall-offline-cmd >/dev/null 2>&1; then
         firewall-offline-cmd --set-default-zone=public >/dev/null 2>&1 || :
     fi
+    for n in apt apt-get pacman; do
+        [ "$(readlink /usr/local/bin/$n 2>/dev/null)" = "%{_bindir}/crosscut-pkgcompat" ] && rm -f /usr/local/bin/$n || :
+    done
 fi
 
 %files
 %{_presetdir}/85-crosscut-defaults.preset
+%{_bindir}/crosscut-pkgcompat
 %{_libexecdir}/crosscut-forensic
 %{_libexecdir}/crosscut-forensic-ro
 %{_unitdir}/crosscut-forensic.service
@@ -234,6 +247,10 @@ fi
 %{_datadir}/wordlists/rockyou.txt
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-5
+- Add apt/apt-get/pacman -> dnf compatibility shim (crosscut-pkgcompat) for
+  Kali/Ubuntu/Arch users; translate-and-teach (prints the dnf command), symlinked
+  into /usr/local/bin so it never conflicts with Fedora's apt package.
 * Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-4
 - Export $PLAYBOOKS (offline playbooks dir) in profile.d, like $WORDLISTS/$SECLISTS.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-3
