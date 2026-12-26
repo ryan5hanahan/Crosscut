@@ -103,7 +103,8 @@ installed_p() {
 		script)          [ -n "${INSTALLED_BIN:-}" ] && [ -x "$INSTALLED_BIN" ] ;;
 		pipx)            # derive the pipx-list name from PIPX_PACKAGE: strip ==version,
 		                 # @tag and any git+URL path, then match case-insensitively.
-		                 command -v pipx >/dev/null 2>&1 && { p="${PIPX_PACKAGE:-$id}"; p="${p%%==*}"; p="${p%%@*}"; p="${p##*/}"; pipx list 2>/dev/null | grep -qi "package $p "; } ;;
+		                 p="${PIPX_PACKAGE:-$id}"; p="${p%%==*}"; p="${p%%@*}"; p="${p##*/}"; p="${p%.git}"
+		                 { command -v uv >/dev/null 2>&1 && uv tool list 2>/dev/null | grep -qi "^$p "; } || { command -v pipx >/dev/null 2>&1 && pipx list 2>/dev/null | grep -qi "package $p "; } ;;
 		flatpak)         command -v flatpak >/dev/null 2>&1 && flatpak info "${FLATPAK_REF:-}" >/dev/null 2>&1 ;;
 		*)               return 1 ;;
 	esac
@@ -400,11 +401,20 @@ install_torrent() {
 
 install_pipx() {
 	local id=$1 pkg=${PIPX_PACKAGE:-$id}
-	command -v pipx >/dev/null 2>&1 || die "$NAME: pipx not available (install pipx); cannot install"
-	# pipx installs into the invoking user's own venv (~/.local) — NO root needed.
-	echo "Installing $pkg into a pipx-managed venv (no root) ..."
-	pipx install "$pkg" || die "pipx install failed"
-	echo "Installed $NAME via pipx (upgrade later with: pipx upgrade $pkg)."
+	# Prefer uv (fast, isolated `uv tool`) when present; fall back to pipx. Both
+	# install into the invoking user's own tree — NO root needed. UV_PYTHON_DOWNLOADS=never
+	# pins uv to the system Python (a distro ships one; don't fetch another).
+	if command -v uv >/dev/null 2>&1; then
+		echo "Installing $pkg as an isolated tool via uv (no root) ..."
+		UV_PYTHON_DOWNLOADS=never uv tool install "$pkg" || die "uv tool install failed"
+		echo "Installed $NAME via uv (upgrade later with: uv tool upgrade --all)."
+	elif command -v pipx >/dev/null 2>&1; then
+		echo "Installing $pkg into a pipx-managed venv (no root) ..."
+		pipx install "$pkg" || die "pipx install failed"
+		echo "Installed $NAME via pipx (upgrade later with: pipx upgrade $pkg)."
+	else
+		die "$NAME: neither uv nor pipx available; cannot install"
+	fi
 	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
 	return 0
 }
@@ -457,7 +467,7 @@ cmd_install() {
 	case "$METHOD" in
 		archive) pick_artifact; echo "Source:  $ART_URL"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;
 		torrent) echo "Source:  BitTorrent (${MAGNET:+magnet}${TORRENT:+.torrent $TORRENT})"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;
-		pipx)    echo "Source:  PyPI via pipx (package ${PIPX_PACKAGE:-$id})" ;;
+		pipx)    echo "Source:  PyPI via uv tool / pipx (package ${PIPX_PACKAGE:-$id})" ;;
 		flatpak) echo "Source:  flatpak ${FLATPAK_REF:-?} from ${FLATPAK_REMOTE:-flathub}" ;;
 		repo)    echo "Source:  vendor dnf repo ${REPO_BASEURL:-unknown} (package ${REPO_PACKAGE:-unknown})" ;;
 		script)  echo "Source:  build from source (git ${MSF_COMMIT:+@${MSF_COMMIT}}) via $INSTALL_SCRIPT"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;

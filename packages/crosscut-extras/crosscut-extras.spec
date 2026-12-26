@@ -14,7 +14,7 @@
 Name:           crosscut-extras
 # Derived from RELEASEVER; bump Release as the monotonic revision (SPEC §5).
 Version:        45
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        Consent-based fetcher for licence-blocked security tools
 
 License:        MIT
@@ -95,6 +95,10 @@ install -D -m 0755 %{SOURCE7} %{buildroot}%{_datadir}/crosscut/extras-scripts/in
 %{_datadir}/crosscut/extras-scripts/*.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-9
+- Prefer uv (uv tool install, system Python) over pipx for Python extras, pipx
+  fallback; installed_p detects uv-installed tools. Add bbrf (Bug Bounty Recon
+  Framework) client recipe (pipx/uv, bbrf==1.3.2).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-8
 - Tier-2 bug-bounty/pentest extras: wfuzz, capa, scoutsuite, netexec (pipx;
   netexec via git tag), and wpscan, evil-winrm, cewl (Ruby via METHOD=script +

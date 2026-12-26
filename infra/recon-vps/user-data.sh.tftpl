@@ -1,0 +1,46 @@
+#!/bin/bash
+# Rendered by Terraform (templatefile): no Terraform values are injected, so every
+# $${...} is a shell variable escaped for the templatefile pass. Provisions a
+# disposable recon box on Amazon Linux 2023: a non-root `recon` user preloaded with
+# the ProjectDiscovery recon suite (via pdtm) + ffuf, using upstream install methods.
+set -euxo pipefail
+
+LOG=/var/log/recon-provision.log
+exec > >(tee -a "$LOG") 2>&1
+
+# Tolerate a single tool install failing without aborting the whole provision — a
+# transient hiccup must not leave a bare box — but log it loudly so it's visible.
+try() { "$@" || echo "WARN: recon-provision step failed (continuing): $*" >&2; }
+
+# Non-root user that owns the tools and the recon output.
+id recon &>/dev/null || useradd -m -s /bin/bash recon
+
+dnf install -y git tar gzip unzip || yum install -y git tar gzip unzip
+
+# Go — official upstream tarball, arch-aware.
+GOVER=1.23.5
+case "$(uname -m)" in
+  x86_64)  GOARCH=amd64 ;;
+  aarch64) GOARCH=arm64 ;;
+  *)       GOARCH=amd64 ;;
+esac
+curl -fsSL -o /tmp/go.tgz "https://go.dev/dl/go$${GOVER}.linux-$${GOARCH}.tar.gz"
+rm -rf /usr/local/go
+tar -C /usr/local -xzf /tmp/go.tgz
+
+# Put Go and the recon user's tool bins on PATH for every login shell.
+echo 'export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin:$HOME/.pdtm/go/bin' > /etc/profile.d/recon-go.sh
+chmod 0644 /etc/profile.d/recon-go.sh
+
+# Everything below runs as the recon user in a login shell (picks up the PATH above).
+# pdtm is ProjectDiscovery's tool manager; `pdtm -ia` installs/updates subfinder,
+# dnsx, httpx, nuclei, naabu, katana, etc. into ~/.pdtm/go/bin.
+try sudo -iu recon bash -lc "go install -v github.com/projectdiscovery/pdtm/cmd/pdtm@latest"
+try sudo -iu recon bash -lc "pdtm -ia"
+try sudo -iu recon bash -lc "nuclei -update-templates"
+try sudo -iu recon bash -lc "go install github.com/ffuf/ffuf/v2@latest"
+
+# Also symlink the installed binaries into /usr/local/bin so ec2-user sees them too.
+try bash -c 'for f in /home/recon/.pdtm/go/bin/* /home/recon/go/bin/*; do [ -f "$f" ] && ln -sf "$f" /usr/local/bin/; done'
+
+echo "recon-provision complete"

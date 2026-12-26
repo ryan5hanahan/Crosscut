@@ -362,6 +362,20 @@ Terminal=true
 Categories=X-crosscut-system;
 Keywords=playbook;hacktricks;payloads;gtfobins;lolbas;wstg;cheatsheet;reference;
 EOF
+cat > "$root/applications/crosscut-stack-bbrf.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=BBRF backend (CouchDB)
+GenericName=Bug-bounty recon database
+Comment=Start the BBRF CouchDB backend (crosscut-stack bbrf). Install the bbrf client from Extras.
+Exec=crosscut-stack bbrf up
+TryExec=crosscut-stack
+Icon=network-server
+Terminal=true
+Categories=X-crosscut-system;
+Keywords=bbrf;bugbounty;recon;couchdb;database;scope;asset;
+EOF
 
 # --- First-run welcome / posture panel (re-show on demand) --------------------
 cat > "$root/applications/crosscut-welcome.desktop" <<EOF
@@ -461,6 +475,7 @@ menu="$root/xdg/menus/applications-merged/crosscut.menu"
 	printf '      <Include><Filename>crosscut-engagement.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-engagement-bb.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-playbooks.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-stack-bbrf.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-welcome.desktop</Filename></Include>\n'
 	printf '      <Include><Category>X-crosscut-extras</Category></Include>\n'
 	printf '    </Menu>\n'

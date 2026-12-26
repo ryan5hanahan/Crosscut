@@ -45,9 +45,9 @@ crosscut is assembled in three layers, each reproducible from the one below:
    `-defaults`, `-menu`, `-extras`, `-artwork`, `-selftest-lib`) plus **84 tools
    built from source so far**, built **dual-arch** → aarch64 and x86_64 repos
    each at **160 RPMs**.
-3. **Images** — an **aarch64 Xfce disk appliance** (qcow2/raw, UTM/QEMU),
-   branded and secure-by-default, **boot-verified**; and an **x86_64 live ISO**
-   with the same posture.
+3. **Images** — a branded, secure-by-default **Xfce disk appliance** (qcow2/raw,
+   UTM/QEMU), **boot-verified on both arches** (aarch64 on the Apple-Silicon laptop,
+   x86_64 on the x86_64 build host); plus an **x86_64 live ISO** with the same posture.
 
 Verified this far (evidence quoted from captured qemu serial logs in
 `out/appliance/*` / `image/NOTES-crosscut.md`):
@@ -552,6 +552,15 @@ included.
   under systemd). So blind SSRF/RCE/XXE callbacks hit infrastructure you own rather
   than the shared public servers. Your domain, source IP and token live only in a
   gitignored `terraform.tfvars` (never in the repo). See `infra/interactsh/README.md`.
+- **More self-hosted infra** (`infra/`, same Terraform/OpenTofu pattern, secrets stay
+  in gitignored `*.tfvars`): **`xsshunter/`** — self-hosted blind-XSS collection server
+  (XSS Hunter Express on a public host + domain + TLS); **`recon-vps/`** — a disposable
+  clean-IP recon box preloaded with the ProjectDiscovery suite; **`recon-fleet/`** — a
+  minimal axiom-style fleet (N disposable nodes + a `fleet-dispatch.sh` that splits a
+  target list across them). All carry OPSEC + authorized-scope/rate-limit notes.
+- **BBRF** (bug-bounty recon database): the client is an on-demand Extra
+  (`crosscut-extras install bbrf`); its CouchDB backend is a stack
+  (`crosscut-stack bbrf up`, menu entry "BBRF backend" under Crosscut).
 - **Tools.** ~390 are present out of the box (nmap, wireshark, john, hydra,
   aircrack-ng, ettercap, sqlmap, nikto, amass, bettercap, recon-ng, wifite, …).
   Clicking a launcher opens a stay-open terminal presenting the tool.
@@ -626,9 +635,10 @@ Honest about what is **not** done:
    blocked (podman runs one VM at a time and stopping the libkrun default is
    permission-gated). **Deferred.**
 2. **Tool long-tail.** ~390 tools ship (84 source-built + ~300 Fedora). The
-   remaining ~450 `pkg` tools are unbuilt (tracked in `build/td-queue.tsv`). The
-   x86_64 image itself is **deferred** (packages are at parity on the x86_64 build host; the
-   appliance script just needs mirroring with `ARCH=x86_64`).
+   remaining ~450 `pkg` tools are unbuilt (tracked in `build/td-queue.tsv`). Both
+   arches now build and UEFI-verify the disk appliance (x86_64 is composed on the
+   x86_64 build host with `ARCH=x86_64`); the long-tail is the open item, not the
+   x86_64 image.
 3. **Four `TODO_VERIFY` Extras recipes** are not installable until pinned:
    `ida-free`, `rainbowcrack`, `rainbowcrack-tables` (no authoritative magnet to
    pin blindly), `shellter`. SecLists is pinned/installable but must be re-pinned

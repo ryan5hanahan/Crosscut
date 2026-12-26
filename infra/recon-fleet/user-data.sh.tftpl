@@ -1,0 +1,34 @@
+#!/bin/bash
+# Rendered by Terraform (templatefile). No Terraform values are injected here;
+# any literal dollar-brace in shell is escaped so the template passes through. Sets
+# up a disposable recon node on Amazon Linux 2023: a `recon` user, Go, and the
+# ProjectDiscovery toolset (httpx/nuclei/subfinder/...). Individual tool install
+# failures are tolerated so a bad release never aborts the whole boot.
+set -uxo pipefail
+
+# Dedicated recon user; the operator's EC2 key (landed on ec2-user) is copied so
+# fleet-dispatch.sh can SSH straight in as `recon`.
+id recon >/dev/null 2>&1 || useradd -m -s /bin/bash recon
+install -d -o recon -g recon -m 0700 /home/recon/.ssh
+if [ -f /home/ec2-user/.ssh/authorized_keys ]; then
+  cp /home/ec2-user/.ssh/authorized_keys /home/recon/.ssh/authorized_keys
+  chown recon:recon /home/recon/.ssh/authorized_keys
+  chmod 0600 /home/recon/.ssh/authorized_keys
+fi
+
+dnf install -y golang git || yum install -y golang git || true
+
+# Install ProjectDiscovery's tool manager, then all tools, as the recon user.
+# -ia installs everything; wrapped so a single failed tool doesn't abort boot.
+su - recon -c 'go install -v github.com/projectdiscovery/pdtm/cmd/pdtm@latest' || true
+su - recon -c '$HOME/go/bin/pdtm -ia' || true
+
+# Expose every installed binary on the default PATH so a non-interactive
+# `ssh recon@host "httpx -l targets.txt"` finds it regardless of login shell.
+for d in /home/recon/go/bin /home/recon/.pdtm/go/bin; do
+  if [ -d "$d" ]; then
+    for b in "$d"/*; do
+      [ -x "$b" ] && ln -sf "$b" /usr/local/bin/ || true
+    done
+  fi
+done

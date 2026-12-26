@@ -1,0 +1,7 @@
+PORT=5984
+URL_PATH=_utils
+SCHEME=http
+NEEDS_MAP_COUNT=no
+MIN_RAM_GB=2
+CREDS="admin/crosscut-bbrf"
+BLURB="BBRF CouchDB backend"

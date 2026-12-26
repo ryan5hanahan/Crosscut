@@ -1,0 +1,14 @@
+# Copy to terraform.tfvars and fill in YOUR values. terraform.tfvars is gitignored
+# (never committed) — it holds your source IP and key name.
+
+aws_region = "us-east-1"
+
+instance_type = "t3.medium"     # or "t4g.medium" with cpu_arch = "arm64" (cheaper, Graviton)
+cpu_arch      = "x86_64"
+
+ssh_key_name     = "my-keypair"      # name of an existing EC2 key pair
+ssh_allowed_cidr = "203.0.113.4/32"  # YOUR address /32 — never 0.0.0.0/0
+
+# Elastic IP = a stable clean IP for the whole engagement. Set false to ride the
+# ephemeral instance IP (changes on every stop/start) if you'd rather rotate.
+assign_eip = true

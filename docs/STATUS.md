@@ -11,7 +11,17 @@
   - Boots to a working **slick-greeter** login (default user `crosscut`/`crosscut`, wheel; change after login) then Xfce; branded wallpaper + logo.
   - Carries **~390 tools** (84 built + ~300 Fedora: nmap/wireshark/john/hydra/aircrack-ng/ettercap/…) + VPN clients (openvpn, openconnect, wireguard-tools — NetworkManager has native WireGuard support) + aria2 + chromium + `java-latest-openjdk-headless` (JRE for the Android static-analysis Extras jadx/apktool/dex2jar); **3666 packages** total, 28 GB raw.
 - **x86_64 live ISO** (F45) — boots a `crosscut 45` live session with the same posture.
-- **Optional/licensed extras**: `crosscut-extras` consent-based fetcher (SHA256/GPG/torrent-infohash verified, fail-closed) + a `yad` GUI installer; wordlists via `/usr/share/wordlists` + `$WORDLISTS`/`$SECLISTS` (SecLists pinned & installable; rainbow-tables torrent recipe).
+- **Optional/licensed extras**: `crosscut-extras` consent-based fetcher — **66 recipes** (crosscut-extras 45-9) across archive(SHA256)/repo(GPG)/pipx/flatpak/7z/script/gem/torrent methods, fail-closed — + a `yad` GUI installer; wordlists via `/usr/share/wordlists` + `$WORDLISTS`/`$SECLISTS` (SecLists pinned & installable; rainbow-tables torrent recipe). The fetcher now prefers **uv** (`uv tool install`, system Python) over pipx for Python tools, pipx as fallback.
+- **Bug-bounty tracks** (owner-directed, beyond original v1 scope): engagement/BB-workspace scaffolding (`crosscut-engagement`), C2 launchers under Crosscut▸C2 (Sliver/Metasploit/Merlin/Mythic/Empire+Starkiller/WRAITH-ESP; `crosscut-fw` runtime firewall), recon/Android/web **Tier-2** extras, offline **playbooks** (`crosscut-playbooks` + a shipped redirectors doc), **bbrf** (pipx/uv client + CouchDB stack), and `infra/` Terraform/OpenTofu modules (all validated): **interactsh**, **xsshunter**, **recon-vps**, **recon-fleet** (secrets stay in gitignored `*.tfvars`).
+
+## Full stable v1 — honest open gaps
+The appliance is fully usable for the owner's **private daily-use profile** now. For **full stable v1** per REQUIREMENTS/SPEC, these mandatory items are not yet done:
+- **F24** forensic live mode (zero-write evidence) and **F10/F25** ephemeral + encrypted-persistent USB sessions (WORKPLAN P2: TF.6/TG.6) — not built.
+- **P4 release engineering** — RPM/metadata **signing**, SBOM, signed-snapshot update path (G2) and provenance (G5) — not started (release key deferred).
+- **SELinux enforcing** — still boots `selinux=0` (needs an SELinux-capable builder).
+- **TB.4** per-tool known-output test IDs and **TG.4** final profile reconciliation (zero unresolved in-scope rows, 100% core passes).
+- **TG.8 / N4** reference-hardware size/boot/RAM baselines; live-ISO size vs the ≤5 GB target.
+- Catalog long tail: ~450 `pkg` tools still unbuilt (`build/td-queue.tsv`) — allowed to be partial for a private profile, required for full v1.
 - **Rootless podman works in the image**: `newuidmap`/`newgidmap` are installed setuid-root (`chmod u+s` at image build) so the Security Labs containers and the IR/SIEM `podman-compose` stacks run. Fedora ships those binaries with `cap_setuid`/`cap_setgid` as file-capability xattrs, which don't survive the xattr-stripping build rsync; the setuid mode bit does, and the binaries still enforce `/etc/subuid`/`/etc/subgid`. Verified `-rwsr-xr-x` in the built image.
 - **QA harness** (`tests/`); G1 install validated in clean Fedora; appliance boot-tested across 3 rounds (evidence in `out/appliance/aarch64-crosscut/boot-serial-*`).
 

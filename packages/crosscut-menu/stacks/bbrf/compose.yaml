@@ -1,0 +1,18 @@
+# crosscut bbrf stack — single-node CouchDB backend for the BBRF recon client.
+# Pinned: couchdb 3.5.4 (current stable 3.x, looked up 2026-12-25). Never :latest.
+# Standalone (single-node) CouchDB. Bound to 127.0.0.1 only — throwaway local
+# recon DB, not exposed off-box. Demo creds are admin / crosscut-bbrf; the client
+# logs in as a separate low-priv "bbrf" user created during one-time init (README).
+services:
+  couchdb:
+    image: docker.io/library/couchdb:3.5.4
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=crosscut-bbrf
+    volumes:
+      - couchdata:/opt/couchdb/data
+    ports:
+      - "127.0.0.1:5984:5984"
+
+volumes:
+  couchdata:

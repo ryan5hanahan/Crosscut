@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -119,6 +119,9 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-15
+- Add BBRF backend stack (CouchDB 3.5.4, crosscut-stack bbrf) + menu entry under
+  Crosscut; the bbrf client ships as a pipx/uv Extra.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-14
 - Ship a crosscut-authored redirectors playbook (C2/OOB infra; domain fronting is
   dead -> redirectors) at /usr/share/crosscut/playbooks; crosscut-playbooks now

@@ -1,0 +1,59 @@
+#!/bin/bash
+# Rendered by Terraform (templatefile): Terraform values $${...} are injected;
+# shell variables are written as $${...}. Installs Docker + the compose plugin on
+# Amazon Linux 2023, clones xsshunter-express at a pinned commit, writes its config
+# as a compose override, and brings it up. TLS is issued automatically by the app
+# via LetsEncrypt (Greenlock) on the first request to the host.
+set -euxo pipefail
+
+# ---- Docker + compose plugin (AL2023 ships docker; compose plugin is manual) ----
+dnf install -y docker git
+systemctl enable --now docker
+
+COMPOSE_VERSION="v2.29.7"
+case "$(uname -m)" in
+  x86_64)  CARCH=x86_64 ;;
+  aarch64) CARCH=aarch64 ;;
+  *)       CARCH=x86_64 ;;
+esac
+install -d -m 0755 /usr/libexec/docker/cli-plugins
+curl -fsSL -o /usr/libexec/docker/cli-plugins/docker-compose \
+  "https://github.com/docker/compose/releases/download/$${COMPOSE_VERSION}/docker-compose-linux-$${CARCH}"
+chmod 0755 /usr/libexec/docker/cli-plugins/docker-compose
+
+# ---- Clone xsshunter-express at the pinned commit ----
+install -d -m 0755 /opt
+cd /opt
+git clone https://github.com/mandatoryprogrammer/xsshunter-express.git
+cd xsshunter-express
+git checkout ${xsshunter_ref}
+
+# ---- Config via a compose override (leaves the pinned source untouched) ----
+# HOSTNAME must resolve to this box's EIP so LetsEncrypt can issue TLS.
+# SMTP notifications are off by default (configure upstream if you want them).
+# DATABASE_PASSWORD / POSTGRES_PASSWORD replace the insecure built-in default.
+cat > docker-compose.override.yml <<'OVERRIDE'
+services:
+  xsshunterexpress:
+    environment:
+      - HOSTNAME=${host}
+      - SSL_CONTACT_EMAIL=${admin_email}
+      - SMTP_EMAIL_NOTIFICATIONS_ENABLED=false
+      - CONTROL_PANEL_ENABLED=true
+      - DATABASE_PASSWORD=${admin_password}
+  postgresdb:
+    environment:
+      POSTGRES_PASSWORD: ${admin_password}
+OVERRIDE
+
+# ---- Bring it up (postgres first, then the app, per upstream README) ----
+docker compose up -d postgresdb
+docker compose up -d xsshunterexpress
+
+# ---- Record how to fetch the auto-generated control-panel password ----
+cat > /root/xsshunter-info.txt <<'INFO'
+XSS Hunter Express admin panel: https://${host}/admin/
+The web-panel login password is generated on first boot and printed to the log.
+Retrieve it with:
+  sudo docker compose -f /opt/xsshunter-express/docker-compose.yml logs xsshunterexpress | grep -i password
+INFO
