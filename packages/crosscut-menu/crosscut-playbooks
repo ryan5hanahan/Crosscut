@@ -1,0 +1,79 @@
+#!/bin/bash
+# crosscut-playbooks — fetch & grep offline copies of the big pentest / bug-bounty
+# reference repos (HackTricks, PayloadsAllTheThings, GTFOBins, LOLBAS, OWASP WSTG).
+# On-demand: nothing is baked into the image (HackTricks alone is large). These are
+# living references — shallow-cloned fresh and `update`-able. The markdown/yaml
+# source is fully greppable offline, which is the point for an engagement with no
+# (or untrusted) internet.
+#
+# ponytail: a name|url table + git + grep. No renderer, no service. `search` is the
+# feature that matters; add rendering only if someone actually asks.
+set -euo pipefail
+PB="${CROSSCUT_PLAYBOOKS:-$HOME/playbooks}"
+
+repos() {
+  cat <<'EOF'
+hacktricks|https://github.com/HackTricks-wiki/hacktricks
+hacktricks-cloud|https://github.com/HackTricks-wiki/hacktricks-cloud
+payloads|https://github.com/swisskyrepo/PayloadsAllTheThings
+gtfobins|https://github.com/GTFOBins/GTFOBins.github.io
+lolbas|https://github.com/LOLBAS-Project/LOLBAS
+wstg|https://github.com/OWASP/wstg
+EOF
+}
+url_of(){ repos | awk -F'|' -v n="$1" '$1==n{print $2}'; }
+names(){ repos | cut -d'|' -f1; }
+
+usage(){ cat <<EOF
+crosscut-playbooks — offline pentest / bug-bounty references in $PB
+
+  list                 repos + installed state (default)
+  install <name|all>   shallow-clone a reference (or all)
+  update  <name|all>   refresh to latest
+  search <term>        grep (case-insensitive) across installed references
+  serve                serve $PB at http://localhost:8088 (raw files)
+  path                 print the references directory
+
+Available: $(names | tr '\n' ' ')
+EOF
+}
+
+need_git(){ command -v git >/dev/null 2>&1 || { echo "git is required (not installed)" >&2; exit 1; }; }
+
+cmd=${1:-list}; shift || true
+case "$cmd" in
+  list)
+    printf '%-18s %-10s %s\n' NAME STATE URL
+    for n in $(names); do
+      [ -d "$PB/$n/.git" ] && s=installed || s=-
+      printf '%-18s %-10s %s\n' "$n" "$s" "$(url_of "$n")"
+    done
+    echo; echo "Dir: $PB   (install all with:  crosscut-playbooks install all)" ;;
+  install|update)
+    need_git
+    sel=${1:?usage: crosscut-playbooks $cmd <name|all>}
+    [ "$sel" = all ] && set -- $(names) || set -- "$sel"
+    mkdir -p "$PB"
+    for n in "$@"; do
+      u=$(url_of "$n"); [ -n "$u" ] || { echo "unknown reference: $n" >&2; continue; }
+      if [ -d "$PB/$n/.git" ]; then
+        echo ">> updating $n …"; git -C "$PB/$n" pull --ff-only || true
+      else
+        echo ">> cloning $n (shallow) …"; git clone --depth 1 "$u" "$PB/$n"
+      fi
+    done
+    echo ">> done. Search with:  crosscut-playbooks search <term>" ;;
+  search)
+    t=${1:?usage: crosscut-playbooks search <term>}
+    [ -d "$PB" ] && [ -n "$(ls -A "$PB" 2>/dev/null)" ] || { echo "no references yet — run: crosscut-playbooks install all" >&2; exit 1; }
+    if command -v rg >/dev/null 2>&1; then rg -i -n --color=always "$t" "$PB"
+    else grep -rin --color=always "$t" "$PB" 2>/dev/null; fi ;;
+  serve)
+    [ -d "$PB" ] || { echo "no references yet — run: crosscut-playbooks install all" >&2; exit 1; }
+    echo ">> serving $PB at http://localhost:8088 (Ctrl-C to stop)"
+    command -v xdg-open >/dev/null 2>&1 && xdg-open "http://localhost:8088" >/dev/null 2>&1 || true
+    exec python3 -m http.server 8088 --directory "$PB" ;;
+  path) echo "$PB" ;;
+  -h|--help|help) usage ;;
+  *) usage >&2; exit 2 ;;
+esac

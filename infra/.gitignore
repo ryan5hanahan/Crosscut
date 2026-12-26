@@ -1,0 +1,14 @@
+# NEVER commit Terraform state (holds your public IP, the auth token, resource IDs)
+# or real variable values (your domain, SSH CIDR, token). Only *.tfvars.example and
+# the .tf sources are tracked. See infra/interactsh/README.md.
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json

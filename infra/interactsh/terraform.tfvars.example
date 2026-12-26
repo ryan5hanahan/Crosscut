@@ -1,0 +1,15 @@
+# Copy to terraform.tfvars and fill in YOUR values. terraform.tfvars is gitignored
+# (never committed) — it holds your domain, source IP and auth token.
+
+aws_region    = "us-east-1"
+parent_domain = "example.com"   # an EXISTING Route53 hosted zone you control
+subdomain     = "oob"           # OOB domain becomes oob.example.com
+
+instance_type = "t3.micro"      # or "t4g.micro" with cpu_arch = "arm64" (cheaper)
+cpu_arch      = "x86_64"
+
+ssh_key_name     = "my-keypair"      # name of an existing EC2 key pair
+ssh_allowed_cidr = "203.0.113.4/32"  # YOUR address /32 — never 0.0.0.0/0
+
+# A long random string; clients must pass it. Empty = open server (not recommended).
+auth_token = "REPLACE-with-a-long-random-token"

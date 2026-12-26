@@ -348,6 +348,20 @@ Terminal=true
 Categories=X-crosscut-system;
 Keywords=bugbounty;bug;bounty;program;scope;recon;hackerone;bugcrowd;
 EOF
+cat > "$root/applications/crosscut-playbooks.desktop" <<EOF
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Playbooks (offline refs)
+GenericName=Pentest/bug-bounty references
+Comment=Fetch & grep offline HackTricks, PayloadsAllTheThings, GTFOBins, LOLBAS, OWASP WSTG
+TryExec=crosscut-playbooks
+Exec=crosscut-launch crosscut-playbooks "Playbooks"
+Icon=accessories-dictionary
+Terminal=true
+Categories=X-crosscut-system;
+Keywords=playbook;hacktricks;payloads;gtfobins;lolbas;wstg;cheatsheet;reference;
+EOF
 
 # --- First-run welcome / posture panel (re-show on demand) --------------------
 cat > "$root/applications/crosscut-welcome.desktop" <<EOF
@@ -446,6 +460,7 @@ menu="$root/xdg/menus/applications-merged/crosscut.menu"
 	printf '      <Include><Filename>crosscut-fw-status.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-engagement.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-engagement-bb.desktop</Filename></Include>\n'
+	printf '      <Include><Filename>crosscut-playbooks.desktop</Filename></Include>\n'
 	printf '      <Include><Filename>crosscut-welcome.desktop</Filename></Include>\n'
 	printf '      <Include><Category>X-crosscut-extras</Category></Include>\n'
 	printf '    </Menu>\n'

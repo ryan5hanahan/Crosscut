@@ -1,0 +1,44 @@
+#!/bin/bash
+# Rendered by Terraform (templatefile): Terraform values are injected; shell
+# variables are escaped. Installs interactsh-server on Amazon Linux 2023 and runs it
+# as a systemd service, authoritative for the delegated OOB domain.
+set -euxo pipefail
+
+VER="${version}"
+case "$(uname -m)" in
+  x86_64)  ARCH=amd64 ;;
+  aarch64) ARCH=arm64 ;;
+  *)       ARCH=amd64 ;;
+esac
+
+dnf install -y unzip || yum install -y unzip
+cd /tmp
+curl -fsSL -o interactsh.zip \
+  "https://github.com/projectdiscovery/interactsh/releases/download/v$${VER}/interactsh-server_$${VER}_linux_$${ARCH}.zip"
+unzip -o interactsh.zip interactsh-server -d /usr/local/bin/
+chmod 0755 /usr/local/bin/interactsh-server
+
+TOKEN_FLAG=""
+if [ -n "${auth_token}" ]; then
+  TOKEN_FLAG="-token ${auth_token}"
+fi
+
+cat > /etc/systemd/system/interactsh.service <<UNIT
+[Unit]
+Description=interactsh-server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# -http/-https/-dns/-smtp/-ldap are on by default; it ACME-issues TLS for the domain.
+ExecStart=/usr/local/bin/interactsh-server -domain ${domain} -ip ${public_ip} -listen-ip 0.0.0.0 $${TOKEN_FLAG}
+Restart=always
+RestartSec=5
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+systemctl daemon-reload
+systemctl enable --now interactsh.service

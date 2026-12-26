@@ -1,6 +1,6 @@
 Name:           crosscut-menu
 Version:        45
-Release:        11%{?dist}
+Release:        12%{?dist}
 Summary:        XDG application menu, launchers and offline catalog for crosscut
 
 License:        MIT
@@ -25,6 +25,7 @@ Source12:       crosscut-mythic
 Source13:       crosscut-empire
 Source14:       crosscut-starkiller
 Source15:       crosscut-metasploit
+Source16:       crosscut-playbooks
 
 # The one "Install extra tools" entry drives crosscut-extras (default image,
 # separate package). Soft dep: the menu is useful without it, the entry just
@@ -79,6 +80,7 @@ install -D -m 0755 %{SOURCE7} %{buildroot}%{_bindir}/crosscut-fw
 install -D -m 0755 %{SOURCE8} %{buildroot}%{_bindir}/crosscut-wraith
 install -D -m 0755 %{SOURCE9} %{buildroot}%{_bindir}/crosscut-engagement
 install -D -m 0755 %{SOURCE10} %{buildroot}%{_bindir}/crosscut-welcome
+install -D -m 0755 %{SOURCE16} %{buildroot}%{_bindir}/crosscut-playbooks
 install -D -m 0755 %{SOURCE11} %{buildroot}%{_bindir}/crosscut-merlin
 install -D -m 0755 %{SOURCE12} %{buildroot}%{_bindir}/crosscut-mythic
 install -D -m 0755 %{SOURCE13} %{buildroot}%{_bindir}/crosscut-empire
@@ -99,6 +101,7 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_bindir}/crosscut-wraith
 %{_bindir}/crosscut-engagement
 %{_bindir}/crosscut-welcome
+%{_bindir}/crosscut-playbooks
 %{_bindir}/crosscut-merlin
 %{_bindir}/crosscut-mythic
 %{_bindir}/crosscut-empire
@@ -112,6 +115,11 @@ tar xzf %{SOURCE5} -C %{buildroot}%{_datadir}/crosscut/stacks
 %{_datadir}/crosscut-menu/gen.sh
 
 %changelog
+* Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-12
+- Add crosscut-playbooks: on-demand offline pentest/bug-bounty references
+  (HackTricks, HackTricks-Cloud, PayloadsAllTheThings, GTFOBins, LOLBAS, OWASP
+  WSTG) — shallow git clone + grep/rg search + optional http serve. Menu entry
+  under Crosscut. Needs git (added to the image package list).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-11
 - DVWA lab: run MariaDB beside DVWA in one pod (digininja/dvwa ships no DB), so it
   reaches the DB on 127.0.0.1:3306 (fixes "Connection refused" on login.php).

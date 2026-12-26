@@ -535,6 +535,21 @@ included.
   `findings/`, `reports/` (with a `TEMPLATE.md` submission template), `loot/`,
   and a `SCOPE.md`. The "New Bug-Bounty Program" menu entry (under Crosscut)
   prompts for the program name. Override the base dir with `$CROSSCUT_BUGBOUNTY`.
+- **Playbooks (offline references).** `crosscut-playbooks` fetches and greps
+  offline copies of the big reference repos — HackTricks, HackTricks-Cloud,
+  PayloadsAllTheThings, GTFOBins, LOLBAS, OWASP WSTG. On-demand (nothing baked —
+  HackTricks alone is large): `crosscut-playbooks install all` shallow-clones them
+  into `~/playbooks`, `… update` refreshes, `… search <term>` greps across all of
+  them (the point: full-text lookup with no/untrusted internet during an
+  engagement), `… serve` exposes them at `http://localhost:8088`. Menu entry
+  "Playbooks (offline refs)" under Crosscut. Override the dir with
+  `$CROSSCUT_PLAYBOOKS`.
+- **Self-hosted OOB (interactsh).** `infra/interactsh/` is a Terraform/OpenTofu
+  module that stands up your own interactsh server on a domain you control (AWS by
+  default: EC2 + Elastic IP + Route53 subdomain delegation; pinned `interactsh-server`
+  under systemd). So blind SSRF/RCE/XXE callbacks hit infrastructure you own rather
+  than the shared public servers. Your domain, source IP and token live only in a
+  gitignored `terraform.tfvars` (never in the repo). See `infra/interactsh/README.md`.
 - **Tools.** ~390 are present out of the box (nmap, wireshark, john, hydra,
   aircrack-ng, ettercap, sqlmap, nikto, amass, bettercap, recon-ng, wifite, …).
   Clicking a launcher opens a stay-open terminal presenting the tool.
