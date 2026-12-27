@@ -138,6 +138,11 @@ $ENGINE run --rm --privileged -v "$ROOT:/src$VOLZ" \
     printf "\t<packages type=\"delete\">\n"
     for p in glibc-all-langpacks inkscape inkscape-libs mesa-vulkan-drivers \
              java-latest-openjdk-headless \
+             ibus ibus-libs ibus-gtk2 ibus-gtk3 ibus-gtk4 ibus-anthy \
+             ibus-anthy-python ibus-chewing ibus-hangul ibus-libpinyin ibus-m17n \
+             ibus-panel ibus-setup ibus-table ibus-table-chinese \
+             ibus-table-chinese-cangjie ibus-typing-booster ibus-xinit python3-ibus \
+             cldr-emoji-annotation cldr-emoji-annotation-dtd \
              libreoffice-calc libreoffice-core libreoffice-data libreoffice-gtk3 \
              libreoffice-gtk4 libreoffice-help-en libreoffice-langpack-en \
              libreoffice-opensymbol-fonts libreoffice-pdfimport libreoffice-pyuno \
