@@ -14,7 +14,7 @@
 Name:           crosscut-extras
 # Derived from RELEASEVER; bump Release as the monotonic revision (SPEC §5).
 Version:        45
-Release:        10%{?dist}
+Release:        11%{?dist}
 Summary:        Consent-based fetcher for licence-blocked security tools
 
 License:        MIT
@@ -95,6 +95,11 @@ install -D -m 0755 %{SOURCE7} %{buildroot}%{_datadir}/crosscut/extras-scripts/in
 %{_datadir}/crosscut/extras-scripts/*.sh
 
 %changelog
+* Fri Dec 26 2026 crosscut <noreply@crosscut.invalid> - 45-11
+- Add METHOD=dnf for stock Fedora packages kept out of the base image for size
+  but offered on demand (install_dnf/remove/info/installed_p via rpm -q).
+- Add scap-security-guide recipe (dnf): ~826 MB OpenSCAP compliance content cut
+  from the live ISO (N4); oscap scanner stays in the base, content installs here.
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-10
 - Add Signal Desktop + Telegram Desktop recipes (flatpak, Flathub).
 * Fri Dec 25 2026 crosscut <noreply@crosscut.invalid> - 45-9

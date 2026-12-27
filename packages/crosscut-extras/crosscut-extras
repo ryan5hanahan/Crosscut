@@ -95,6 +95,7 @@ installed_p() {
 	local id=$1
 	case "${METHOD:-}" in
 		repo)            [ -n "${REPO_PACKAGE:-}" ] && rpm -q "$REPO_PACKAGE" >/dev/null 2>&1 ;;
+		dnf)             [ -n "${DNF_PACKAGE:-}" ] && rpm -q "$DNF_PACKAGE" >/dev/null 2>&1 ;;
 		archive|torrent)
 			# With BIN_NAME the artifact is one file (possibly in a shared dir like
 			# /usr/local/bin), so check for that file; otherwise a non-empty INSTALL_DIR.
@@ -185,6 +186,10 @@ cmd_info() {
 			echo "  package: ${REPO_PACKAGE:-unknown}"
 			echo "  GPG key: ${GPG_KEY_URL:-unknown}"
 			echo "  fingerprint (pinned): ${GPG_FINGERPRINT:-NOT PINNED}"
+			;;
+		dnf)
+			echo "Will install from the Fedora repositories (dnf):"
+			echo "  package: ${DNF_PACKAGE:-$id}"
 			;;
 	esac
 	if [ "${TODO_VERIFY:-0}" = 1 ]; then
@@ -470,6 +475,7 @@ cmd_install() {
 		pipx)    echo "Source:  PyPI via uv tool / pipx (package ${PIPX_PACKAGE:-$id})" ;;
 		flatpak) echo "Source:  flatpak ${FLATPAK_REF:-?} from ${FLATPAK_REMOTE:-flathub}" ;;
 		repo)    echo "Source:  vendor dnf repo ${REPO_BASEURL:-unknown} (package ${REPO_PACKAGE:-unknown})" ;;
+		dnf)     echo "Source:  Fedora repositories (dnf install ${DNF_PACKAGE:-$id})" ;;
 		script)  echo "Source:  build from source (git ${MSF_COMMIT:+@${MSF_COMMIT}}) via $INSTALL_SCRIPT"; [ -n "${SIZE:-}" ] && echo "Size:    $SIZE" ;;
 	esac
 	accept_prompt "$accepted"
@@ -480,6 +486,7 @@ cmd_install() {
 		pipx)    install_pipx "$id" ;;
 		flatpak) install_flatpak "$id" ;;
 		repo)    install_repo "$id" ;;
+		dnf)     install_dnf "$id" ;;
 		script)  install_script "$id" ;;
 		*)       die "unknown METHOD: $METHOD" ;;
 	esac
@@ -498,6 +505,16 @@ install_script() {
 		GEM_NAME="${GEM_NAME:-}" GEM_VERSION="${GEM_VERSION:-}" RUBY_DEPS="${RUBY_DEPS:-}" \
 		CEWL_URL="${CEWL_URL:-}" CEWL_SHA256="${CEWL_SHA256:-}" \
 		bash "$s" || die "$NAME: install failed (nothing usable installed)"
+}
+
+# METHOD=dnf: install a stock Fedora package crosscut keeps OUT of the base image
+# for size (N4) but offers on demand (e.g. scap-security-guide). No vendor repo or
+# key -- it ships in the Fedora repositories the system already trusts.
+install_dnf() {
+	[ -n "${DNF_PACKAGE:-}" ] || die "$NAME: recipe missing DNF_PACKAGE"
+	echo "Installing $DNF_PACKAGE from the Fedora repositories (root required) ..."
+	as_root dnf -y install "$DNF_PACKAGE" || die "$NAME: dnf install failed (nothing installed)"
+	[ -n "${POST_INSTALL_MESSAGE:-}" ] && { echo; echo "$POST_INSTALL_MESSAGE"; }
 }
 
 cmd_remove() {
@@ -525,6 +542,10 @@ cmd_remove() {
 			echo "Removing $REPO_PACKAGE and vendor repo (root required) ..."
 			as_root dnf -y remove "$REPO_PACKAGE" || warn "package was not installed"
 			as_root rm -f "$REPO_D/$id.repo" "$RPM_GPG_DIR/RPM-GPG-KEY-$id"
+			;;
+		dnf)
+			echo "Removing $DNF_PACKAGE (root required) ..."
+			as_root dnf -y remove "$DNF_PACKAGE" || warn "package was not installed"
 			;;
 		script)
 			[ -d "$INSTALL_DIR" ] || { echo "$NAME not installed."; return 0; }

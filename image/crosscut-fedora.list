@@ -73,6 +73,7 @@ fping
 freerdp
 gdb
 ghex
+glibc-langpack-en
 goaccess
 gobuster
 gocryptfs
@@ -215,7 +216,6 @@ redsocks
 rhino
 rizin
 rkhunter
-rr-testsuite
 rsakeyfind
 rsync
 rtl-433
@@ -225,7 +225,6 @@ samba-client
 samdump2
 sbd
 scanmem
-scap-security-guide
 screen
 scrub
 seahorse
@@ -269,8 +268,6 @@ tor
 traceroute
 tripwire
 ubertooth
-uhd
-uhd-firmware
 undbx
 unhide
 unrar

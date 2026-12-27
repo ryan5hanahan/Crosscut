@@ -128,6 +128,23 @@ $ENGINE run --rm --privileged -v "$ROOT:/src$VOLZ" \
     printf "\t<packages type=\"image\" patternType=\"onlyRequired\" profiles=\"Xfce-Live\">\n"
     printf "%s\n" $cc_keep | sort -u | while read -r p; do printf "\t\t<package name=\"%s\"/>\n" "$p"; done
     printf "\t</packages>\n"
+    # ---- N4 size trim: delete heavy desktop recommends the base Xfce profile
+    #      pulls in (none are security tools; all `dnf install`-able later). The
+    #      explicit heavyweights (scap-security-guide, uhd/uhd-firmware,
+    #      rr-testsuite) are dropped at source in image/crosscut-fedora.list;
+    #      these are transitive deps so rpm -e them post-install.
+    #      glibc-all-langpacks -> glibc-langpack-en (added to the list). Keeps:
+    #      azure-cli, pandoc, chromium+firefox, qemu-user, ibus (owner choices). ----
+    printf "\t<packages type=\"delete\">\n"
+    for p in glibc-all-langpacks inkscape inkscape-libs mesa-vulkan-drivers \
+             java-latest-openjdk-headless \
+             libreoffice-calc libreoffice-core libreoffice-data libreoffice-gtk3 \
+             libreoffice-gtk4 libreoffice-help-en libreoffice-langpack-en \
+             libreoffice-opensymbol-fonts libreoffice-pdfimport libreoffice-pyuno \
+             libreoffice-ure libreoffice-ure-common libreoffice-writer libreoffice-x11; do
+      printf "\t\t<package name=\"%s\"/>\n" "$p"
+    done
+    printf "\t</packages>\n"
     echo "</image>"
   } > components/crosscut.xml
   echo ">> crosscut.xml: $(grep -c "<package " components/crosscut.xml) packages"
@@ -254,6 +271,11 @@ RSYNC
   # Real block device build area (overlayfs has no xattrs; breaks grub2-editenv).
   build=/var/tmp/kiwi-liveiso
   umount "$build" 2>/dev/null || true
+  # Detach any loop device left over from a previous (esp. FAILED) build: a
+  # --privileged container shares the VM kernel, so losetup/mount survive the
+  # --rm container and a leaked loop keeps the deleted 40G ext4 open, silently
+  # eating the docker data disk until it fills (mkfs.erofs EIO). Reclaim here.
+  losetup -j /var/tmp/kiwi-live.ext4 2>/dev/null | cut -d: -f1 | xargs -r -n1 losetup -d 2>/dev/null || true
   rm -rf "$build" /var/tmp/kiwi-live.ext4; mkdir -p "$build"
   truncate -s 40G /var/tmp/kiwi-live.ext4
   mkfs.ext4 -q /var/tmp/kiwi-live.ext4
